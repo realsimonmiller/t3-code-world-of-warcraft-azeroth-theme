@@ -1,7 +1,74 @@
 {
-  "panels/title": { "from": "vframes/spellbook-title-bar", "crop": [5, 3, 283, 25], "slice": { "top": 0, "right": 30, "bottom": 0, "left": 6 } },
-  "panels/band": { "from": "vframes/spellbook-header", "crop": [60, 0, 268, 42] },
-  "panels/rail-l": { "from": "vframes/spellbook-frame", "crop": [12, 120, 8, 240] },
-  "panels/rail-r": { "from": "vframes/spellbook-frame", "crop": [343, 120, 9, 240] },
-  "panels/foot": { "from": "vframes/spellbook-frame", "crop": [12, 426, 340, 14], "slice": { "top": 0, "right": 12, "bottom": 0, "left": 12 } }
+  "panels/title": {
+    "from": "vframes/spellbook-title-bar",
+    "crop": [
+      5,
+      3,
+      283,
+      25
+    ],
+    "slice": {
+      "top": 0,
+      "right": 30,
+      "bottom": 0,
+      "left": 6
+    }
+  },
+  "panels/band": {
+    "from": "vframes/spellbook-header",
+    "crop": [
+      100,
+      0,
+      128,
+      42
+    ],
+    "kind": "tile",
+    "uri": {
+      "format": "webp",
+      "quality": 80
+    }
+  },
+  "panels/rail-l": {
+    "from": "vframes/spellbook-frame",
+    "crop": [
+      12,
+      120,
+      8,
+      240
+    ]
+  },
+  "panels/rail-r": {
+    "from": "vframes/spellbook-frame",
+    "crop": [
+      343,
+      120,
+      9,
+      240
+    ]
+  },
+  "panels/foot": {
+    "from": "vframes/spellbook-frame",
+    "crop": [
+      12,
+      426,
+      340,
+      14
+    ],
+    "slice": {
+      "top": 0,
+      "right": 12,
+      "bottom": 0,
+      "left": 12
+    }
+  },
+  "panels/tmid": {
+    "from": "vframes/spellbook-title-bar",
+    "crop": [
+      100,
+      3,
+      64,
+      25
+    ],
+    "kind": "tile"
+  }
 }

@@ -19,11 +19,12 @@
 }
 /* title bar across the top, the stone band behind the breadcrumb row */
 [data-right-panel-tabbar]{
-  position:relative;align-items:flex-end!important;padding:20px 0 0 10px!important;background:%h3(panels/title);
-  &::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:8px;right:9px;top:50px;height:42px;background:%fit(panels/band)}
+  position:relative;align-items:flex-end!important;padding:20px 0 0 10px!important;
+  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:0;height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
+  &::before{left:8px;right:9px;top:50px;height:42px;background:%tile(panels/band)}
 }
 /* window buttons sit in the title bar; the panel toggle becomes the close button in its socket */
-[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:-14px;right:-3px}
+[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:-12px;right:-3px}
 
 /* Terminal drawer: the chat frame, its dark wash and its tab */
 aside[data-thread-terminal-drawer]{
@@ -53,8 +54,8 @@ aside[data-thread-terminal-drawer]{
     &[aria-haspopup=menu]{padding:0;width:28px}
   }
   /* values are the white objective lines, with the game's dash */
-  & [data-composer-label]{color:#fff;&::before{content:"- "}}
-  & [data-slot=select-label]{padding-left:20px;background:none!important}
+  & [data-composer-label]{color:#fff;display:flex;&::before{content:"- ";white-space:pre}}
+  & [data-slot=select-label]{padding-left:0;background:none!important}
   & [data-slot=tooltip-trigger][class~=truncate]{color:#fff}
   & [aria-hidden][class~=w-px]{display:none}
 }
