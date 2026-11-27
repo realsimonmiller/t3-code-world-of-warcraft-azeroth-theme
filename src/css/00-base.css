@@ -15,12 +15,6 @@
   --fq:Morpheus,Cinzel,"Trajan Pro",var(--f);                                  /* quest titles, letters */
   --fc:"Arial Narrow","Liberation Sans Narrow","Nimbus Sans Narrow","Roboto Condensed",Arial,sans-serif; /* chat */
   --font-sans:var(--f);
-  /* modern leftovers: the parts stop using these; deleted when the parts are joined */
-  --metal:%9(frames/metal-frame);
-  --inset:%9(frames/inset-frame);
-  --rock:%tile(frames/rock-tile);
-  --marble:%tile(frames/marble-tile);
-  --parch:%top(my/parch#t) border-box,%bot(my/parch#b) border-box,%lft(my/parch#ml) padding-box,%rgt(my/parch#mr) padding-box,%tile(my/parch-fill) padding-box content-box;
   /* 1.12 frames, as border-image (the background is in the picture) */
   --tip:%9(base/tip fill);
   --dlg:%9(base/dlg fill);
