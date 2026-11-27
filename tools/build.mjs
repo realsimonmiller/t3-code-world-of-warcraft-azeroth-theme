@@ -83,6 +83,18 @@ for (const f of fs.readdirSync(P("assets/manifest")).filter((f) => f.endsWith(".
 }
 const art = readJson(`${SRC}/art.json`);
 const artSprites = art.sprites ?? {};
+// Each part may keep its own sprite options in src/art/<part>.json ({ "group/name": {…} }), so
+// authors working side by side never edit the same file. A key may be defined only once.
+const artDir = P(SRC, "art");
+if (fs.existsSync(artDir)) {
+  for (const f of fs.readdirSync(artDir).filter((f) => f.endsWith(".json")).sort()) {
+    const part = readJson(`${SRC}/art/${f}`);
+    for (const [key, value] of Object.entries(part.sprites ?? part)) {
+      if (key in artSprites) die(`src/art/${f}: "${key}" is already defined in another art file; one definition per sprite.`);
+      artSprites[key] = value;
+    }
+  }
+}
 const atlasOpt = { maxSize: 4096, gutter: 16, quality: 90, alphaQuality: 100, effort: 4, ...(art.atlas ?? {}) };
 
 function nearest(key) {
@@ -672,7 +684,10 @@ async function main() {
   const colors = readJson(`${SRC}/colors.json`);
   const budget = readJson(`${SRC}/budget.json`);
   const cssDir = P(SRC, "css");
-  const files = fs.readdirSync(cssDir).filter((f) => /^\d\d-.*\.css$/.test(f)).sort();
+  // --parts 00-base,20-sidebar builds only those files (to look at one part without the others)
+  const only = opt("parts", "");
+  const wanted = only ? only.split(",").map((x) => x.trim()).filter(Boolean) : null;
+  const files = fs.readdirSync(cssDir).filter((f) => /^\d\d-.*\.css$/.test(f)).filter((f) => !wanted || wanted.some((w) => f.startsWith(w))).sort();
   if (!files.length) die("src/css has no NN-name.css files.");
 
   // pass 1: find the macros (never inside strings, url() or comments)

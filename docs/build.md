@@ -14,7 +14,12 @@ A cold build takes about 8 s, a repeat build about 0.5 s (encodes are cached in 
 which can be deleted at any time). The same sources give byte-identical outputs.
 
 Options: `--src <dir>` (default `src`), `--out <dir>` (default `theme`), `--id <id>` (default
-`wow-azeroth`), `--quiet`, `--try group/name` (see "Choosing an encoding").
+`wow-azeroth`), `--parts 00-base,20-sidebar` (build only those CSS files), `--quiet`,
+`--try group/name` (see "Choosing an encoding").
+
+Sprite options live in `src/art.json` (shared: wallpaper, atlas, the base sprites) and in
+`src/art/<part>.json` (one file per part, `{ "group/name": { … } }`), merged at build time. A
+sprite may be defined in one file only.
 
 ## For CSS authors
 
@@ -223,6 +228,6 @@ overruns and an atlas over 4 MB are warnings.
 ## The embedded font
 
 `tools/make-font.py --upem 400` builds `assets/fonts/azeroth-ui.woff2` from Artifika (SIL OFL
-1.1, licence in `assets/fonts/OFL.txt`): ASCII plus `æøåÆØÅäöüÄÖÜéèáíóú’“”–—…•·`, no hinting or
+1.1, see `assets/fonts/README.md`): ASCII plus `æøåÆØÅäöüÄÖÜéèáíóú’“”–—…•·`, no hinting or
 kerning, the capital I redrawn with shorter serifs. It needs Python with `fonttools` and
 `brotli`. Friz Quadrata is never embedded; it is used through `local()` when installed.
