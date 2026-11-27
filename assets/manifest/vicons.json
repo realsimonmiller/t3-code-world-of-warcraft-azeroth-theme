@@ -1,0 +1,1010 @@
+[
+  {
+    "name": "attach-note",
+    "file": "assets/sprites/vicons/attach-note.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Note_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Note_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Note_01: attach. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "scroll",
+    "file": "assets/sprites/vicons/scroll.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Scroll_03.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Scroll_03.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Scroll_03: attach / document. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "scroll-open",
+    "file": "assets/sprites/vicons/scroll-open.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Scroll_08.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Scroll_08.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Scroll_08: new thread / plan. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "note-blank",
+    "file": "assets/sprites/vicons/note-blank.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Note_04.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Note_04.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Note_04: new thread. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "send-letter",
+    "file": "assets/sprites/vicons/send-letter.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Letter_15.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Letter_15.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Letter_15: send. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "mail",
+    "file": "assets/sprites/vicons/mail.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Letter_04.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Letter_04.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Letter_04: send / inbox. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "quill",
+    "file": "assets/sprites/vicons/quill.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Feather_07.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Feather_07.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Feather_07: write / send. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "quill-brown",
+    "file": "assets/sprites/vicons/quill-brown.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Feather_05.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Feather_05.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Feather_05: edit. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "horn",
+    "file": "assets/sprites/vicons/horn.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Horn_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Horn_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Horn_01: voice. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "battle-shout",
+    "file": "assets/sprites/vicons/battle-shout.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Ability_Warrior_BattleShout.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Ability_Warrior_BattleShout.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Ability_Warrior_BattleShout: voice / warrior. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "kick",
+    "file": "assets/sprites/vicons/kick.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Ability_Kick.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Ability_Kick.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Ability_Kick: stop / interrupt. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "counterspell",
+    "file": "assets/sprites/vicons/counterspell.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Frost_IceShock.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Frost_IceShock.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Frost_IceShock: interrupt (Counterspell's 1.12 icon). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "stop-x",
+    "file": "assets/sprites/vicons/stop-x.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Shadow_SacrificialShield.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Shadow_SacrificialShield.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Shadow_SacrificialShield: stop (red crossed sigil). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "silence",
+    "file": "assets/sprites/vicons/silence.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Holy_Silence.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Holy_Silence.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Holy_Silence: mute / stop. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "tome",
+    "file": "assets/sprites/vicons/tome.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Book_07.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Book_07.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Book_07: model picker. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "tome-blue",
+    "file": "assets/sprites/vicons/tome-blue.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Book_11.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Book_11.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Book_11: model picker. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "book",
+    "file": "assets/sprites/vicons/book.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Book_09.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Book_09.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Book_09: docs. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "spellbook",
+    "file": "assets/sprites/vicons/spellbook.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Book_04.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Book_04.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Book_04: skills. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "gear",
+    "file": "assets/sprites/vicons/gear.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Gear_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Gear_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Gear_01: settings. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "gears",
+    "file": "assets/sprites/vicons/gears.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Trade_Engineering.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Trade_Engineering.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Trade_Engineering: settings / build. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "anvil",
+    "file": "assets/sprites/vicons/anvil.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Trade_BlackSmithing.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Trade_BlackSmithing.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Trade_BlackSmithing: build / tools. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "branch",
+    "file": "assets/sprites/vicons/branch.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Branch_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Branch_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Branch_01: source control. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "chain",
+    "file": "assets/sprites/vicons/chain.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Frost_ChainsOfIce.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Frost_ChainsOfIce.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Frost_ChainsOfIce: link. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "rune-tablet",
+    "file": "assets/sprites/vicons/rune-tablet.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Rune_06.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Rune_06.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Rune_06: terminal. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "lantern",
+    "file": "assets/sprites/vicons/lantern.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Lantern_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Lantern_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Lantern_01: terminal / light. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "bag",
+    "file": "assets/sprites/vicons/bag.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Bag_08.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Bag_08.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Bag_08: folder. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "chest",
+    "file": "assets/sprites/vicons/chest.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Box_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Box_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Box_01: folder / project. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "lockbox",
+    "file": "assets/sprites/vicons/lockbox.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Box_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Box_02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Box_02: lock (1.12 has no padlock icon). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "crate",
+    "file": "assets/sprites/vicons/crate.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Crate_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Crate_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Crate_01: package. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "spyglass",
+    "file": "assets/sprites/vicons/spyglass.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Spyglass_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Spyglass_02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Spyglass_02: search. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "hearthstone",
+    "file": "assets/sprites/vicons/hearthstone.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Rune_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Rune_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Rune_01: home. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "key-gold",
+    "file": "assets/sprites/vicons/key-gold.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Key_04.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Key_04.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Key_04: key / auth. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "key-silver",
+    "file": "assets/sprites/vicons/key-silver.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Key_03.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Key_03.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Key_03: key. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "map",
+    "file": "assets/sprites/vicons/map.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Map_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Map_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Map_01: map / plan. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "pocketwatch",
+    "file": "assets/sprites/vicons/pocketwatch.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_PocketWatch_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_PocketWatch_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_PocketWatch_01: clock / compass (1.12 has neither hourglass nor compass). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "pocketwatch-silver",
+    "file": "assets/sprites/vicons/pocketwatch-silver.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_PocketWatch_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_PocketWatch_02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_PocketWatch_02: time. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "portal",
+    "file": "assets/sprites/vicons/portal.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Arcane_PortalStormWind.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Arcane_PortalStormWind.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Arcane_PortalStormWind: open / switch. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "teleport",
+    "file": "assets/sprites/vicons/teleport.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Arcane_TeleportMoonglade.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Arcane_TeleportMoonglade.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Arcane_TeleportMoonglade: jump. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "blink",
+    "file": "assets/sprites/vicons/blink.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Arcane_Blink.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Arcane_Blink.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Arcane_Blink: jump / mage. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "eye",
+    "file": "assets/sprites/vicons/eye.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Eye_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Eye_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Eye_01: preview / view. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "eye-arcane",
+    "file": "assets/sprites/vicons/eye-arcane.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Holy_MagicalSentry.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Holy_MagicalSentry.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Holy_MagicalSentry: watch. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "plus",
+    "file": "assets/sprites/vicons/plus.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_ChargePositive.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_ChargePositive.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_ChargePositive: add / approve. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "minus",
+    "file": "assets/sprites/vicons/minus.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_ChargeNegative.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_ChargeNegative.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_ChargeNegative: remove / reject. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "skull",
+    "file": "assets/sprites/vicons/skull.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Bone_HumanSkull_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Bone_HumanSkull_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Bone_HumanSkull_01: error / failed. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "question",
+    "file": "assets/sprites/vicons/question.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_QuestionMark.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_QuestionMark.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_QuestionMark: unknown / help. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "orb",
+    "file": "assets/sprites/vicons/orb.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Orb_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Orb_01.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Orb_01: model / AI. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "gem-poor",
+    "file": "assets/sprites/vicons/gem-poor.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Stone_15.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Stone_15.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Stone_15: quality poor (grey). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "gem-common",
+    "file": "assets/sprites/vicons/gem-common.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Gem_Diamond_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Gem_Diamond_02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Gem_Diamond_02: quality common (white). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "gem-uncommon",
+    "file": "assets/sprites/vicons/gem-uncommon.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Gem_Emerald_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Gem_Emerald_02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Gem_Emerald_02: quality uncommon (green). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "gem-rare",
+    "file": "assets/sprites/vicons/gem-rare.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Gem_Sapphire_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Gem_Sapphire_02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Gem_Sapphire_02: quality rare (blue). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "gem-epic",
+    "file": "assets/sprites/vicons/gem-epic.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Gem_Amethyst_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Gem_Amethyst_02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Gem_Amethyst_02: quality epic (purple). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "gem-legendary",
+    "file": "assets/sprites/vicons/gem-legendary.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_Gem_Opal_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_Gem_Opal_02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "INV_Misc_Gem_Opal_02: quality legendary (orange). 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "firebolt",
+    "file": "assets/sprites/vicons/firebolt.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Fire_FireBolt02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Fire_FireBolt02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Fire_FireBolt02: on the person's bar, slot 1. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "fireball",
+    "file": "assets/sprites/vicons/fireball.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Fire_Fireball02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Fire_Fireball02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Fire_Fireball02: on the bar, slot 2. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "frostbolt",
+    "file": "assets/sprites/vicons/frostbolt.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Frost_FrostBolt02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Frost_FrostBolt02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Frost_FrostBolt02: on the bar, slot 3. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "frost-nova",
+    "file": "assets/sprites/vicons/frost-nova.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Frost_FrostNova.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Frost_FrostNova.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Frost_FrostNova: on the bar, slot 4. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "lightning-bolt",
+    "file": "assets/sprites/vicons/lightning-bolt.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Nature_LightningBolt.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Nature_LightningBolt.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Nature_LightningBolt: on the bar, slot 5. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "lightning-shield",
+    "file": "assets/sprites/vicons/lightning-shield.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Nature_LightningShield.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Nature_LightningShield.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Nature_LightningShield: on the bar, slot 6. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "holy-bolt",
+    "file": "assets/sprites/vicons/holy-bolt.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Holy_HolyBolt.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Holy_HolyBolt.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Holy_HolyBolt: on the bar, slot 7. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "flash-heal",
+    "file": "assets/sprites/vicons/flash-heal.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Holy_FlashHeal.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Holy_FlashHeal.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Holy_FlashHeal: on the bar, slot 8. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "power-word-shield",
+    "file": "assets/sprites/vicons/power-word-shield.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Holy_PowerWordShield.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Holy_PowerWordShield.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Holy_PowerWordShield: on the bar, slot 9. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "shadow-bolt",
+    "file": "assets/sprites/vicons/shadow-bolt.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Shadow_ShadowBolt.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Shadow_ShadowBolt.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Shadow_ShadowBolt: on the bar, slot 10. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "death-coil",
+    "file": "assets/sprites/vicons/death-coil.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Shadow_DeathCoil.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Shadow_DeathCoil.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Shadow_DeathCoil: on the bar, slot 11. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "arcane-missiles",
+    "file": "assets/sprites/vicons/arcane-missiles.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Nature_StarFall.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Nature_StarFall.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Nature_StarFall: mage: Arcane Missiles' 1.12 icon. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "polymorph",
+    "file": "assets/sprites/vicons/polymorph.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Nature_Polymorph.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Nature_Polymorph.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Nature_Polymorph: mage. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "arcane-intellect",
+    "file": "assets/sprites/vicons/arcane-intellect.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Holy_ArcaneIntellect.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Holy_ArcaneIntellect.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Holy_ArcaneIntellect: mage. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "frost-armor",
+    "file": "assets/sprites/vicons/frost-armor.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Frost_FrostArmor02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Frost_FrostArmor02.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Frost_FrostArmor02: mage. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "fortitude",
+    "file": "assets/sprites/vicons/fortitude.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Holy_WordFortitude.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Holy_WordFortitude.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Holy_WordFortitude: priest. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "renew",
+    "file": "assets/sprites/vicons/renew.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Spell_Holy_Renew.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Spell_Holy_Renew.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Spell_Holy_Renew: priest. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "charge",
+    "file": "assets/sprites/vicons/charge.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Ability_Warrior_Charge.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Ability_Warrior_Charge.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Ability_Warrior_Charge: warrior. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "sunder-armor",
+    "file": "assets/sprites/vicons/sunder-armor.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Ability_Warrior_Sunder.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Ability_Warrior_Sunder.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Ability_Warrior_Sunder: warrior. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  },
+  {
+    "name": "defensive-stance",
+    "file": "assets/sprites/vicons/defensive-stance.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/Ability_Warrior_DefensiveStance.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/Ability_Warrior_DefensiveStance.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml $parentIcon (36x36 inside the slot)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Ability_Warrior_DefensiveStance: warrior. 64x64 with the game's own bevel; the game draws it at 36x36 in an action slot (a 1.78x reduction), so at 1:1 it shows at 64."
+  }
+]

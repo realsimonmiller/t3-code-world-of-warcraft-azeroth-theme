@@ -1,0 +1,698 @@
+[
+  {
+    "name": "low-health",
+    "file": "assets/sprites/vfx/low-health.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/FullScreenTextures/LowHealth.blp",
+      "png": "assets/raw/vanilla/png/Interface/FullScreenTextures/LowHealth.png",
+      "xml": "FrameXML/LowHealthFrame (full-screen, alphaMode ADD, pulsed)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/low-health-alpha.png",
+    "tiling": {
+      "x": "stretch",
+      "y": "stretch"
+    },
+    "notes": "Red vignette for low health, 256x256: the game stretches it over the whole screen and pulses its alpha. Additive."
+  },
+  {
+    "name": "out-of-control",
+    "file": "assets/sprites/vfx/out-of-control.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/FullScreenTextures/OutOfControl.blp",
+      "png": "assets/raw/vanilla/png/Interface/FullScreenTextures/OutOfControl.png",
+      "xml": "FrameXML/OutOfControlFrame (full-screen, ADD)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/out-of-control-alpha.png",
+    "tiling": {
+      "x": "stretch",
+      "y": "stretch"
+    },
+    "notes": "Full-screen vignette when stunned/feared. Additive; stretch over the window."
+  },
+  {
+    "name": "star4",
+    "file": "assets/sprites/vfx/star4.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Cooldown/star4.blp",
+      "png": "assets/raw/vanilla/png/Interface/Cooldown/star4.png",
+      "xml": "FrameXML/Cooldown.xml CooldownFrameTemplate: the 1.12 cooldown is a model (UI-Cooldown-Indicator.mdx) using these textures"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/star4-alpha.png",
+    "notes": "Additive white burst on black, 128x128."
+  },
+  {
+    "name": "starburst",
+    "file": "assets/sprites/vfx/starburst.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Cooldown/starburst.blp",
+      "png": "assets/raw/vanilla/png/Interface/Cooldown/starburst.png",
+      "xml": "FrameXML/Cooldown.xml CooldownFrameTemplate: the 1.12 cooldown is a model (UI-Cooldown-Indicator.mdx) using these textures"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/starburst-alpha.png",
+    "notes": "Additive white burst on black, 128x128."
+  },
+  {
+    "name": "cooldown-ping",
+    "file": "assets/sprites/vfx/cooldown-ping.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Cooldown/ping4.blp",
+      "png": "assets/raw/vanilla/png/Interface/Cooldown/ping4.png",
+      "xml": "FrameXML/Cooldown.xml CooldownFrameTemplate: the 1.12 cooldown is a model (UI-Cooldown-Indicator.mdx) using these textures"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/cooldown-ping-alpha.png",
+    "notes": "Additive white burst on black, 128x128."
+  },
+  {
+    "name": "cooldown",
+    "file": "assets/sprites/vfx/cooldown.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Cooldown/cooldown.blp",
+      "png": "assets/raw/vanilla/png/Interface/Cooldown/cooldown.png",
+      "xml": "FrameXML/Cooldown.xml CooldownFrameTemplate: the 1.12 cooldown is a model (UI-Cooldown-Indicator.mdx) using these textures"
+    },
+    "kind": "strip",
+    "scale": 1,
+    "frames": {
+      "count": 1,
+      "columns": 1,
+      "rows": 1,
+      "w": 32,
+      "h": 32
+    },
+    "notes": "Dark translucent cooldown mask, 32x32, ONE frame (1.12 animates the sweep in the model, there is no frame strip)."
+  },
+  {
+    "name": "cooldown2",
+    "file": "assets/sprites/vfx/cooldown2.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Cooldown/cooldown2.blp",
+      "png": "assets/raw/vanilla/png/Interface/Cooldown/cooldown2.png",
+      "xml": "FrameXML/Cooldown.xml CooldownFrameTemplate: the 1.12 cooldown is a model (UI-Cooldown-Indicator.mdx) using these textures"
+    },
+    "kind": "strip",
+    "scale": 1,
+    "frames": {
+      "count": 1,
+      "columns": 1,
+      "rows": 1,
+      "w": 32,
+      "h": 32
+    },
+    "notes": "Dark translucent cooldown mask, 32x32, ONE frame (1.12 animates the sweep in the model, there is no frame strip)."
+  },
+  {
+    "name": "checkbutton-glow",
+    "file": "assets/sprites/vfx/checkbutton-glow.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/CheckButtonGlow.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/CheckButtonGlow.png",
+      "xml": "Buttons (checked/active glow, gold ring with alpha)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Soft gold square glow with real alpha: a good 'needs attention' glow around a 36 px slot."
+  },
+  {
+    "name": "iconborder-glowring",
+    "file": "assets/sprites/vfx/iconborder-glowring.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/IconBorder-GlowRing.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/IconBorder-GlowRing.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/iconborder-glowring-alpha.png",
+    "notes": "Thin white ring, additive."
+  },
+  {
+    "name": "glowstar",
+    "file": "assets/sprites/vfx/glowstar.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Buttons/GlowStar.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/GlowStar.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "A tiny sparkle, 16x16."
+  },
+  {
+    "name": "panel-button-highlight",
+    "file": "assets/sprites/vfx/panel-button-highlight.png",
+    "w": 128,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Buttons/UI-Panel-Button-Highlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Panel-Button-Highlight.png",
+      "xml": "FrameXML/UIPanelTemplates.xml UIPanelButtonTemplate HighlightTexture alphaMode ADD (TexCoords 0,0.625,0,0.6875)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/panel-button-highlight-alpha.png",
+    "notes": "Red panel button hover glow. 1.12 has no UI-Panel-Button-Glow; this and the glue glows below are its glows."
+  },
+  {
+    "name": "panel-button-highlight2",
+    "file": "assets/sprites/vfx/panel-button-highlight2.png",
+    "w": 128,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Buttons/UI-Panel-Button-Highlight2.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Panel-Button-Highlight2.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/panel-button-highlight2-alpha.png"
+  },
+  {
+    "name": "castbar-flash",
+    "file": "assets/sprites/vfx/castbar-flash.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/CastingBar/UI-CastingBar-Flash.blp",
+      "png": "assets/raw/vanilla/png/Interface/CastingBar/UI-CastingBar-Flash.png",
+      "xml": "FrameXML/CastingBarFrame.xml CastingBarFlash (256x64, TOP 0,28, alphaMode ADD)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/castbar-flash-alpha.png",
+    "notes": "The flash that fills the cast bar frame when a cast completes; same placement as vhud/castbar-border. Has real alpha and is drawn additively."
+  },
+  {
+    "name": "player-status-glow",
+    "file": "assets/sprites/vfx/player-status-glow.png",
+    "w": 191,
+    "h": 68,
+    "source": {
+      "texture": "Interface/CharacterFrame/UI-Player-Status.blp",
+      "png": "assets/raw/vanilla/png/Interface/CharacterFrame/UI-Player-Status.png",
+      "xml": "FrameXML/PlayerFrame.xml PlayerStatusTexture (190x66 at TOPLEFT 35,-8, alphaMode ADD; yellow when resting, red in combat)",
+      "texCoords": {
+        "left": 0,
+        "right": 0.74609375,
+        "top": 0,
+        "bottom": 0.53125
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 191,
+        "h": 68
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/player-status-glow-alpha.png",
+    "notes": "The glow around the player frame; white, the game tints it (1,0.88,0.25 resting; 1,0,0 combat)."
+  },
+  {
+    "name": "attack-status",
+    "file": "assets/sprites/vfx/attack-status.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-Player-AttackStatus.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-Player-AttackStatus.png",
+      "xml": "FrameXML/PetFrame.xml PetAttackModeTexture (ADD; TexCoords 0.703125-1 for the pet)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/attack-status-alpha.png",
+    "notes": "Red combat glow pieces: ring, bar, small ring."
+  },
+  {
+    "name": "rest-glow",
+    "file": "assets/sprites/vfx/rest-glow.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/CharacterFrame/UI-StateIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/CharacterFrame/UI-StateIcon.png",
+      "xml": "FrameXML/PlayerFrame.xml PlayerRestGlow (32x32, alphaMode ADD)",
+      "texCoords": {
+        "left": 0,
+        "right": 0.5,
+        "top": 0.5,
+        "bottom": 1.0
+      },
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/rest-glow-alpha.png"
+  },
+  {
+    "name": "attack-glow",
+    "file": "assets/sprites/vfx/attack-glow.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/CharacterFrame/UI-StateIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/CharacterFrame/UI-StateIcon.png",
+      "xml": "FrameXML/PlayerFrame.xml PlayerAttackGlow (32x32, alphaMode ADD)",
+      "texCoords": {
+        "left": 0.5,
+        "right": 1.0,
+        "top": 0.5,
+        "bottom": 1.0
+      },
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/attack-glow-alpha.png"
+  },
+  {
+    "name": "spell-shadow-acceptable",
+    "file": "assets/sprites/vfx/spell-shadow-acceptable.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/SpellShadow/Spell-Shadow-Acceptable.blp",
+      "png": "assets/raw/vanilla/png/Interface/SpellShadow/Spell-Shadow-Acceptable.png",
+      "xml": "ground-target circle (SpellShadow)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Green ground-targeting rune circle, 256x256, real alpha."
+  },
+  {
+    "name": "spell-shadow-unacceptable",
+    "file": "assets/sprites/vfx/spell-shadow-unacceptable.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/SpellShadow/Spell-Shadow-Unacceptable.blp",
+      "png": "assets/raw/vanilla/png/Interface/SpellShadow/Spell-Shadow-Unacceptable.png",
+      "xml": "SpellShadow"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The red 'not here' sign."
+  },
+  {
+    "name": "minimap-ping",
+    "file": "assets/sprites/vfx/minimap-ping.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Minimap/Ping/ping4.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/Ping/ping4.png",
+      "xml": "FrameXML/Minimap.xml MiniMapPing (MinimapPing.mdx textures)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/minimap-ping-alpha.png"
+  },
+  {
+    "name": "minimap-ping-dot",
+    "file": "assets/sprites/vfx/minimap-ping-dot.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Minimap/Ping/ping2.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/Ping/ping2.png",
+      "xml": "FrameXML/Minimap.xml MiniMapPing (MinimapPing.mdx textures)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/minimap-ping-dot-alpha.png"
+  },
+  {
+    "name": "minimap-ping-arrows",
+    "file": "assets/sprites/vfx/minimap-ping-arrows.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Minimap/Ping/ping5.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/Ping/ping5.png",
+      "xml": "FrameXML/Minimap.xml MiniMapPing (MinimapPing.mdx textures)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/minimap-ping-arrows-alpha.png"
+  },
+  {
+    "name": "minimap-arrow-glow",
+    "file": "assets/sprites/vfx/minimap-arrow-glow.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/Rotating-MinimapArrow-Glow.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/Rotating-MinimapArrow-Glow.png",
+      "xml": "Minimap"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/minimap-arrow-glow-alpha.png"
+  },
+  {
+    "name": "selection-circle",
+    "file": "assets/sprites/vfx/selection-circle.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/SelectionCircle/Selection_SelectionA.blp",
+      "png": "assets/raw/vanilla/png/Interface/SelectionCircle/Selection_SelectionA.png",
+      "xml": "SelectionCircle (target circle under units)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Green selection arc and bar pieces, real alpha."
+  },
+  {
+    "name": "exhaustion-tick-glow",
+    "file": "assets/sprites/vfx/exhaustion-tick-glow.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-ExhaustionTickHighlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-ExhaustionTickHighlight.png",
+      "xml": "MainMenuBar.xml ExhaustionTick HighlightTexture ADD"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/exhaustion-tick-glow-alpha.png"
+  },
+  {
+    "name": "glue-panel-button-glow",
+    "file": "assets/sprites/vfx/glue-panel-button-glow.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/Common/Glue-Panel-Button-Glow.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Common/Glue-Panel-Button-Glow.png",
+      "xml": "GlueXML/GlueTemplates.xml (login screen buttons)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/glue-panel-button-glow-alpha.png"
+  },
+  {
+    "name": "glue-panel-button-highlight",
+    "file": "assets/sprites/vfx/glue-panel-button-highlight.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/Common/Glue-Panel-Button-Highlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Common/Glue-Panel-Button-Highlight.png",
+      "xml": "GlueXML/GlueTemplates.xml (login screen buttons)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/glue-panel-button-highlight-alpha.png"
+  },
+  {
+    "name": "glues-bigbutton-glow",
+    "file": "assets/sprites/vfx/glues-bigbutton-glow.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/Common/Glues-BigButton-Glow.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Common/Glues-BigButton-Glow.png",
+      "xml": "GlueXML/GlueTemplates.xml (login screen buttons)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/glues-bigbutton-glow-alpha.png"
+  },
+  {
+    "name": "glues-bigbutton-highlight",
+    "file": "assets/sprites/vfx/glues-bigbutton-highlight.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/Common/Glues-BigButton-Highlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Common/Glues-BigButton-Highlight.png",
+      "xml": "GlueXML/GlueTemplates.xml (login screen buttons)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/glues-bigbutton-highlight-alpha.png"
+  },
+  {
+    "name": "glues-bigbutton-rays",
+    "file": "assets/sprites/vfx/glues-bigbutton-rays.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/Common/Glues-BigButton-Rays.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Common/Glues-BigButton-Rays.png",
+      "xml": "GlueXML/GlueTemplates.xml (login screen buttons)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/glues-bigbutton-rays-alpha.png"
+  },
+  {
+    "name": "glues-checkbox-highlight",
+    "file": "assets/sprites/vfx/glues-checkbox-highlight.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Glues/Login/Glues-CheckBox-Highlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Login/Glues-CheckBox-Highlight.png",
+      "xml": "GlueXML/AccountLogin.xml"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "clouds-human",
+    "file": "assets/sprites/vfx/clouds-human.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_Human/MM_clouds_03.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_Human/MM_clouds_03.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: soft clouds with alpha; repeats horizontally."
+  },
+  {
+    "name": "clouds-mainmenu",
+    "file": "assets/sprites/vfx/clouds-mainmenu.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_MainMenu/MM_clouds_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_MainMenu/MM_clouds_01.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: soft clouds with alpha; repeats horizontally."
+  },
+  {
+    "name": "clouds-scourge",
+    "file": "assets/sprites/vfx/clouds-scourge.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_Scourge/MM_clouds_02.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_Scourge/MM_clouds_02.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: soft clouds with alpha; repeats horizontally."
+  },
+  {
+    "name": "clouds-orc",
+    "file": "assets/sprites/vfx/clouds-orc.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_Orc/mm_orc_clouds_01.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_Orc/mm_orc_clouds_01.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: soft clouds with alpha; repeats horizontally."
+  },
+  {
+    "name": "clouds-tauren",
+    "file": "assets/sprites/vfx/clouds-tauren.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_Tauren/clouds.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_Tauren/clouds.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: soft clouds with alpha; repeats horizontally."
+  },
+  {
+    "name": "clouds-nightelf",
+    "file": "assets/sprites/vfx/clouds-nightelf.png",
+    "w": 512,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_NightElf/aa_NE_clouds.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_NightElf/aa_NE_clouds.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: soft clouds with alpha; repeats horizontally."
+  },
+  {
+    "name": "glow-generic",
+    "file": "assets/sprites/vfx/glow-generic.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_NightElf/GenericGlow2_32.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_NightElf/GenericGlow2_32.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/glow-generic-alpha.png",
+    "notes": "Login-screen scene texture: light/smoke element."
+  },
+  {
+    "name": "glow-moonwell",
+    "file": "assets/sprites/vfx/glow-moonwell.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_NightElf/aa_moonwell_glow.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_NightElf/aa_moonwell_glow.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: light/smoke element."
+  },
+  {
+    "name": "energy",
+    "file": "assets/sprites/vfx/energy.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_MainMenu/Energy1.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_MainMenu/Energy1.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vfx/energy-alpha.png",
+    "notes": "Login-screen scene texture: light/smoke element."
+  },
+  {
+    "name": "flame-lick",
+    "file": "assets/sprites/vfx/flame-lick.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_MainMenu/FlameLick.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_MainMenu/FlameLick.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: light/smoke element."
+  },
+  {
+    "name": "gradient-circle",
+    "file": "assets/sprites/vfx/gradient-circle.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_Human/gradient5Circle.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_Human/gradient5Circle.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Login-screen scene texture: light/smoke element."
+  },
+  {
+    "name": "snow",
+    "file": "assets/sprites/vfx/snow.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "texture": "Interface/Glues/Models/UI_Dwarf/snow.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/Models/UI_Dwarf/snow.png",
+      "xml": "Glues/Models (login screen scene textures)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Login-screen scene texture: light/smoke element."
+  }
+]

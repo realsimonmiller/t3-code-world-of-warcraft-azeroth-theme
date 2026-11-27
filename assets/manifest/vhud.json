@@ -1,0 +1,2849 @@
+[
+  {
+    "name": "actionbar-dwarf",
+    "file": "assets/sprites/vhud/actionbar-dwarf.png",
+    "w": 1216,
+    "h": 128,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10)",
+      "bands": [
+        {
+          "y": 203,
+          "h": 53
+        },
+        {
+          "y": 139,
+          "h": 53
+        },
+        {
+          "y": 75,
+          "h": 53
+        },
+        {
+          "y": 11,
+          "h": 53
+        }
+      ],
+      "texCoordsBands": [
+        {
+          "top": 0.79296875,
+          "bottom": 1.0
+        },
+        {
+          "top": 0.54296875,
+          "bottom": 0.75
+        },
+        {
+          "top": 0.29296875,
+          "bottom": 0.5
+        },
+        {
+          "top": 0.04296875,
+          "bottom": 0.25
+        }
+      ],
+      "endCaps": "Interface/MainMenuBar/UI-MainMenuBar-EndCap-Dwarf.blp at BOTTOM x-544 and x+544 (right mirrored, TexCoords 1,0,0,1)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "The whole main bar, empty, as the game assembles it: bar 1024x53 at x96 y75 (XP frame rows 0-10 of it, bar art rows 10-53), Dwarf end caps 128x128 at x0 and x1088. XP cells are transparent: put the XP fill (or the game's black at 50% alpha, 1024x13) behind rows 75-88. Fixed art: draw at its own size, do not stretch."
+  },
+  {
+    "name": "actionbar-dwarf-keyring",
+    "file": "assets/sprites/vhud/actionbar-dwarf-keyring.png",
+    "w": 1216,
+    "h": 128,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-KeyRing.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-KeyRing.png",
+      "xml": "FrameXML/MainMenuBar.lua MainMenuBar_UpdateKeyRing",
+      "texCoordsBands": [
+        {
+          "texture": 2,
+          "top": 0.6640625,
+          "bottom": 1
+        },
+        {
+          "texture": 3,
+          "top": 0.1640625,
+          "bottom": 0.5
+        }
+      ]
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "The bar once a key is owned: Texture2/3 swapped to UI-MainMenuBar-KeyRing, which adds the keyring pocket left of the bags. Same layout as actionbar-dwarf."
+  },
+  {
+    "name": "actionbar-dwarf-nocaps",
+    "file": "assets/sprites/vhud/actionbar-dwarf-nocaps.png",
+    "w": 1024,
+    "h": 53,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "The bar alone, 1024x53 = the MainMenuBar frame (XP frame rows 0-10, bar rows 10-53). End caps sit at x-96 and x992, bottom-aligned."
+  },
+  {
+    "name": "actionbar-slots12",
+    "file": "assets/sprites/vhud/actionbar-slots12.png",
+    "w": 512,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 0-512 = MainMenuBarTexture0 + Texture1",
+      "rects": [
+        {
+          "x": 0,
+          "y": 213,
+          "w": 256,
+          "h": 43
+        },
+        {
+          "x": 0,
+          "y": 149,
+          "w": 256,
+          "h": 43
+        }
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The 12-button section: left end (8 px) + 12 pockets at pitch 42 (ActionButton1 at x8 y4 from the bottom, 36x36, then +6). Fixed: draw at 512x43."
+  },
+  {
+    "name": "actionbar-slot",
+    "file": "assets/sprites/vhud/actionbar-slot.png",
+    "w": 42,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); the 10th pocket (bar x 386-428)",
+      "rect": {
+        "x": 130,
+        "y": 149,
+        "w": 42,
+        "h": 43
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "repeat",
+      "period": 42,
+      "y": "none"
+    },
+    "notes": "ONE slot tile that repeats: the pocket (button at x0-36, y3-39 of the tile; the game's button is 36x36 at 4 px above the bar bottom) + the 6 px separator on its right. Repeat at its own width 42 (background-repeat: repeat-x, never stretch). Start the row after actionbar-left-end; the last tile's separator closes the row. Hand-drawn pockets differ slightly from each other, so a repeated row is very close to, not identical with, the game's own 12."
+  },
+  {
+    "name": "actionbar-left-end",
+    "file": "assets/sprites/vhud/actionbar-left-end.png",
+    "w": 8,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 0-8"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Left end of the bar before the first pocket (bar x 0-8). Fixed."
+  },
+  {
+    "name": "actionbar-page",
+    "file": "assets/sprites/vhud/actionbar-page.png",
+    "w": 38,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 512-550"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Action page section (bar x 512-550): two pockets for the page arrows (ActionBarUpButton centred at x522 y22 from the top of the 53 px bar, i.e. y12 of this 43 px art, DownButton at y32) and the page number box (MainMenuBarPageNumber centred x+30 y-5 from the bar centre). Fixed."
+  },
+  {
+    "name": "actionbar-perf",
+    "file": "assets/sprites/vhud/actionbar-perf.png",
+    "w": 46,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 766-812"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The performance (latency) bar pocket and its separators (bar x 766-812). The transparent window at x17-30 shows vhud/performance-bar behind it (MainMenuBarPerformanceBarFrame BOTTOMRIGHT -227 -10, 16x64 texture drawn 20x66, vertex coloured green/yellow/red by latency). Fixed."
+  },
+  {
+    "name": "actionbar-bags",
+    "file": "assets/sprites/vhud/actionbar-bags.png",
+    "w": 212,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 812-1024"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The bag section and the bar's right end (bar x 812-1024): four bag pockets and the backpack pocket (MainMenuBarBackpackButton BOTTOMRIGHT -6 2, 37x37; CharacterBag0-3Slot 37x37 left of it with -5 gaps). Fixed."
+  },
+  {
+    "name": "actionbar-right-end",
+    "file": "assets/sprites/vhud/actionbar-right-end.png",
+    "w": 8,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 1016-1024"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Right end of the bar after the backpack pocket (bar x 1016-1024). Fixed."
+  },
+  {
+    "name": "actionbar-recess",
+    "file": "assets/sprites/vhud/actionbar-recess.png",
+    "w": 85,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 550-572 (left), 648-689 (middle tile), 744-766 (right)"
+    },
+    "kind": "threeslice",
+    "scale": 1,
+    "slice": {
+      "left": 22,
+      "right": 22,
+      "repeat": "repeat"
+    },
+    "tiling": {
+      "x": "repeat",
+      "period": 41
+    },
+    "notes": "The dark recess where the micro buttons sit, for any width: left cap 22, middle 41 px tile (repeat, do not stretch: it is noisy stone, a stretch smears it), right cap 22. The one plain section of the bar: use it as the bar's filler where T3 needs width. 1.12 has no separate stone filler texture."
+  },
+  {
+    "name": "actionbar-micro",
+    "file": "assets/sprites/vhud/actionbar-micro.png",
+    "w": 216,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 550-766"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The micro-button section as the game has it (216x43). CharacterMicroButton at x552 (x2 here), y2 from the bottom; 8 buttons 29x58 at pitch 26 (each overlaps the next by 3), reaching 18 px above the bar."
+  },
+  {
+    "name": "xpbar-frame",
+    "file": "assets/sprites/vhud/xpbar-frame.png",
+    "w": 1024,
+    "h": 10,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuXPBarTexture0-3 (256x10, BOTTOM y+3 in MainMenuExpBar)",
+      "texCoordsBands": [
+        {
+          "top": 0.79296875,
+          "bottom": 0.83203125
+        },
+        {
+          "top": 0.54296875,
+          "bottom": 0.58203125
+        },
+        {
+          "top": 0.29296875,
+          "bottom": 0.33203125
+        },
+        {
+          "top": 0.04296875,
+          "bottom": 0.08203125
+        }
+      ]
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "The XP bar frame, 1024x10: 20 cells, transparent inside. It sits on rows 0-10 of the 53 px bar; the fill (MainMenuExpBar, 1024x13, rows 0-13) shows through the cells. Fixed at 1024, or use xpbar-frame-tile for other widths."
+  },
+  {
+    "name": "xpbar-frame-tile",
+    "file": "assets/sprites/vhud/xpbar-frame-tile.png",
+    "w": 63,
+    "h": 10,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "MainMenuXPBarTexture0 (bar x 0-6 left end, 56-107 one cell + divider), MainMenuXPBarTexture3 (bar x 1018-1024 right end)"
+    },
+    "kind": "threeslice",
+    "scale": 1,
+    "slice": {
+      "left": 6,
+      "right": 6,
+      "repeat": "repeat"
+    },
+    "tiling": {
+      "x": "repeat",
+      "period": 51
+    },
+    "notes": "XP frame for any width: left end 6, one 51 px cell (48 transparent + 3 px divider) that repeats, right end 6. The game's cells are 51 apart. Repeat, never stretch."
+  },
+  {
+    "name": "xpbar-empty",
+    "file": "assets/sprites/vhud/xpbar-empty.png",
+    "w": 1024,
+    "h": 13,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "MainMenuExpBar: BACKGROUND Color 0,0,0,0.5 (1024x13) + MainMenuXPBarTexture0-3"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "The XP bar with no XP, as the game shows it: 50% black under the frame, 1024x13 (the bottom 3 rows go under the bar art)."
+  },
+  {
+    "name": "actionbar-human",
+    "file": "assets/sprites/vhud/actionbar-human.png",
+    "w": 1216,
+    "h": 128,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Human.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Human.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10)",
+      "bands": [
+        {
+          "y": 203,
+          "h": 53
+        },
+        {
+          "y": 139,
+          "h": 53
+        },
+        {
+          "y": 75,
+          "h": 53
+        },
+        {
+          "y": 11,
+          "h": 53
+        }
+      ],
+      "texCoordsBands": [
+        {
+          "top": 0.79296875,
+          "bottom": 1.0
+        },
+        {
+          "top": 0.54296875,
+          "bottom": 0.75
+        },
+        {
+          "top": 0.29296875,
+          "bottom": 0.5
+        },
+        {
+          "top": 0.04296875,
+          "bottom": 0.25
+        }
+      ],
+      "endCaps": "Interface/MainMenuBar/UI-MainMenuBar-EndCap-Human.blp at BOTTOM x-544 and x+544 (right mirrored, TexCoords 1,0,0,1)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "The whole main bar, empty, as the game assembles it: bar 1024x53 at x96 y75 (XP frame rows 0-10 of it, bar art rows 10-53), Human end caps 128x128 at x0 and x1088. XP cells are transparent: put the XP fill (or the game's black at 50% alpha, 1024x13) behind rows 75-88. 1.12 itself only uses the Dwarf texture; this race variant is in the files but unused by FrameXML. Fixed art: draw at its own size, do not stretch."
+  },
+  {
+    "name": "actionbar-slots12-human",
+    "file": "assets/sprites/vhud/actionbar-slots12-human.png",
+    "w": 512,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Human.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Human.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 0-512 = MainMenuBarTexture0 + Texture1",
+      "rects": [
+        {
+          "x": 0,
+          "y": 213,
+          "w": 256,
+          "h": 43
+        },
+        {
+          "x": 0,
+          "y": 149,
+          "w": 256,
+          "h": 43
+        }
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The 12-button section: left end (8 px) + 12 pockets at pitch 42 (ActionButton1 at x8 y4 from the bottom, 36x36, then +6). Fixed: draw at 512x43."
+  },
+  {
+    "name": "actionbar-slot-human",
+    "file": "assets/sprites/vhud/actionbar-slot-human.png",
+    "w": 42,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Human.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Human.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); the 10th pocket (bar x 386-428)",
+      "rect": {
+        "x": 130,
+        "y": 149,
+        "w": 42,
+        "h": 43
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "repeat",
+      "period": 42,
+      "y": "none"
+    },
+    "notes": "ONE slot tile that repeats: the pocket (button at x0-36, y3-39 of the tile; the game's button is 36x36 at 4 px above the bar bottom) + the 6 px separator on its right. Repeat at its own width 42 (background-repeat: repeat-x, never stretch). Start the row after actionbar-left-end; the last tile's separator closes the row. Hand-drawn pockets differ slightly from each other, so a repeated row is very close to, not identical with, the game's own 12."
+  },
+  {
+    "name": "actionbar-nightelf",
+    "file": "assets/sprites/vhud/actionbar-nightelf.png",
+    "w": 1216,
+    "h": 128,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-NightElf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-NightElf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10)",
+      "bands": [
+        {
+          "y": 203,
+          "h": 53
+        },
+        {
+          "y": 139,
+          "h": 53
+        },
+        {
+          "y": 75,
+          "h": 53
+        },
+        {
+          "y": 11,
+          "h": 53
+        }
+      ],
+      "texCoordsBands": [
+        {
+          "top": 0.79296875,
+          "bottom": 1.0
+        },
+        {
+          "top": 0.54296875,
+          "bottom": 0.75
+        },
+        {
+          "top": 0.29296875,
+          "bottom": 0.5
+        },
+        {
+          "top": 0.04296875,
+          "bottom": 0.25
+        }
+      ],
+      "endCaps": "Interface/MainMenuBar/UI-MainMenuBar-EndCap-Dwarf.blp at BOTTOM x-544 and x+544 (right mirrored, TexCoords 1,0,0,1)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "The whole main bar, empty, as the game assembles it: bar 1024x53 at x96 y75 (XP frame rows 0-10 of it, bar art rows 10-53), Dwarf end caps 128x128 at x0 and x1088. XP cells are transparent: put the XP fill (or the game's black at 50% alpha, 1024x13) behind rows 75-88. 1.12 itself only uses the Dwarf texture; this race variant is in the files but unused by FrameXML. Fixed art: draw at its own size, do not stretch."
+  },
+  {
+    "name": "actionbar-slots12-nightelf",
+    "file": "assets/sprites/vhud/actionbar-slots12-nightelf.png",
+    "w": 512,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-NightElf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-NightElf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); bar x 0-512 = MainMenuBarTexture0 + Texture1",
+      "rects": [
+        {
+          "x": 0,
+          "y": 213,
+          "w": 256,
+          "h": 43
+        },
+        {
+          "x": 0,
+          "y": 149,
+          "w": 256,
+          "h": 43
+        }
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The 12-button section: left end (8 px) + 12 pockets at pitch 42 (ActionButton1 at x8 y4 from the bottom, 36x36, then +6). Fixed: draw at 512x43."
+  },
+  {
+    "name": "actionbar-slot-nightelf",
+    "file": "assets/sprites/vhud/actionbar-slot-nightelf.png",
+    "w": 42,
+    "h": 43,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-NightElf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-NightElf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarArtFrame: MainMenuBarTexture0-3 (256x43) + MainMenuExpBar: MainMenuXPBarTexture0-3 (256x10); the 10th pocket (bar x 386-428)",
+      "rect": {
+        "x": 130,
+        "y": 149,
+        "w": 42,
+        "h": 43
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "repeat",
+      "period": 42,
+      "y": "none"
+    },
+    "notes": "ONE slot tile that repeats: the pocket (button at x0-36, y3-39 of the tile; the game's button is 36x36 at 4 px above the bar bottom) + the 6 px separator on its right. Repeat at its own width 42 (background-repeat: repeat-x, never stretch). Start the row after actionbar-left-end; the last tile's separator closes the row. Hand-drawn pockets differ slightly from each other, so a repeated row is very close to, not identical with, the game's own 12."
+  },
+  {
+    "name": "gryphon-left",
+    "file": "assets/sprites/vhud/gryphon-left.png",
+    "w": 128,
+    "h": 76,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-EndCap-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-EndCap-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarLeftEndCap (128x128, BOTTOM x-544)",
+      "rect": {
+        "x": 0,
+        "y": 52,
+        "w": 128,
+        "h": 76
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "offset": {
+      "x": -96,
+      "y": -23,
+      "bottom": 0,
+      "relativeTo": "the 1024x53 bar's top-left; bottom = px above the bar's bottom edge"
+    },
+    "notes": "Left end cap, cut tight from the 128x128 texture (rect x0 y52). Its left edge is 96 px left of the bar, its top 23 px above the bar top, its bottom on the bar's bottom edge. Drawn over the bar (OVERLAY). Fixed. "
+  },
+  {
+    "name": "gryphon-right",
+    "file": "assets/sprites/vhud/gryphon-right.png",
+    "w": 128,
+    "h": 76,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-EndCap-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-EndCap-Dwarf.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarRightEndCap (128x128, BOTTOM x+544, TexCoords 1,0,0,1)",
+      "rect": {
+        "x": 0,
+        "y": 52,
+        "w": 128,
+        "h": 76
+      },
+      "flip": "h"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "offset": {
+      "x": 992,
+      "fromRight": 32,
+      "y": -23,
+      "bottom": 0,
+      "relativeTo": "x: the 1024x53 bar's top-left; fromRight: the cap's left edge this many px left of the bar's right end (use this for bars of other widths)"
+    },
+    "notes": "Right end cap, the mirrored left one. Its left edge at bar x 992 (overlapping the bar's last 32 px), right edge 96 px past the bar. Fixed. "
+  },
+  {
+    "name": "lion-left",
+    "file": "assets/sprites/vhud/lion-left.png",
+    "w": 128,
+    "h": 86,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-EndCap-Human.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-EndCap-Human.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarLeftEndCap (128x128, BOTTOM x-544)",
+      "rect": {
+        "x": 0,
+        "y": 42,
+        "w": 128,
+        "h": 86
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "offset": {
+      "x": -96,
+      "y": -33,
+      "bottom": 0,
+      "relativeTo": "the 1024x53 bar's top-left; bottom = px above the bar's bottom edge"
+    },
+    "notes": "Left end cap, cut tight from the 128x128 texture (rect x0 y42). Its left edge is 96 px left of the bar, its top 33 px above the bar top, its bottom on the bar's bottom edge. Drawn over the bar (OVERLAY). Fixed. 1.12 FrameXML only uses the Dwarf gryphon; the Human lion is in the files and pairs with the Human bar."
+  },
+  {
+    "name": "lion-right",
+    "file": "assets/sprites/vhud/lion-right.png",
+    "w": 128,
+    "h": 86,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-EndCap-Human.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-EndCap-Human.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarRightEndCap (128x128, BOTTOM x+544, TexCoords 1,0,0,1)",
+      "rect": {
+        "x": 0,
+        "y": 42,
+        "w": 128,
+        "h": 86
+      },
+      "flip": "h"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "offset": {
+      "x": 992,
+      "fromRight": 32,
+      "y": -33,
+      "bottom": 0,
+      "relativeTo": "x: the 1024x53 bar's top-left; fromRight: the cap's left edge this many px left of the bar's right end (use this for bars of other widths)"
+    },
+    "notes": "Right end cap, the mirrored left one. Its left edge at bar x 992 (overlapping the bar's last 32 px), right edge 96 px past the bar. Fixed. 1.12 FrameXML only uses the Dwarf gryphon; the Human lion is in the files and pairs with the Human bar."
+  },
+  {
+    "name": "quickslot2",
+    "file": "assets/sprites/vhud/quickslot2.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-Quickslot2.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Quickslot2.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml ActionButtonTemplate NormalTexture (66x66, CENTER 0,-1 on a 36x36 button)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The action button's normal frame. The game draws this 64x64 texture at 66x66 centred 1 px low on the 36x36 button; its visible ring is 39x39 at x12-51."
+  },
+  {
+    "name": "quickslot",
+    "file": "assets/sprites/vhud/quickslot.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-Quickslot.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Quickslot.png",
+      "xml": "used as the empty slot face (bags, rewards)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Empty slot with a dark face; ring at x12-51."
+  },
+  {
+    "name": "quickslot-depress",
+    "file": "assets/sprites/vhud/quickslot-depress.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-Quickslot-Depress.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Quickslot-Depress.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml ActionButtonTemplate PushedTexture (36x36)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Pressed state: drawn over the 36x36 button (the texture is the whole 64 squeezed to 36 in game)."
+  },
+  {
+    "name": "quickslot-red",
+    "file": "assets/sprites/vhud/quickslot-red.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-QuickslotRed.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-QuickslotRed.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml ActionButtonTemplate $parentFlash (auto-attack flash)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The red flash over a button (attack / not usable cue)."
+  },
+  {
+    "name": "button-highlight-square",
+    "file": "assets/sprites/vhud/button-highlight-square.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/ButtonHilight-Square.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/ButtonHilight-Square.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml ActionButtonTemplate HighlightTexture alphaMode ADD"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/button-highlight-square-alpha.png",
+    "notes": "Hover highlight, drawn additively over the 36x36 button."
+  },
+  {
+    "name": "button-highlight-square-quickslot",
+    "file": "assets/sprites/vhud/button-highlight-square-quickslot.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/ButtonHilight-SquareQuickslot.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/ButtonHilight-SquareQuickslot.png",
+      "xml": "Buttons (bag/item hover)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/button-highlight-square-quickslot-alpha.png"
+  },
+  {
+    "name": "checkbutton-highlight",
+    "file": "assets/sprites/vhud/checkbutton-highlight.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/CheckButtonHilight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/CheckButtonHilight.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml ActionButtonTemplate CheckedTexture alphaMode ADD"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/checkbutton-highlight-alpha.png",
+    "notes": "Checked (active spell) state: gold glow, additive, over the 36x36 button."
+  },
+  {
+    "name": "actionbutton-border",
+    "file": "assets/sprites/vhud/actionbutton-border.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-ActionButton-Border.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-ActionButton-Border.png",
+      "xml": "FrameXML/ActionButtonTemplate.xml ActionButtonTemplate $parentBorder (62x62 CENTER, alphaMode ADD)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/actionbutton-border-alpha.png",
+    "notes": "The border shown around an action button (62x62 centred on the 36x36 button), additive. White: the game tints it."
+  },
+  {
+    "name": "actionbutton-border-equipped",
+    "file": "assets/sprites/vhud/actionbutton-border-equipped.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-ActionButton-Border.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-ActionButton-Border.png",
+      "xml": "FrameXML/ActionButton.lua ActionButton_Update: border:SetVertexColor(0, 1.0, 0, 0.35) when IsEquippedAction",
+      "vertexColour": [
+        0,
+        1.0,
+        0,
+        0.35
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/actionbutton-border-equipped-alpha.png",
+    "notes": "Equipped-item border: the action border with the game's vertex colour (0,1,0) applied; the game also sets alpha 0.35, so draw it at opacity .35."
+  },
+  {
+    "name": "autocast-overlay",
+    "file": "assets/sprites/vhud/autocast-overlay.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-AutoCastableOverlay.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-AutoCastableOverlay.png",
+      "xml": "FrameXML/PetActionBarFrame.xml $parentAutoCastable"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Auto-castable corner marks (pet bar). The 1.12 auto-cast swirl itself is a model (UI-AutoCastButton.mdx), not a texture."
+  },
+  {
+    "name": "empty-slot",
+    "file": "assets/sprites/vhud/empty-slot.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-EmptySlot.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-EmptySlot.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Empty item slot (bags)."
+  },
+  {
+    "name": "page-up-up",
+    "file": "assets/sprites/vhud/page-up-up.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenu-ScrollUpButton-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenu-ScrollUpButton-Up.png",
+      "xml": "FrameXML/ActionBarFrame.xml ActionBarUpButton (32x32, CENTER at x522 y-22)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "page-up-down",
+    "file": "assets/sprites/vhud/page-up-down.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenu-ScrollUpButton-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenu-ScrollUpButton-Down.png",
+      "xml": "FrameXML/ActionBarFrame.xml ActionBarUpButton (32x32, CENTER at x522 y-22)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "page-up-highlight",
+    "file": "assets/sprites/vhud/page-up-highlight.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenu-ScrollUpButton-Highlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenu-ScrollUpButton-Highlight.png",
+      "xml": "FrameXML/ActionBarFrame.xml ActionBarUpButton (32x32, CENTER at x522 y-22) HighlightTexture alphaMode ADD"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/page-up-highlight-alpha.png"
+  },
+  {
+    "name": "page-up-disabled",
+    "file": "assets/sprites/vhud/page-up-disabled.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenu-ScrollUpButton-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenu-ScrollUpButton-Disabled.png",
+      "xml": "FrameXML/ActionBarFrame.xml ActionBarUpButton (32x32, CENTER at x522 y-22) (the XML uses Buttons/UI-ScrollBar-ScrollUpButton-Disabled; this is the bar's own)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "page-down-up",
+    "file": "assets/sprites/vhud/page-down-up.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenu-ScrollDownButton-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenu-ScrollDownButton-Up.png",
+      "xml": "FrameXML/ActionBarFrame.xml ActionBarDownButton (32x32, CENTER at x522 y-42)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "page-down-down",
+    "file": "assets/sprites/vhud/page-down-down.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenu-ScrollDownButton-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenu-ScrollDownButton-Down.png",
+      "xml": "FrameXML/ActionBarFrame.xml ActionBarDownButton (32x32, CENTER at x522 y-42)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "page-down-highlight",
+    "file": "assets/sprites/vhud/page-down-highlight.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenu-ScrollDownButton-Highlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenu-ScrollDownButton-Highlight.png",
+      "xml": "FrameXML/ActionBarFrame.xml ActionBarDownButton (32x32, CENTER at x522 y-42) HighlightTexture alphaMode ADD"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/page-down-highlight-alpha.png"
+  },
+  {
+    "name": "page-down-disabled",
+    "file": "assets/sprites/vhud/page-down-disabled.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenu-ScrollDownButton-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenu-ScrollDownButton-Disabled.png",
+      "xml": "FrameXML/ActionBarFrame.xml ActionBarDownButton (32x32, CENTER at x522 y-42) (the XML uses Buttons/UI-ScrollBar-ScrollDownButton-Disabled; this is the bar's own)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-character-up",
+    "file": "assets/sprites/vhud/micro-character-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButtonCharacter-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButtonCharacter-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "32x64 texture; the game draws it on a 29x58 button (slightly squeezed), the top 18 px overhang above the bar. Character's portrait is drawn in at 18x25, y-28."
+  },
+  {
+    "name": "micro-character-down",
+    "file": "assets/sprites/vhud/micro-character-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButtonCharacter-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButtonCharacter-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-character-nightelf-up",
+    "file": "assets/sprites/vhud/micro-character-nightelf-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-CharacterNightElf-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-CharacterNightElf-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-character-nightelf-down",
+    "file": "assets/sprites/vhud/micro-character-nightelf-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-CharacterNightElf-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-CharacterNightElf-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-character-nightelf-disabled",
+    "file": "assets/sprites/vhud/micro-character-nightelf-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-CharacterNightElf-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-CharacterNightElf-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-spellbook-up",
+    "file": "assets/sprites/vhud/micro-spellbook-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Spellbook-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Spellbook-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-spellbook-down",
+    "file": "assets/sprites/vhud/micro-spellbook-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Spellbook-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Spellbook-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-spellbook-disabled",
+    "file": "assets/sprites/vhud/micro-spellbook-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Spellbook-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Spellbook-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-talents-up",
+    "file": "assets/sprites/vhud/micro-talents-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Talents-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Talents-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-talents-down",
+    "file": "assets/sprites/vhud/micro-talents-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Talents-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Talents-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-talents-disabled",
+    "file": "assets/sprites/vhud/micro-talents-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Talents-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Talents-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-quest-up",
+    "file": "assets/sprites/vhud/micro-quest-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Quest-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Quest-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-quest-down",
+    "file": "assets/sprites/vhud/micro-quest-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Quest-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Quest-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-quest-disabled",
+    "file": "assets/sprites/vhud/micro-quest-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Quest-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Quest-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-socials-up",
+    "file": "assets/sprites/vhud/micro-socials-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Socials-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Socials-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-socials-down",
+    "file": "assets/sprites/vhud/micro-socials-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Socials-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Socials-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-socials-disabled",
+    "file": "assets/sprites/vhud/micro-socials-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Socials-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Socials-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-world-up",
+    "file": "assets/sprites/vhud/micro-world-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-World-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-World-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-world-down",
+    "file": "assets/sprites/vhud/micro-world-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-World-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-World-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-world-disabled",
+    "file": "assets/sprites/vhud/micro-world-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-World-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-World-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-mainmenu-up",
+    "file": "assets/sprites/vhud/micro-mainmenu-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-MainMenu-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-MainMenu-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-mainmenu-down",
+    "file": "assets/sprites/vhud/micro-mainmenu-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-MainMenu-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-MainMenu-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-mainmenu-disabled",
+    "file": "assets/sprites/vhud/micro-mainmenu-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-MainMenu-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-MainMenu-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-help-up",
+    "file": "assets/sprites/vhud/micro-help-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Help-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Help-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-help-down",
+    "file": "assets/sprites/vhud/micro-help-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Help-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Help-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-help-disabled",
+    "file": "assets/sprites/vhud/micro-help-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Help-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Help-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-abilities-up",
+    "file": "assets/sprites/vhud/micro-abilities-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Abilities-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Abilities-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-abilities-down",
+    "file": "assets/sprites/vhud/micro-abilities-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Abilities-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Abilities-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-abilities-disabled",
+    "file": "assets/sprites/vhud/micro-abilities-disabled.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Abilities-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Abilities-Disabled.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-bug-up",
+    "file": "assets/sprites/vhud/micro-bug-up.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Bug-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Bug-Up.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-bug-down",
+    "file": "assets/sprites/vhud/micro-bug-down.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Bug-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Bug-Down.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml MainMenuBarMicroButton (29x58; HitRectInsets top 18)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "micro-highlight",
+    "file": "assets/sprites/vhud/micro-highlight.png",
+    "w": 32,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-MicroButton-Hilight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-MicroButton-Hilight.png",
+      "xml": "FrameXML/MainMenuBarMicroButtons.xml HighlightTexture alphaMode ADD"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/micro-highlight-alpha.png"
+  },
+  {
+    "name": "backpack",
+    "file": "assets/sprites/vhud/backpack.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/Button-Backpack-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/Button-Backpack-Up.png",
+      "xml": "FrameXML/MainMenuBarBagButtons.xml MainMenuBarBackpackButton icon (37x37)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The backpack icon (shown at 37x37 inside the bag pocket)."
+  },
+  {
+    "name": "bag-slot-empty",
+    "file": "assets/sprites/vhud/bag-slot-empty.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/PaperDoll/UI-PaperDoll-Slot-Bag.blp",
+      "png": "assets/raw/vanilla/png/Interface/PaperDoll/UI-PaperDoll-Slot-Bag.png",
+      "xml": "FrameXML/MainMenuBarBagButtons.xml BagSlotButtonTemplate empty icon"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Empty bag slot icon."
+  },
+  {
+    "name": "keyring",
+    "file": "assets/sprites/vhud/keyring.png",
+    "w": 18,
+    "h": 39,
+    "source": {
+      "texture": "Interface/Buttons/UI-Button-KeyRing.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Button-KeyRing.png",
+      "xml": "FrameXML/MainMenuBarBagButtons.xml KeyRingButton NormalTexture (18x39)",
+      "texCoords": {
+        "left": 0,
+        "right": 0.5625,
+        "top": 0,
+        "bottom": 0.609375
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 39
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "keyring-down",
+    "file": "assets/sprites/vhud/keyring-down.png",
+    "w": 18,
+    "h": 39,
+    "source": {
+      "texture": "Interface/Buttons/UI-Button-KeyRing-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Button-KeyRing-Down.png",
+      "xml": "KeyRingButton PushedTexture",
+      "texCoords": {
+        "left": 0,
+        "right": 0.5625,
+        "top": 0,
+        "bottom": 0.609375
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 39
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "keyring-highlight",
+    "file": "assets/sprites/vhud/keyring-highlight.png",
+    "w": 18,
+    "h": 39,
+    "source": {
+      "texture": "Interface/Buttons/UI-Button-KeyRing-Highlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Button-KeyRing-Highlight.png",
+      "xml": "KeyRingButton HighlightTexture",
+      "texCoords": {
+        "left": 0,
+        "right": 0.5625,
+        "top": 0,
+        "bottom": 0.609375
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 39
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/keyring-highlight-alpha.png"
+  },
+  {
+    "name": "performance-bar",
+    "file": "assets/sprites/vhud/performance-bar.png",
+    "w": 16,
+    "h": 64,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-PerformanceBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-PerformanceBar.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuBarPerformanceBar (drawn 20x66, vertex colour 0,1,0 / 1,1,0 / 1,0,0)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Latency bar, white: the game tints it green, yellow or red. Shows through the window in actionbar-perf."
+  },
+  {
+    "name": "xpbar-tick",
+    "file": "assets/sprites/vhud/xpbar-tick.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-ExhaustionTickNormal.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-ExhaustionTickNormal.png",
+      "xml": "FrameXML/MainMenuBar.xml ExhaustionTick NormalTexture (32x32, CENTER on the XP bar at the rested point)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The rested-XP marker that sits on the XP bar."
+  },
+  {
+    "name": "xpbar-tick-highlight",
+    "file": "assets/sprites/vhud/xpbar-tick-highlight.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-ExhaustionTickHighlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-ExhaustionTickHighlight.png",
+      "xml": "ExhaustionTick HighlightTexture alphaMode ADD (vertex coloured like the XP fill)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/xpbar-tick-highlight-alpha.png"
+  },
+  {
+    "name": "maxlevel-bar",
+    "file": "assets/sprites/vhud/maxlevel-bar.png",
+    "w": 1024,
+    "h": 7,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-MaxLevel.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-MaxLevel.png",
+      "xml": "FrameXML/MainMenuBar.xml MainMenuMaxLevelBar0-3 (256x7, TexCoords top 0/0.25/0.5/0.75, bottom 0.21875/0.46875/0.71875/0.96875)"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "offset": {
+      "x": 0,
+      "y": 4,
+      "relativeTo": "the 1024x53 bar's top-left"
+    },
+    "notes": "Replaces the XP bar at max level: 1024x7 at y4-11 of the bar."
+  },
+  {
+    "name": "statusbar",
+    "file": "assets/sprites/vhud/statusbar.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "BarTexture of MainMenuExpBar, CastingBarFrame, PlayerFrameHealthBar/ManaBar, TargetFrame bars, party bars"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "The one status bar fill of 1.12, grey; the game colours it with SetStatusBarColor. Every column is the same, so it may stretch or repeat horizontally; vertically it is an 8 px gradient (stretch to the bar height as the game does, or keep 8)."
+  },
+  {
+    "name": "xpbar-fill",
+    "file": "assets/sprites/vhud/xpbar-fill.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "MainMenuExpBar BarColor 0.58,0,0.55 (normal XP)",
+      "vertexColour": [
+        0.58,
+        0.0,
+        0.55
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "xpbar-fill-rested",
+    "file": "assets/sprites/vhud/xpbar-fill-rested.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "MainMenuBar.lua: SetStatusBarColor(0.0, 0.39, 0.88) when rested",
+      "vertexColour": [
+        0.0,
+        0.39,
+        0.88
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "statusbar-health",
+    "file": "assets/sprites/vhud/statusbar-health.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "HealthBar at full health: 0,1,0 (it shifts to yellow/red as health drops)",
+      "vertexColour": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "statusbar-mana",
+    "file": "assets/sprites/vhud/statusbar-mana.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "UnitFrame.lua ManaBarColor[0] mana 0,0,1",
+      "vertexColour": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "statusbar-rage",
+    "file": "assets/sprites/vhud/statusbar-rage.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "ManaBarColor[1] rage 1,0,0",
+      "vertexColour": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "statusbar-energy",
+    "file": "assets/sprites/vhud/statusbar-energy.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "ManaBarColor[3] energy 1,1,0",
+      "vertexColour": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "castbar-fill",
+    "file": "assets/sprites/vhud/castbar-fill.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "CastingBarFrame BarColor 1,0.7,0 (casting)",
+      "vertexColour": [
+        1.0,
+        0.7,
+        0.0
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "castbar-fill-success",
+    "file": "assets/sprites/vhud/castbar-fill-success.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "CastingBarFrame.lua SetStatusBarColor(0,1,0) on SPELLCAST_STOP",
+      "vertexColour": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "castbar-fill-failed",
+    "file": "assets/sprites/vhud/castbar-fill-failed.png",
+    "w": 64,
+    "h": 8,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-StatusBar.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-StatusBar.png",
+      "xml": "CastingBarFrame.lua SetStatusBarColor(1,0,0) on failure/interrupt",
+      "vertexColour": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat",
+      "y": "stretch"
+    },
+    "notes": "UI-StatusBar with the game's vertex colour applied. Columns identical: stretch or repeat horizontally."
+  },
+  {
+    "name": "xpbar-rested-colour",
+    "file": "assets/sprites/vhud/xpbar-rested-colour.png",
+    "w": 1,
+    "h": 1,
+    "source": {
+      "texture": "Interface/MainMenuBar/UI-MainMenuBar-Dwarf.blp",
+      "png": "assets/raw/vanilla/png/Interface/MainMenuBar/UI-MainMenuBar-Dwarf.png",
+      "xml": "MainMenuBar.xml ExhaustionLevelFillBar: a flat Color, vertex coloured 0,0.39,0.88,0.15 (rested) or 0.58,0,0.55,0.15"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch",
+      "y": "stretch"
+    },
+    "notes": "The rested-XP band is not a texture in 1.12: a flat colour rgba(0,99,224,.15) from the fill's end to the rested tick. 1x1 for completeness; use the colour in CSS."
+  },
+  {
+    "name": "barfill2",
+    "file": "assets/sprites/vhud/barfill2.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/BarFill2.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/BarFill2.png",
+      "xml": "TargetingFrame (alternate bar fill)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat"
+    }
+  },
+  {
+    "name": "targetingframe-barfill",
+    "file": "assets/sprites/vhud/targetingframe-barfill.png",
+    "w": 512,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame-BarFill.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame-BarFill.png",
+      "xml": "TargetingFrame"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch"
+    }
+  },
+  {
+    "name": "castbar-border",
+    "file": "assets/sprites/vhud/castbar-border.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/CastingBar/UI-CastingBar-Border.blp",
+      "png": "assets/raw/vanilla/png/Interface/CastingBar/UI-CastingBar-Border.png",
+      "xml": "FrameXML/CastingBarFrame.xml CastingBarFrame (StatusBar 195x13) CastingBarBorder 256x64 anchored TOP 0,28"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The cast bar frame at its native 256x64. The game anchors it TOP 0,28 to the 195x13 bar (CastingBarFrame), so the fill's top-left sits at x30.5 y28 of this texture (opaque part x22-234, y16-48). Fixed: do not stretch."
+  },
+  {
+    "name": "castbar-spark",
+    "file": "assets/sprites/vhud/castbar-spark.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/CastingBar/UI-CastingBar-Spark.blp",
+      "png": "assets/raw/vanilla/png/Interface/CastingBar/UI-CastingBar-Spark.png",
+      "xml": "FrameXML/CastingBarFrame.xml CastingBarFrame (StatusBar 195x13) CastingBarSpark 32x32 alphaMode ADD, centred on the fill's leading edge"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/castbar-spark-alpha.png",
+    "notes": "The spark at the head of the fill; additive (white on black). Visible part x8-23 y5-26."
+  },
+  {
+    "name": "player-frame",
+    "file": "assets/sprites/vhud/player-frame.png",
+    "w": 232,
+    "h": 100,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame.png",
+      "xml": "FrameXML/PlayerFrame.xml PlayerFrameTexture (PlayerFrame 232x100)",
+      "texCoords": {
+        "left": 1.0,
+        "right": 0.09375,
+        "top": 0,
+        "bottom": 0.78125
+      },
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 232,
+        "h": 100
+      },
+      "flip": "h"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Player frame, the target frame mirrored as the game does. Portrait 64x64 at x42 y12; bars 119x12 at x106 y41 and y52; name box at x106 y22."
+  },
+  {
+    "name": "target-frame",
+    "file": "assets/sprites/vhud/target-frame.png",
+    "w": 232,
+    "h": 100,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame.png",
+      "xml": "FrameXML/TargetFrame.xml TargetFrameTexture (TargetFrame 232x100)",
+      "texCoords": {
+        "left": 0.09375,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0.78125
+      },
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 232,
+        "h": 100
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Target frame. Portrait 64x64 at x126 y12 (TOPRIGHT -42,-12); bars 119x12 at x7 y41 and y52; level circle at the bottom right of the ring."
+  },
+  {
+    "name": "target-frame-elite",
+    "file": "assets/sprites/vhud/target-frame-elite.png",
+    "w": 232,
+    "h": 100,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame-Elite.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame-Elite.png",
+      "xml": "FrameXML/TargetFrame.xml TargetFrameTexture swapped by TargetFrame.lua: classification elite / worldboss (gold dragon)",
+      "texCoords": {
+        "left": 0.09375,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0.78125
+      },
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 232,
+        "h": 100
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The target frame with its dragon, same 232x100 layout as target-frame."
+  },
+  {
+    "name": "target-frame-rare",
+    "file": "assets/sprites/vhud/target-frame-rare.png",
+    "w": 232,
+    "h": 100,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame-Rare.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame-Rare.png",
+      "xml": "FrameXML/TargetFrame.xml TargetFrameTexture swapped by classification rare (silver dragon)",
+      "texCoords": {
+        "left": 0.09375,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0.78125
+      },
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 232,
+        "h": 100
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The target frame with its dragon, same 232x100 layout as target-frame."
+  },
+  {
+    "name": "target-frame-raremob",
+    "file": "assets/sprites/vhud/target-frame-raremob.png",
+    "w": 232,
+    "h": 100,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame-RareMob.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame-RareMob.png",
+      "xml": "TargetFrame texture variant (same TexCoords as TargetFrameTexture)",
+      "texCoords": {
+        "left": 0.09375,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0.78125
+      },
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 232,
+        "h": 100
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "target-frame-plusmob",
+    "file": "assets/sprites/vhud/target-frame-plusmob.png",
+    "w": 232,
+    "h": 100,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame-PlusMob.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame-PlusMob.png",
+      "xml": "TargetFrame texture variant (same TexCoords as TargetFrameTexture)",
+      "texCoords": {
+        "left": 0.09375,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0.78125
+      },
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 232,
+        "h": 100
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "target-frame-nomana",
+    "file": "assets/sprites/vhud/target-frame-nomana.png",
+    "w": 232,
+    "h": 100,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame-NoMana.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame-NoMana.png",
+      "xml": "TargetFrame texture variant (same TexCoords as TargetFrameTexture)",
+      "texCoords": {
+        "left": 0.09375,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0.78125
+      },
+      "rect": {
+        "x": 24,
+        "y": 0,
+        "w": 232,
+        "h": 100
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "portrait-ring",
+    "file": "assets/sprites/vhud/portrait-ring.png",
+    "w": 72,
+    "h": 77,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame.png",
+      "xml": "FrameXML/TargetFrame.xml TargetFrameTexture: the ring around TargetPortrait (64x64 at TOPRIGHT -42,-12)",
+      "rect": {
+        "x": 147,
+        "y": 8,
+        "w": 72,
+        "h": 77
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The round portrait ring with its small level circle, cut from the target frame at x147-219 y8-85. The portrait (64x64) sits at x3 y4 of this sprite. Its left edge still carries the stubs of the bars. Mirror it for the player side."
+  },
+  {
+    "name": "skull",
+    "file": "assets/sprites/vhud/skull.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame-Skull.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame-Skull.png",
+      "xml": "FrameXML/TargetFrame.xml TargetHighLevelTexture (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Level ?? skull (shown 16x16 in game)."
+  },
+  {
+    "name": "party-frame",
+    "file": "assets/sprites/vhud/party-frame.png",
+    "w": 128,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-PartyFrame.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-PartyFrame.png",
+      "xml": "FrameXML/PartyFrameTemplates.xml PartyMemberFrameTemplate $parentTexture (128x64, TOPLEFT 0,-2)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Party member frame: portrait 37x37 at x7 y6 of the 128x53 frame; bars 70x8 at x47 y12 and y21."
+  },
+  {
+    "name": "targetoftarget-frame",
+    "file": "assets/sprites/vhud/targetoftarget-frame.png",
+    "w": 128,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetofTargetFrame.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetofTargetFrame.png",
+      "xml": "TargetingFrame (small frame)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "small-target-frame",
+    "file": "assets/sprites/vhud/small-target-frame.png",
+    "w": 128,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-SmallTargetingFrame.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-SmallTargetingFrame.png",
+      "xml": "TargetingFrame (pet frame)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "level-background",
+    "file": "assets/sprites/vhud/level-background.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-TargetingFrame-LevelBackground.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-TargetingFrame-LevelBackground.png",
+      "xml": "FrameXML/TargetFrame.xml TargetFrameNameBackground (119x19, vertex coloured by reaction)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch"
+    }
+  },
+  {
+    "name": "pvp-alliance",
+    "file": "assets/sprites/vhud/pvp-alliance.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-PVP-Alliance.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-PVP-Alliance.png",
+      "xml": "PlayerPVPIcon/TargetPVPIcon (64x64)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "pvp-horde",
+    "file": "assets/sprites/vhud/pvp-horde.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-PVP-Horde.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-PVP-Horde.png",
+      "xml": "PlayerPVPIcon/TargetPVPIcon (64x64)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "pvp-ffa",
+    "file": "assets/sprites/vhud/pvp-ffa.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-PVP-FFA.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-PVP-FFA.png",
+      "xml": "PlayerPVPIcon/TargetPVPIcon (64x64)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "raid-star",
+    "file": "assets/sprites/vhud/raid-star.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-RaidTargetingIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-RaidTargetingIcons.png",
+      "xml": "FrameXML/TargetFrame.xml TargetRaidTargetIcon (26x26); SetRaidTargetIconTexture: index-1 in a 4x4 grid of 0.25",
+      "texCoords": {
+        "left": 0.0,
+        "right": 0.25,
+        "top": 0.0,
+        "bottom": 0.25
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Raid target icon 1 (star); the game shows it at 26x26."
+  },
+  {
+    "name": "raid-circle",
+    "file": "assets/sprites/vhud/raid-circle.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-RaidTargetingIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-RaidTargetingIcons.png",
+      "xml": "FrameXML/TargetFrame.xml TargetRaidTargetIcon (26x26); SetRaidTargetIconTexture: index-1 in a 4x4 grid of 0.25",
+      "texCoords": {
+        "left": 0.25,
+        "right": 0.5,
+        "top": 0.0,
+        "bottom": 0.25
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Raid target icon 2 (circle); the game shows it at 26x26."
+  },
+  {
+    "name": "raid-diamond",
+    "file": "assets/sprites/vhud/raid-diamond.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-RaidTargetingIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-RaidTargetingIcons.png",
+      "xml": "FrameXML/TargetFrame.xml TargetRaidTargetIcon (26x26); SetRaidTargetIconTexture: index-1 in a 4x4 grid of 0.25",
+      "texCoords": {
+        "left": 0.5,
+        "right": 0.75,
+        "top": 0.0,
+        "bottom": 0.25
+      },
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Raid target icon 3 (diamond); the game shows it at 26x26."
+  },
+  {
+    "name": "raid-triangle",
+    "file": "assets/sprites/vhud/raid-triangle.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-RaidTargetingIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-RaidTargetingIcons.png",
+      "xml": "FrameXML/TargetFrame.xml TargetRaidTargetIcon (26x26); SetRaidTargetIconTexture: index-1 in a 4x4 grid of 0.25",
+      "texCoords": {
+        "left": 0.75,
+        "right": 1.0,
+        "top": 0.0,
+        "bottom": 0.25
+      },
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Raid target icon 4 (triangle); the game shows it at 26x26."
+  },
+  {
+    "name": "raid-moon",
+    "file": "assets/sprites/vhud/raid-moon.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-RaidTargetingIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-RaidTargetingIcons.png",
+      "xml": "FrameXML/TargetFrame.xml TargetRaidTargetIcon (26x26); SetRaidTargetIconTexture: index-1 in a 4x4 grid of 0.25",
+      "texCoords": {
+        "left": 0.0,
+        "right": 0.25,
+        "top": 0.25,
+        "bottom": 0.5
+      },
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Raid target icon 5 (moon); the game shows it at 26x26."
+  },
+  {
+    "name": "raid-square",
+    "file": "assets/sprites/vhud/raid-square.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-RaidTargetingIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-RaidTargetingIcons.png",
+      "xml": "FrameXML/TargetFrame.xml TargetRaidTargetIcon (26x26); SetRaidTargetIconTexture: index-1 in a 4x4 grid of 0.25",
+      "texCoords": {
+        "left": 0.25,
+        "right": 0.5,
+        "top": 0.25,
+        "bottom": 0.5
+      },
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Raid target icon 6 (square); the game shows it at 26x26."
+  },
+  {
+    "name": "raid-cross",
+    "file": "assets/sprites/vhud/raid-cross.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-RaidTargetingIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-RaidTargetingIcons.png",
+      "xml": "FrameXML/TargetFrame.xml TargetRaidTargetIcon (26x26); SetRaidTargetIconTexture: index-1 in a 4x4 grid of 0.25",
+      "texCoords": {
+        "left": 0.5,
+        "right": 0.75,
+        "top": 0.25,
+        "bottom": 0.5
+      },
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Raid target icon 7 (cross); the game shows it at 26x26."
+  },
+  {
+    "name": "raid-skull",
+    "file": "assets/sprites/vhud/raid-skull.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TargetingFrame/UI-RaidTargetingIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/TargetingFrame/UI-RaidTargetingIcons.png",
+      "xml": "FrameXML/TargetFrame.xml TargetRaidTargetIcon (26x26); SetRaidTargetIconTexture: index-1 in a 4x4 grid of 0.25",
+      "texCoords": {
+        "left": 0.75,
+        "right": 1.0,
+        "top": 0.25,
+        "bottom": 0.5
+      },
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Raid target icon 8 (skull); the game shows it at 26x26."
+  },
+  {
+    "name": "state-rest",
+    "file": "assets/sprites/vhud/state-rest.png",
+    "w": 32,
+    "h": 27,
+    "source": {
+      "texture": "Interface/CharacterFrame/UI-StateIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/CharacterFrame/UI-StateIcon.png",
+      "xml": "FrameXML/PlayerFrame.xml PlayerRestIcon (31x33)",
+      "texCoords": {
+        "left": 0,
+        "right": 0.5,
+        "top": 0,
+        "bottom": 0.421875
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 27
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "state-attack",
+    "file": "assets/sprites/vhud/state-attack.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/CharacterFrame/UI-StateIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/CharacterFrame/UI-StateIcon.png",
+      "xml": "FrameXML/PlayerFrame.xml PlayerAttackIcon (32x32)",
+      "texCoords": {
+        "left": 0.5,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0.5
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-border",
+    "file": "assets/sprites/vhud/minimap-border.png",
+    "w": 192,
+    "h": 192,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-Border.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-Border.png",
+      "xml": "FrameXML/Minimap.xml MinimapBorder (192x192, MinimapBackdrop TOPRIGHT 0,-20)",
+      "texCoords": {
+        "left": 0.25,
+        "right": 1.0,
+        "top": 0.125,
+        "bottom": 0.875
+      },
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 192,
+        "h": 192
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The minimap ring with its N; the 140x140 round map sits inside the ring. Fixed."
+  },
+  {
+    "name": "minimap-border-top",
+    "file": "assets/sprites/vhud/minimap-border-top.png",
+    "w": 192,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-Border.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-Border.png",
+      "xml": "FrameXML/Minimap.xml MinimapBorderTop (192x32): the zone name plate",
+      "texCoords": {
+        "left": 0.25,
+        "right": 1.0,
+        "top": 0.0,
+        "bottom": 0.125
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 192,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-zoomin-up",
+    "file": "assets/sprites/vhud/minimap-zoomin-up.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-ZoomInButton-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-ZoomInButton-Up.png",
+      "xml": "FrameXML/Minimap.xml MinimapZoomIn (32x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-zoomin-down",
+    "file": "assets/sprites/vhud/minimap-zoomin-down.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-ZoomInButton-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-ZoomInButton-Down.png",
+      "xml": "FrameXML/Minimap.xml MinimapZoomIn (32x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-zoomin-disabled",
+    "file": "assets/sprites/vhud/minimap-zoomin-disabled.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-ZoomInButton-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-ZoomInButton-Disabled.png",
+      "xml": "FrameXML/Minimap.xml MinimapZoomIn (32x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-zoomout-up",
+    "file": "assets/sprites/vhud/minimap-zoomout-up.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-ZoomOutButton-Up.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-ZoomOutButton-Up.png",
+      "xml": "FrameXML/Minimap.xml MinimapZoomOut (32x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-zoomout-down",
+    "file": "assets/sprites/vhud/minimap-zoomout-down.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-ZoomOutButton-Down.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-ZoomOutButton-Down.png",
+      "xml": "FrameXML/Minimap.xml MinimapZoomOut (32x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-zoomout-disabled",
+    "file": "assets/sprites/vhud/minimap-zoomout-disabled.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-ZoomOutButton-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-ZoomOutButton-Disabled.png",
+      "xml": "FrameXML/Minimap.xml MinimapZoomOut (32x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-zoom-highlight",
+    "file": "assets/sprites/vhud/minimap-zoom-highlight.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/UI-Minimap-ZoomButton-Highlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-Minimap-ZoomButton-Highlight.png",
+      "xml": "FrameXML/Minimap.xml MinimapZoomIn/Out HighlightTexture alphaMode ADD"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/minimap-zoom-highlight-alpha.png"
+  },
+  {
+    "name": "minimap-tracking-border",
+    "file": "assets/sprites/vhud/minimap-tracking-border.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Minimap/MiniMap-TrackingBorder.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/MiniMap-TrackingBorder.png",
+      "xml": "FrameXML/Minimap.xml MiniMapTrackingBorder (64x64; mail/meeting stone/battlefield use it at 52x52)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "minimap-arrow",
+    "file": "assets/sprites/vhud/minimap-arrow.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/MinimapArrow.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/MinimapArrow.png",
+      "xml": "FrameXML/Minimap.xml player arrow"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "tod-indicator",
+    "file": "assets/sprites/vhud/tod-indicator.png",
+    "w": 128,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Minimap/UI-TOD-Indicator.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-TOD-Indicator.png",
+      "xml": "FrameXML/GameTime.xml GameTimeTexture (day/night button by the minimap)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Day-night indicator: sun (left half) and moon (right half); GameTime.lua sets TexCoords for the hour."
+  },
+  {
+    "name": "tod-day",
+    "file": "assets/sprites/vhud/tod-day.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Minimap/UI-TOD-Indicator.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-TOD-Indicator.png",
+      "xml": "GameTime.lua: day half of UI-TOD-Indicator",
+      "texCoords": {
+        "left": 0,
+        "right": 0.5,
+        "top": 0,
+        "bottom": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "tod-night",
+    "file": "assets/sprites/vhud/tod-night.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Minimap/UI-TOD-Indicator.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/UI-TOD-Indicator.png",
+      "xml": "GameTime.lua: night half of UI-TOD-Indicator",
+      "texCoords": {
+        "left": 0.5,
+        "right": 1,
+        "top": 0,
+        "bottom": 1
+      },
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "time-indicator-sky",
+    "file": "assets/sprites/vhud/time-indicator-sky.png",
+    "w": 256,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Minimap/HumanUITile-TimeIndicator.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/HumanUITile-TimeIndicator.png",
+      "xml": "Minimap: the day/night sky band"
+    },
+    "kind": "surface",
+    "scale": 1
+  },
+  {
+    "name": "debuff-border",
+    "file": "assets/sprites/vhud/debuff-border.png",
+    "w": 35,
+    "h": 33,
+    "source": {
+      "texture": "Interface/Buttons/UI-Debuff-Overlays.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Debuff-Overlays.png",
+      "xml": "FrameXML/BuffFrame.xml BuffButtonHarmful $parentBorder (33x32 on a 30x30 buff); TargetDebuffButtonTemplate 19x19",
+      "texCoords": {
+        "left": 0.296875,
+        "right": 0.5703125,
+        "top": 0,
+        "bottom": 0.515625
+      },
+      "rect": {
+        "x": 38,
+        "y": 0,
+        "w": 35,
+        "h": 33
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Debuff border, white: the game tints it by debuff type (DebuffTypeColor: magic blue, curse purple, disease brown, poison green, none red)."
+  },
+  {
+    "name": "debuff-status-ring",
+    "file": "assets/sprites/vhud/debuff-status-ring.png",
+    "w": 35,
+    "h": 36,
+    "source": {
+      "texture": "Interface/Buttons/UI-Debuff-Overlays.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Debuff-Overlays.png",
+      "xml": "FrameXML/PartyFrameTemplates.xml $parentStatus (36x36)",
+      "texCoords": {
+        "left": 0,
+        "right": 0.2734375,
+        "top": 0,
+        "bottom": 0.5625
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 35,
+        "h": 36
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "debuff-border-square",
+    "file": "assets/sprites/vhud/debuff-border-square.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Buttons/UI-Debuff-Border.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Debuff-Border.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Square debuff border variant."
+  },
+  {
+    "name": "tempenchant-border",
+    "file": "assets/sprites/vhud/tempenchant-border.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Buttons/UI-TempEnchant-Border.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-TempEnchant-Border.png",
+      "xml": "FrameXML/BuffFrame.xml BuffButtonTempEnchant $parentBorder (32x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "loading-bar-border",
+    "file": "assets/sprites/vhud/loading-bar-border.png",
+    "w": 512,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/LoadingBar/Loading-BarBorder.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/LoadingBar/Loading-BarBorder.png",
+      "xml": "Glues/LoadingBar (drawn by the client's loading screen, no XML)"
+    },
+    "kind": "surface",
+    "scale": 1
+  },
+  {
+    "name": "loading-bar-fill",
+    "file": "assets/sprites/vhud/loading-bar-fill.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/LoadingBar/Loading-BarFill.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/LoadingBar/Loading-BarFill.png",
+      "xml": "Glues/LoadingBar (drawn by the client's loading screen, no XML)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat"
+    }
+  },
+  {
+    "name": "loading-bar-background",
+    "file": "assets/sprites/vhud/loading-bar-background.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Glues/LoadingBar/Loading-BarBackground.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/LoadingBar/Loading-BarBackground.png",
+      "xml": "Glues/LoadingBar (drawn by the client's loading screen, no XML)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch-or-repeat"
+    }
+  },
+  {
+    "name": "loading-bar-glass",
+    "file": "assets/sprites/vhud/loading-bar-glass.png",
+    "w": 512,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/LoadingBar/Loading-BarGlass.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/LoadingBar/Loading-BarGlass.png",
+      "xml": "Glues/LoadingBar (drawn by the client's loading screen, no XML)"
+    },
+    "kind": "surface",
+    "scale": 1
+  },
+  {
+    "name": "loading-bar-glow",
+    "file": "assets/sprites/vhud/loading-bar-glow.png",
+    "w": 512,
+    "h": 128,
+    "source": {
+      "texture": "Interface/Glues/LoadingBar/Loading-BarGlow.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/LoadingBar/Loading-BarGlow.png",
+      "xml": "Glues/LoadingBar"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vhud/loading-bar-glow-alpha.png"
+  },
+  {
+    "name": "coin-gold",
+    "file": "assets/sprites/vhud/coin-gold.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/MoneyFrame/UI-MoneyIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/MoneyFrame/UI-MoneyIcons.png",
+      "xml": "FrameXML/MoneyFrame.xml SmallMoneyFrameTemplate $parentGoldButton/SilverButton/CopperButton TexCoords",
+      "texCoords": {
+        "left": 0.0,
+        "right": 0.25,
+        "top": 0,
+        "bottom": 1
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "13x13 in game."
+  },
+  {
+    "name": "coin-silver",
+    "file": "assets/sprites/vhud/coin-silver.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/MoneyFrame/UI-MoneyIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/MoneyFrame/UI-MoneyIcons.png",
+      "xml": "FrameXML/MoneyFrame.xml SmallMoneyFrameTemplate $parentGoldButton/SilverButton/CopperButton TexCoords",
+      "texCoords": {
+        "left": 0.25,
+        "right": 0.5,
+        "top": 0,
+        "bottom": 1
+      },
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "13x13 in game."
+  },
+  {
+    "name": "coin-copper",
+    "file": "assets/sprites/vhud/coin-copper.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/MoneyFrame/UI-MoneyIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/MoneyFrame/UI-MoneyIcons.png",
+      "xml": "FrameXML/MoneyFrame.xml SmallMoneyFrameTemplate $parentGoldButton/SilverButton/CopperButton TexCoords",
+      "texCoords": {
+        "left": 0.5,
+        "right": 0.75,
+        "top": 0,
+        "bottom": 1
+      },
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "13x13 in game."
+  }
+]

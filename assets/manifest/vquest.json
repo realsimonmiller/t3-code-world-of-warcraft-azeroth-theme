@@ -1,0 +1,1676 @@
+[
+  {
+    "name": "quest-active",
+    "file": "assets/sprites/vquest/quest-active.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/ActiveQuestIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/ActiveQuestIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16. a quest in progress / ready to turn in: the gold ? (1.12 has no separate grey ?)"
+  },
+  {
+    "name": "quest-available",
+    "file": "assets/sprites/vquest/quest-available.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/AvailableQuestIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/AvailableQuestIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16. an available quest: the gold !"
+  },
+  {
+    "name": "gossip-banker",
+    "file": "assets/sprites/vquest/gossip-banker.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/BankerGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/BankerGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "gossip-battlemaster",
+    "file": "assets/sprites/vquest/gossip-battlemaster.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/BattleMasterGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/BattleMasterGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "gossip-binder",
+    "file": "assets/sprites/vquest/gossip-binder.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/BinderGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/BinderGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16. innkeeper / hearth"
+  },
+  {
+    "name": "gossip-chat",
+    "file": "assets/sprites/vquest/gossip-chat.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/GossipGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/GossipGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16. plain chat bubble"
+  },
+  {
+    "name": "gossip-healer",
+    "file": "assets/sprites/vquest/gossip-healer.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/HealerGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/HealerGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "gossip-petition",
+    "file": "assets/sprites/vquest/gossip-petition.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/PetitionGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/PetitionGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "gossip-tabard",
+    "file": "assets/sprites/vquest/gossip-tabard.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/TabardGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/TabardGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "gossip-taxi",
+    "file": "assets/sprites/vquest/gossip-taxi.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/TaxiGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/TaxiGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "gossip-trainer",
+    "file": "assets/sprites/vquest/gossip-trainer.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/TrainerGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/TrainerGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "gossip-unlearn",
+    "file": "assets/sprites/vquest/gossip-unlearn.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/UnlearnGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/UnlearnGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "gossip-vendor",
+    "file": "assets/sprites/vquest/gossip-vendor.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/GossipFrame/VendorGossipIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/GossipFrame/VendorGossipIcon.png",
+      "xml": "FrameXML/GossipFrame.xml GossipTitleButtonTemplate $parentGossipIcon (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "16x16."
+  },
+  {
+    "name": "dialog-alert",
+    "file": "assets/sprites/vquest/dialog-alert.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/DialogFrame/DialogAlertIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/DialogFrame/DialogAlertIcon.png",
+      "xml": "FrameXML/StaticPopup.xml $parentAlertIcon (64x64)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The yellow warning triangle with ! of the static popups."
+  },
+  {
+    "name": "tutorial-alert",
+    "file": "assets/sprites/vquest/tutorial-alert.png",
+    "w": 34,
+    "h": 44,
+    "source": {
+      "texture": "Interface/TUTORIALFRAME/TutorialFrameAlert.blp",
+      "png": "assets/raw/vanilla/png/Interface/TUTORIALFRAME/TutorialFrameAlert.png",
+      "xml": "FrameXML/TutorialFrame.xml TutorialFrameAlertButtonTemplate NormalTexture (34x42)",
+      "texCoords": {
+        "left": 0,
+        "right": 0.53125,
+        "top": 0,
+        "bottom": 0.6875
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 34,
+        "h": 44
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The big gold ! plaque of the tutorial alert button, 34x42."
+  },
+  {
+    "name": "tutorial-alert-highlight",
+    "file": "assets/sprites/vquest/tutorial-alert-highlight.png",
+    "w": 23,
+    "h": 44,
+    "source": {
+      "texture": "Interface/TUTORIALFRAME/TutorialFrameAlert.blp",
+      "png": "assets/raw/vanilla/png/Interface/TUTORIALFRAME/TutorialFrameAlert.png",
+      "xml": "TutorialFrameAlertButtonTemplate HighlightTexture alphaMode ADD (23x42, x-1)",
+      "texCoords": {
+        "left": 0.578125,
+        "right": 0.9375,
+        "top": 0,
+        "bottom": 0.6875
+      },
+      "rect": {
+        "x": 37,
+        "y": 0,
+        "w": 23,
+        "h": 44
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vquest/tutorial-alert-highlight-alpha.png",
+    "notes": "Blue ! glow drawn over the plaque on hover."
+  },
+  {
+    "name": "tutorial-question",
+    "file": "assets/sprites/vquest/tutorial-question.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/TutorialFrame/TutorialFrame-QuestionMark.blp",
+      "png": "assets/raw/vanilla/png/Interface/TutorialFrame/TutorialFrame-QuestionMark.png",
+      "xml": "TutorialFrame (64x64)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Speech bubble with ? on a soft halo, 64x64: the largest ? in 1.12's interface."
+  },
+  {
+    "name": "help-ticket",
+    "file": "assets/sprites/vquest/help-ticket.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/HelpFrame/OpenTicketIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/HelpFrame/OpenTicketIcon.png",
+      "xml": "FrameXML/HelpFrame.xml (32x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "ping-exclamation",
+    "file": "assets/sprites/vquest/ping-exclamation.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Minimap/Ping/ping6.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/Ping/ping6.png",
+      "xml": "Minimap/Ping (minimap ping model texture)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vquest/ping-exclamation-alpha.png",
+    "notes": "A soft glowing yellow ! on black, 64x64, additive: the largest ! in the files."
+  },
+  {
+    "name": "question-icon",
+    "file": "assets/sprites/vquest/question-icon.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Icons/INV_Misc_QuestionMark.blp",
+      "png": "assets/raw/vanilla/png/Interface/Icons/INV_Misc_QuestionMark.png",
+      "xml": "Icons (the unknown-icon placeholder)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The red ? icon (64x64), also in vicons."
+  },
+  {
+    "name": "object-yellow",
+    "file": "assets/sprites/vquest/object-yellow.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/ObjectIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/ObjectIcons.png",
+      "xml": "Minimap ObjectIcons (4x4 grid of 32x32 blips)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimap/map blip."
+  },
+  {
+    "name": "object-red",
+    "file": "assets/sprites/vquest/object-red.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/ObjectIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/ObjectIcons.png",
+      "xml": "Minimap ObjectIcons (4x4 grid of 32x32 blips)",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimap/map blip."
+  },
+  {
+    "name": "object-green",
+    "file": "assets/sprites/vquest/object-green.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/ObjectIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/ObjectIcons.png",
+      "xml": "Minimap ObjectIcons (4x4 grid of 32x32 blips)",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimap/map blip."
+  },
+  {
+    "name": "object-yellow-2",
+    "file": "assets/sprites/vquest/object-yellow-2.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/ObjectIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/ObjectIcons.png",
+      "xml": "Minimap ObjectIcons (4x4 grid of 32x32 blips)",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimap/map blip."
+  },
+  {
+    "name": "object-blue",
+    "file": "assets/sprites/vquest/object-blue.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/ObjectIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/ObjectIcons.png",
+      "xml": "Minimap ObjectIcons (4x4 grid of 32x32 blips)",
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimap/map blip."
+  },
+  {
+    "name": "object-5",
+    "file": "assets/sprites/vquest/object-5.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "texture": "Interface/Minimap/ObjectIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/ObjectIcons.png",
+      "xml": "Minimap ObjectIcons (4x4 grid of 32x32 blips)",
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 32,
+        "h": 32
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimap/map blip."
+  },
+  {
+    "name": "poi-00",
+    "file": "assets/sprites/vquest/poi-00.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(0): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-01",
+    "file": "assets/sprites/vquest/poi-01.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(1): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-02",
+    "file": "assets/sprites/vquest/poi-02.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(2): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-03",
+    "file": "assets/sprites/vquest/poi-03.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(3): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-04",
+    "file": "assets/sprites/vquest/poi-04.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(4): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-05",
+    "file": "assets/sprites/vquest/poi-05.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(5): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 80,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-06",
+    "file": "assets/sprites/vquest/poi-06.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(6): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 96,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-07",
+    "file": "assets/sprites/vquest/poi-07.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(7): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 112,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-08",
+    "file": "assets/sprites/vquest/poi-08.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(8): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-09",
+    "file": "assets/sprites/vquest/poi-09.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(9): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-10",
+    "file": "assets/sprites/vquest/poi-10.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(10): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-11",
+    "file": "assets/sprites/vquest/poi-11.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(11): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-12",
+    "file": "assets/sprites/vquest/poi-12.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(12): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 64,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-13",
+    "file": "assets/sprites/vquest/poi-13.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(13): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 80,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-14",
+    "file": "assets/sprites/vquest/poi-14.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(14): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 96,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-16",
+    "file": "assets/sprites/vquest/poi-16.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(16): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-17",
+    "file": "assets/sprites/vquest/poi-17.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(17): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-18",
+    "file": "assets/sprites/vquest/poi-18.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(18): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-19",
+    "file": "assets/sprites/vquest/poi-19.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(19): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-20",
+    "file": "assets/sprites/vquest/poi-20.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(20): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 64,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-21",
+    "file": "assets/sprites/vquest/poi-21.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(21): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 80,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-22",
+    "file": "assets/sprites/vquest/poi-22.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(22): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 96,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-23",
+    "file": "assets/sprites/vquest/poi-23.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(23): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 112,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-24",
+    "file": "assets/sprites/vquest/poi-24.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(24): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-25",
+    "file": "assets/sprites/vquest/poi-25.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(25): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-26",
+    "file": "assets/sprites/vquest/poi-26.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(26): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-27",
+    "file": "assets/sprites/vquest/poi-27.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(27): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-28",
+    "file": "assets/sprites/vquest/poi-28.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(28): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 64,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-29",
+    "file": "assets/sprites/vquest/poi-29.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(29): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 80,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-30",
+    "file": "assets/sprites/vquest/poi-30.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(30): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 96,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-31",
+    "file": "assets/sprites/vquest/poi-31.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(31): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 112,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-32",
+    "file": "assets/sprites/vquest/poi-32.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(32): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-33",
+    "file": "assets/sprites/vquest/poi-33.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(33): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 16,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-34",
+    "file": "assets/sprites/vquest/poi-34.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(34): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 32,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-35",
+    "file": "assets/sprites/vquest/poi-35.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(35): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 48,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-36",
+    "file": "assets/sprites/vquest/poi-36.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(36): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-37",
+    "file": "assets/sprites/vquest/poi-37.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(37): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 80,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-38",
+    "file": "assets/sprites/vquest/poi-38.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(38): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 96,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-39",
+    "file": "assets/sprites/vquest/poi-39.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(39): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 112,
+        "y": 64,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-40",
+    "file": "assets/sprites/vquest/poi-40.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(40): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 0,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-41",
+    "file": "assets/sprites/vquest/poi-41.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(41): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 16,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "poi-42",
+    "file": "assets/sprites/vquest/poi-42.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Minimap/POIIcons.blp",
+      "png": "assets/raw/vanilla/png/Interface/Minimap/POIIcons.png",
+      "xml": "FrameXML/WorldMapFrame.lua WorldMap_GetPOITextureCoords(42): 16x16 cell, 8 columns",
+      "rect": {
+        "x": 32,
+        "y": 80,
+        "w": 16,
+        "h": 16
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map point of interest (towns, graveyards, battleground nodes)."
+  },
+  {
+    "name": "quest-bullet",
+    "file": "assets/sprites/vquest/quest-bullet.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-Quest-BulletPoint.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-Quest-BulletPoint.png",
+      "xml": "FrameXML/GossipFrame.xml + HelpFrame.xml bullet (16x16)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "quest-item-name-frame",
+    "file": "assets/sprites/vquest/quest-item-name-frame.png",
+    "w": 128,
+    "h": 64,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestItemNameFrame.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestItemNameFrame.png",
+      "xml": "FrameXML/QuestFrameTemplates.xml QuestItemTemplate $parentNameFrame (128x64, LEFT of icon -10)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The name plate to the right of a reward icon."
+  },
+  {
+    "name": "quest-item-highlight",
+    "file": "assets/sprites/vquest/quest-item-highlight.png",
+    "w": 256,
+    "h": 64,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestItemHighlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestItemHighlight.png",
+      "xml": "FrameXML/QuestFrame.xml (256x64, alphaMode ADD)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vquest/quest-item-highlight-alpha.png",
+    "notes": "Selected-reward highlight: icon square and name box together, additive."
+  },
+  {
+    "name": "quest-item-highlight-icon",
+    "file": "assets/sprites/vquest/quest-item-highlight-icon.png",
+    "w": 35,
+    "h": 35,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestItemHighlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestItemHighlight.png",
+      "xml": "FrameXML/QuestFrame.xml (alphaMode ADD), one part",
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "w": 35,
+        "h": 35
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vquest/quest-item-highlight-icon-alpha.png"
+  },
+  {
+    "name": "quest-item-highlight-name",
+    "file": "assets/sprites/vquest/quest-item-highlight-name.png",
+    "w": 103,
+    "h": 38,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestItemHighlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestItemHighlight.png",
+      "xml": "FrameXML/QuestFrame.xml (alphaMode ADD), one part",
+      "rect": {
+        "x": 49,
+        "y": 7,
+        "w": 103,
+        "h": 38
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vquest/quest-item-highlight-name-alpha.png"
+  },
+  {
+    "name": "questlog-book-icon",
+    "file": "assets/sprites/vquest/questlog-book-icon.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestLog-BookIcon.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestLog-BookIcon.png",
+      "xml": "FrameXML/QuestLogFrame.xml portrait (64x64 at TOPLEFT 4,-4)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The quest log's round portrait: the quest book."
+  },
+  {
+    "name": "horizontal-break",
+    "file": "assets/sprites/vquest/horizontal-break.png",
+    "w": 256,
+    "h": 32,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-HorizontalBreak.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-HorizontalBreak.png",
+      "xml": "FrameXML/QuestFrame.xml QuestGreetingFrameHorizontalBreak (256x32)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Ornamental divider for parchment."
+  },
+  {
+    "name": "quest-title-highlight",
+    "file": "assets/sprites/vquest/quest-title-highlight.png",
+    "w": 128,
+    "h": 16,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestTitleHighlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestTitleHighlight.png",
+      "xml": "FrameXML/GossipFrame.xml + QuestFrame title buttons HighlightTexture alphaMode ADD"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vquest/quest-title-highlight-alpha.png",
+    "tiling": {
+      "x": "stretch"
+    },
+    "notes": "Hover band on a quest/gossip line, gold. The game stretches it to the row."
+  },
+  {
+    "name": "questlog-title-highlight",
+    "file": "assets/sprites/vquest/questlog-title-highlight.png",
+    "w": 128,
+    "h": 16,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestLogTitleHighlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestLogTitleHighlight.png",
+      "xml": "FrameXML/QuestLogFrame.xml QuestLogSkillHighlight alphaMode ADD (vertex coloured by difficulty)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/vquest/questlog-title-highlight-alpha.png",
+    "tiling": {
+      "x": "stretch"
+    },
+    "notes": "Selected quest band, white: the game tints it with the quest's difficulty colour. Stretches to the row."
+  },
+  {
+    "name": "questlog-sorttab-left",
+    "file": "assets/sprites/vquest/questlog-sorttab-left.png",
+    "w": 8,
+    "h": 32,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestLogSortTab-Left.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestLogSortTab-Left.png",
+      "xml": "FrameXML/QuestLogFrame.xml QuestLogExpandTab (Left 8x32, Middle 38x32, Right 8x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "questlog-sorttab-middle",
+    "file": "assets/sprites/vquest/questlog-sorttab-middle.png",
+    "w": 64,
+    "h": 32,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestLogSortTab-Middle.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestLogSortTab-Middle.png",
+      "xml": "FrameXML/QuestLogFrame.xml QuestLogExpandTab (Left 8x32, Middle 38x32, Right 8x32)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "tiling": {
+      "x": "stretch"
+    },
+    "notes": "64x32 texture drawn at 38x32: stretches."
+  },
+  {
+    "name": "questlog-sorttab-right",
+    "file": "assets/sprites/vquest/questlog-sorttab-right.png",
+    "w": 8,
+    "h": 32,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestLogSortTab-Right.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestLogSortTab-Right.png",
+      "xml": "FrameXML/QuestLogFrame.xml QuestLogExpandTab (Left 8x32, Middle 38x32, Right 8x32)"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "questlog-sorttab",
+    "file": "assets/sprites/vquest/questlog-sorttab.png",
+    "w": 80,
+    "h": 32,
+    "source": {
+      "texture": "Interface/QuestFrame/UI-QuestLogSortTab-Middle.blp",
+      "png": "assets/raw/vanilla/png/Interface/QuestFrame/UI-QuestLogSortTab-Middle.png",
+      "xml": "FrameXML/QuestLogFrame.xml QuestLogExpandTab (Left 8x32, Middle 38x32, Right 8x32); left+middle+right composed"
+    },
+    "kind": "threeslice",
+    "scale": 1,
+    "slice": {
+      "left": 8,
+      "right": 8,
+      "repeat": "stretch"
+    },
+    "notes": "The expand/collapse-all tab as one three-slice; the middle stretches (the game draws it 38 wide from 64)."
+  },
+  {
+    "name": "reward-slot",
+    "file": "assets/sprites/vquest/reward-slot.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-Quickslot.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Quickslot.png",
+      "xml": "QuestFrameTemplates.xml QuestItemTemplate icon slot (the game uses the item button art)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Item/reward slot frame."
+  },
+  {
+    "name": "item-slot-empty",
+    "file": "assets/sprites/vquest/item-slot-empty.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-EmptySlot.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-EmptySlot.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Empty item slot (with the carved gryphon)."
+  },
+  {
+    "name": "item-slot-empty-white",
+    "file": "assets/sprites/vquest/item-slot-empty-white.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-EmptySlot-White.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-EmptySlot-White.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "item-slot-empty-disabled",
+    "file": "assets/sprites/vquest/item-slot-empty-disabled.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-EmptySlot-Disabled.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-EmptySlot-Disabled.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "item-slot-background",
+    "file": "assets/sprites/vquest/item-slot-background.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-Slot-Background.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-Slot-Background.png",
+      "xml": "Buttons"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "item-slot-backpack-empty",
+    "file": "assets/sprites/vquest/item-slot-backpack-empty.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/PaperDoll/UI-Backpack-EmptySlot.blp",
+      "png": "assets/raw/vanilla/png/Interface/PaperDoll/UI-Backpack-EmptySlot.png",
+      "xml": "PaperDoll"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "item-unusable-overlay",
+    "file": "assets/sprites/vquest/item-unusable-overlay.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-QuickslotRed.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-QuickslotRed.png",
+      "xml": "used red: the game tints unusable items red with SetVertexColor(1,0.1,0.1); this is the red quickslot"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "1.12 has no item quality borders: quality shows only as name colour. This red slot is the 'cannot use' cue."
+  },
+  {
+    "name": "passive-overlay",
+    "file": "assets/sprites/vquest/passive-overlay.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Buttons/UI-PassiveOverlay.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-PassiveOverlay.png",
+      "xml": "FrameXML/SpellBookFrame.xml passive spell overlay"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "passive-highlight",
+    "file": "assets/sprites/vquest/passive-highlight.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "texture": "Interface/Buttons/UI-PassiveHighlight.blp",
+      "png": "assets/raw/vanilla/png/Interface/Buttons/UI-PassiveHighlight.png",
+      "xml": "SpellBookFrame passive highlight"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "spell-background",
+    "file": "assets/sprites/vquest/spell-background.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Spellbook/UI-Spellbook-SpellBackground.blp",
+      "png": "assets/raw/vanilla/png/Interface/Spellbook/UI-Spellbook-SpellBackground.png",
+      "xml": "FrameXML/SpellBookFrame.xml SpellButtonTemplate $parentBackground (64x64, TOPLEFT -3,3)"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "The spellbook's leather square behind each spell icon."
+  },
+  {
+    "name": "marker-red-x",
+    "file": "assets/sprites/vquest/marker-red-x.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/LoadingScreens/DynamicElements.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/LoadingScreens/DynamicElements.png",
+      "xml": "Glues/LoadingScreens/DynamicElements (64x64 cells)",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Battleground map marker."
+  },
+  {
+    "name": "marker-target",
+    "file": "assets/sprites/vquest/marker-target.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/LoadingScreens/DynamicElements.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/LoadingScreens/DynamicElements.png",
+      "xml": "Glues/LoadingScreens/DynamicElements (64x64 cells)",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Battleground map marker."
+  },
+  {
+    "name": "marker-red-dot",
+    "file": "assets/sprites/vquest/marker-red-dot.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "texture": "Interface/Glues/LoadingScreens/DynamicElements.blp",
+      "png": "assets/raw/vanilla/png/Interface/Glues/LoadingScreens/DynamicElements.png",
+      "xml": "Glues/LoadingScreens/DynamicElements (64x64 cells)",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Battleground map marker."
+  }
+]
