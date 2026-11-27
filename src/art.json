@@ -161,6 +161,33 @@
         "left": 8,
         "right": 12
       }
+    },
+    "base/tip": {
+      "from": "vframes/tooltip-filled",
+      "trim": {
+        "top": 8,
+        "right": 8,
+        "bottom": 8,
+        "left": 8
+      }
+    },
+    "base/dlg": {
+      "from": "vframes/dialog-filled",
+      "trim": {
+        "top": 16,
+        "right": 16,
+        "bottom": 16,
+        "left": 16
+      }
+    },
+    "base/bub": {
+      "from": "vframes/chat-bubble-filled",
+      "trim": {
+        "top": 16,
+        "right": 16,
+        "bottom": 16,
+        "left": 16
+      }
     }
   }
 }

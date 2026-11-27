@@ -22,9 +22,9 @@
   --marble:%tile(frames/marble-tile);
   --parch:%top(my/parch#t) border-box,%bot(my/parch#b) border-box,%lft(my/parch#ml) padding-box,%rgt(my/parch#mr) padding-box,%tile(my/parch-fill) padding-box content-box;
   /* 1.12 frames, as border-image (the background is in the picture) */
-  --tip:%9(vframes/tooltip-filled fill);
-  --dlg:%9(vframes/dialog-filled fill);
-  --bub:%9(vframes/chat-bubble-filled fill);
+  --tip:%9(base/tip fill);
+  --dlg:%9(base/dlg fill);
+  --bub:%9(base/bub fill);
   --sld:%9(vcontrols/slider-border-filled fill);
   /* 1.12 control faces, as background */
   --btn:%h3(vcontrols/red-button-up);
@@ -65,12 +65,12 @@ code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mo
 [data-slot=popover-popup]::before,[data-slot=tooltip-popup]::before,[data-slot=composer-shell]::before,[data-slot=input-control]::before{display:none}
 
 /* the panel button (UIPanelButtonTemplate): 22 px, 12 px caps, GameFontNormal; icon-sized and borderless buttons stay icons */
-button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not([data-slot=select-trigger],[class*=size-]),[data-slot=inline-button]{
+button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not([data-slot=select-trigger],[class*=" size-"]),[data-slot=inline-button]{
   height:22px!important;min-height:0!important;padding:0 12px!important;
   background:var(--btn)!important;border:solid #0000!important;border-width:0 1px!important;color:var(--g)!important;font:12px var(--f)!important;
   &:is(:hover,:focus-visible){background:var(--btnh),var(--btn)!important;color:#fff!important}
   &:active{background:var(--btnp)!important;padding:2px 10px 0 14px!important}
-  &:disabled{background:var(--btnd)!important;color:#808080!important}
+  &:disabled{background:var(--btnd)!important;color:#808080!important;opacity:1!important;& svg{color:inherit}}
 }
 button{
   & svg{color:var(--g)}
@@ -87,7 +87,7 @@ svg.lucide{stroke-width:2.3px}
   &:hover{filter:brightness(1.25)}
 }
 [data-slot=select-icon]{opacity:0}
-div[class~=border-input]{border:5px solid #0000!important;border-image:var(--tip)!important;background:none!important}
+div[class~=border-input]:not([data-slot]){border:5px solid #0000!important;border-image:var(--tip)!important;background:none!important}
 
 /* check box (UICheckButtonTemplate, 32 px art, 23x21 drawn); switches become check boxes */
 [data-slot=switch],[data-slot=checkbox]{

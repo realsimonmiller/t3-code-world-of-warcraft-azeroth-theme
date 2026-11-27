@@ -193,6 +193,31 @@ async function processed(key, where) {
     w = nw;
     h = nh;
   }
+  if (o.trim) {
+    // Keep the outer n pixels of each border band and drop the rest of the band: a pixel-exact
+    // smaller nine-slice, for frames whose bands end in a flat fill (tooltip, dialog, bubble).
+    const t = { top: 0, right: 0, bottom: 0, left: 0, ...o.trim };
+    for (const side of ["top", "right", "bottom", "left"]) if (t[side] > slice[side]) die(`src/art.json: trim.${side} of ${key} is wider than its ${slice[side]} px slice.`);
+    const xs = [[0, t.left], [slice.left, w - slice.right], [w - t.right, w]].filter(([a, b]) => b > a);
+    const ys = [[0, t.top], [slice.top, h - slice.bottom], [h - t.bottom, h]].filter(([a, b]) => b > a);
+    const src = await img.raw().toBuffer();
+    const nw = xs.reduce((n, [a, b]) => n + b - a, 0);
+    const nh = ys.reduce((n, [a, b]) => n + b - a, 0);
+    const canvas = Buffer.alloc(nw * nh * 4);
+    let ty = 0;
+    for (const [y0, y1] of ys)
+      for (let y = y0; y < y1; y++, ty++) {
+        let tx = 0;
+        for (const [x0, x1] of xs) {
+          src.copy(canvas, (ty * nw + tx) * 4, (y * w + x0) * 4, (y * w + x1) * 4);
+          tx += x1 - x0;
+        }
+      }
+    img = sharp(canvas, { raw: { width: nw, height: nh, channels: 4 } });
+    slice = { top: t.top, right: t.right, bottom: t.bottom, left: t.left };
+    w = nw;
+    h = nh;
+  }
   if (o.resize) {
     const fx = typeof o.resize === "number" ? o.resize : o.resize.w ? o.resize.w / w : o.resize.h / h;
     const fy = typeof o.resize === "number" ? o.resize : o.resize.h ? o.resize.h / h : o.resize.w / w;
@@ -801,7 +826,8 @@ async function main() {
     let enc = s.opts.uri ?? { format: "webp", lossless: true };
     let buf;
     if (s.classic) {
-      if (s.opts.uri && !s.opts.uri.lossless && s.opts.uri.format !== "png") warnings.push(`${key}: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.`);
+      const msg = `${key}: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.`;
+      if (s.opts.uri && !s.opts.uri.lossless && s.opts.uri.format !== "png" && !warnings.includes(msg)) warnings.push(msg);
       if (!s.opts.uri) {
         const w = await encode(s, { format: "webp", lossless: true });
         const pn = await encode(s, { format: "png" });
