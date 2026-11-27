@@ -1,140 +1,141 @@
-/* 30-chat: header breadcrumb, messages, work log, code blocks, changed files, approval requests. */
-
+/* 30-chat: header, messages, work log, code blocks, changed files, approval requests, in the 1.12 art. */
 
 /* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
-[data-chat-header]::before{content:"";position:absolute;pointer-events:none;z-index:-1}
-/* chat header: a title bar floating over the world */
-[data-chat-header]{
-  isolation:isolate;
-  &::before{inset:15px 8px auto 4px;border:solid #0000;border-width:59px 75px 0 63px;border-image:%img(frames/metal-frame) 118 150 0 126/59px 75px 0 63px round;clip-path:inset(0 0 36px)}
+/* chat header: the breadcrumb on the dialog title plate (UI-DialogBox-Header cut to its art); the plate's middle is flat, so it stretches */
+[data-chat-header] ol{width:max-content;max-width:100%;height:40px;border:solid #0000;border-width:0 24px;padding:0 6px 1px;background:%h3(vframes/dialog-header-3);font:12px var(--f)}
+/* messages: the largest 1.12 page (the options frame's parchment, gold corners top left and bottom right) and the say bubble.
+   The page is one picture from the atlas (a 1.12 paper tile as a lossless data URI would cost 18,600 characters):
+   ::before draws its top 604 rows as they are, ::after its foot (torn edge, gold corner) cross-faded in at the bottom and, on
+   a reply taller than 440 px, the same picture stretched down the middle under a wash of its own colour (so the stretch does
+   not streak), cross-faded in under the top. Same paper, neighbouring rows: no seam at any height. The width is the
+   column's (728 px from 1100 to 2560 wide), so k .728 keeps the page in proportion. */
+:is([data-message-role=assistant] .chat-markdown,[data-changed-files-state]){
+  position:relative;isolation:isolate;min-height:90px;border:0!important;background:none!important;padding:32px 30px 36px 28px;color:var(--ink);text-shadow:none;
+  &::before,&::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;image-rendering:auto}
+  &::before{background:%top(chat/page .728)}
+  &::after{border:solid #0000;border-width:100px 0 46.592px;background:%bot(chat/foot .728) border-box,linear-gradient(90deg,#0000 16px,#aa833aa6 44px calc(100% - 44px),#0000 calc(100% - 16px)) padding-box,%fit(chat/page) padding-box;mask:linear-gradient(#0000 400px,#000 440px),linear-gradient(0deg,#000 35px,#0000 47px)}
 }
-[data-sidebar-state=collapsed] [data-chat-header]::before{left:84px}
-
-/* messages: parchment and say bubble (30-chat refines) */
-[data-message-role=assistant] .chat-markdown{border:solid #0000;border-width:10px 0;text-shadow:none}
-[data-user-message-bubble]{border:16px solid #0000!important;border-image:var(--bub)!important;background:none!important}
+[data-user-message-bubble]{border:8px solid #0000!important;border-image:var(--bub)!important;background:none!important}
 /* ---- end of moved structure ---- */
-:root{
-  /* quest-tan parchment: tinted edges from the atlas, the shared fill multiplied to tan */
-  --cp:%top(chat/parch#t) border-box,%bot(chat/parch#b) border-box,%lft(chat/parch#ml) padding-box,%rgt(chat/parch#mr) padding-box,%tile(my/parch-fill) padding-box content-box #ffe1ce;
-  --nar:"Arial Narrow","Nimbus Sans Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif;
-  --ol:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000;
-  --qt:1px 1px 0 #7d590d;
-}
 
-/* header: a window title bar */
+:root{--ol:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000}
+
+/* header */
 [data-chat-header]{
-  & ol{font-size:13px;gap:8px}
   & li{color:#b3b3b3}
   & li button{color:inherit;&:hover{color:#fff}}
-  & li:nth-child(2){color:#7d6a3a}
+  & li:nth-child(2){color:#8c7a4a}
   & li[aria-current],& h2{color:var(--g)}
-  & [data-thread-title-chevron]{color:var(--g);opacity:.8}
+  & [data-thread-title-chevron]{color:var(--g)}
 }
 
-/* assistant message: quest text on parchment */
+/* assistant message: quest text on the page (QuestFont ink, QuestTitleFont headings) */
 [data-message-role=assistant] .chat-markdown{
-  background:var(--cp);background-blend-mode:normal,normal,normal,normal,multiply;
-  border-width:10px 0;padding:16px 28px 14px;color:var(--ink);font-size:15px;line-height:1.6;
-  & :is(h1,h2,h3,h4){color:#000!important;text-shadow:var(--qt);font-weight:400;line-height:1.25;margin:.9em 0 .35em;font-variant:small-caps}
-  & h1{font-size:24px}
-  & h2{font-size:21px}
-  & h3{font-size:18px}
-  & h4{font-size:16px}
+  & :is(h1,h2,h3,h4,th){font-family:var(--fq);color:#000!important;font-weight:400;font-variant:small-caps;line-height:1.2}
+  & :is(h1,h2,h3,h4){margin:.8em 0 .3em}
+  & h1{font-size:21px}
+  & h2{font-size:18px}
+  & h3{font-size:16px}
   & >:first-child{margin-top:0}
   & strong{color:#000!important;font-weight:700}
-  & li::marker{color:#7d590d}
-  & a{color:#8a1500;text-decoration:underline 1px #8a150088;text-underline-offset:3px;&:hover{color:#c02000;text-decoration-color:currentColor}}
-  & [data-inline-code]{background:#9c6a3047!important;color:#3a2108;border:1px solid #7d590d40;padding:0 4px;font-size:.84em}
-  & blockquote{border-left:3px solid #7d590d99;padding-left:14px;color:#4c2e00;font-style:italic}
-  & hr{height:18px;border:0;margin:14px auto;width:78%;background:%h3(chat/hr h=18)}
-  & table{border-collapse:collapse;width:100%}
-  & :is(th,td){border:0;border-bottom:1px solid #2e1f0f40;padding:5px 10px 5px 0;text-align:left}
-  & th{color:#000!important;text-shadow:var(--qt);font-weight:400;font-size:16px;border-bottom:2px solid #5a3a14;background:#8c5a2a24}
-  & th,& td:first-child{padding-left:8px}
+  & ul{list-style:none}
+  & ul>li{position:relative;&::before{content:"";position:absolute;left:-19px;top:.2em;%spr(vquest/quest-bullet)}}
+  & ol>li::marker{color:#4c2e00}
+  & a{color:#8a1500;text-decoration:underline 1px;text-underline-offset:3px;&:hover{color:#c41a00}}
+  & [data-inline-code]{background:#7d590d3d!important;color:var(--ink);padding:0 4px}
+  & blockquote{border-left:2px solid #4c2e0080;padding-left:12px;color:#4c2e00;font-style:italic}
+  & hr{height:32px;border:0;margin:4px 0;background:var(--brk);filter:brightness(.5)}
+  & table{border-collapse:collapse}
+  & :is(th,td){border:0;border-bottom:1px solid #2e1f0f4d;padding:4px 12px 4px 6px;text-align:left}
+  & th{font-size:16px;border-bottom:2px solid #2e1f0fa6}
+  & img{border:2px solid #2e1f0fa6}
 }
 
-/* code block: an item tooltip */
+/* code block: a game tooltip (its border and translucent navy, here over solid navy so the page does not show through); the language is the item's name */
 .chat-markdown .chat-markdown-codeblock{
-  position:relative;background:var(--nv)!important;border:5px solid #0000!important;border-image:var(--tip)!important;border-radius:5px!important;color:#fff;margin:12px 0;
-  &::before{content:attr(data-language);position:absolute;left:34px;top:7px;color:#1eff00;font:14px var(--f);text-transform:capitalize}
-  & pre{background:none!important;padding:6px 12px 12px!important;font-size:13px}
-  & button{background:none!important;color:#bf9c00}
+  position:relative;border:5px solid #0000!important;border-image:var(--tip)!important;background:var(--nv) padding-box!important;color:#fff;text-shadow:var(--sh);margin:10px 0;
+  &::before{content:attr(data-language);position:absolute;left:33px;top:6px;color:#1eff00;font:14px var(--f);text-transform:capitalize}
+  & pre{background:none!important;padding:4px 11px 11px!important}
+  & button{background:none!important}
 }
-.chat-markdown-codeblock-header{padding:6px 6px 0 12px!important}
+.chat-markdown-codeblock-header{padding:6px 6px 0 11px!important}
 :is([data-language=ts],[data-language=typescript])::before{content:"TypeScript"!important}
 :is([data-language=js],[data-language=javascript])::before{content:"JavaScript"!important}
 :is([data-language=sh],[data-language=bash],[data-language=shell])::before{content:"Shell"!important}
 
-/* user message: a say bubble with the tail */
+/* user message: the say bubble with its tail hanging from the bottom rim */
 [data-user-message-bubble]{
-  color:#fff;font-size:14px;line-height:1.55;overflow:visible!important;
-  &::after{content:"";position:absolute;right:30px;bottom:-35px;%spr(frames/chat-bubble-tail 0.375);pointer-events:none}
+  color:#fff;overflow:visible!important;
+  &::after{content:"";position:absolute;right:36px;bottom:-36px;%spr(vframes/chat-bubble-tail);pointer-events:none}
 }
 [data-user-message-attribution] [data-user-message-bubble]{
   & span{color:#fff}
   & span:first-of-type{color:var(--g)}
 }
 
-/* work log: combat-log lines on a chat-frame wash */
+/* work log: chat frame lines (ChatFontNormal) on the chat frame's wash, combat log colours */
 [data-timeline-row-kind]:not([data-timeline-row-kind=message]){
-  background:#000000b8;padding:2px 8px;margin-inline:4px;font-family:var(--nar);font-size:14px;color:#fff;
-  & .text-secondary-label,& .text-muted-foreground{color:inherit}
+  background:#000000b3;padding:2px 8px;margin-inline:4px;font:14px var(--fc);color:#fff;
+  & :is(.text-secondary-label,.text-muted-foreground){color:inherit}
   & .text-sm{font-size:14px}
-  & button{color:var(--g)}
-  & [data-slot=tooltip-trigger].tabular-nums{color:#999;font:12px var(--nar)}
+  & [data-slot=tooltip-trigger].tabular-nums{color:#999;font-size:12px}
 }
 [data-v2-item-type=reasoning]{color:#bfbfbf}
 [data-v2-item-type=command_execution]{color:#57a3ff}
-[data-v2-item-type=system_notice]{color:#ffff00}
+[data-v2-item-type=system_notice]{color:#ff0}
 [data-timeline-row-kind=work-toggle]{color:#4dff4d}
 [data-v2-item-type=error]{
-  color:#ff2020;
-  & .text-destructive{color:#ff2020;font-size:15px}
+  color:#ff1a1a;
+  & .text-destructive{color:#ff1a1a}
   & p{color:#e5e5e5}
-  & span.w-6{background:%fit(quest/questlog-questtypeicon-questfailed);& svg{visibility:hidden}}
+  & span.w-6>span{padding:3px;background:%fit(vicons/stop-x) content-box;image-rendering:auto;& *{visibility:hidden}}
 }
+[data-v2-item-type][role=button]:hover{background:var(--hov)}
 
-/* approval request: a quest accept dialog */
-[data-timeline-row-kind]:has([data-v2-item-type=approval_request]){background:none;padding:0}
+/* approval request: a static pop-up (dialog border, alert icon, panel buttons); fx draws its glow on the card's ::after, so the icon hangs on the first row's */
+[data-timeline-row-kind]:has([data-v2-item-type=approval_request]){background:none;padding:16px 6px}
 [data-v2-item-type=approval_request]{
-  border:12px solid #0000;border-image:var(--dlg);background:%tile(my/parch-fill) padding-box #ffe1ce;background-blend-mode:multiply;padding:10px 16px;color:var(--ink);text-shadow:none;font:15px var(--f);
-  & code{color:var(--ink);font-size:13px}
-  & .text-warning{color:#ac0303}
-  & [data-slot=inline-button]{height:22px;padding:0 14px;min-width:96px;justify-content:center;font:12px var(--f)}
-  & [data-slot=menu-trigger]{color:#4c2e00}
-  &::before{content:attr(aria-label);display:block;color:#000;text-shadow:var(--qt);font-size:18px;margin-bottom:6px}
+  position:relative;border:11px solid #0000;border-image:var(--dlg);padding:5px 13px 9px 61px;color:#fff;font:14px var(--f);
+  &::before{content:attr(aria-label);display:block;color:var(--g);margin-bottom:4px}
+  &>div:first-child::after{content:"";position:absolute;left:-2px;top:50%;margin-top:-32px;%spr(vquest/dialog-alert);pointer-events:none}
+  & code{color:#fff}
+  & .text-warning{color:var(--g)}
+  & [data-slot=inline-button]{min-width:96px;justify-content:center}
 }
 
-/* error alert: the game's red error text */
+/* errors: the game's red error text in a tooltip; the provider error is a failed quest */
 [data-slot=alert][data-variant=error]{
-  background:#000d!important;border:5px solid #0000!important;border-image:var(--tip)!important;
-  & [data-slot=alert-description],& svg{color:#ff2020!important;font-size:15px}
+  border:5px solid #0000!important;border-image:var(--tip)!important;background:var(--nv) padding-box!important;
+  & :is([data-slot=alert-description],svg){color:#ff1a1a!important;font-size:14px}
 }
 
-/* changed files: quest rewards */
+/* changed files: quest rewards on the page (QuestItemTemplate: icon in a slot, the name frame beside it, counts outlined) */
 [data-changed-files-state]{
-  background:%fit(quest/questdetails-rewardsoverlay),#2b1205!important;
-  & [data-changed-files-header]{background:%h3(chat/band h=44),#2b1205!important;min-height:44px;padding:0 20px}
-  & [data-changed-files-header] span:first-child{color:var(--g);font:16px var(--f);text-shadow:var(--sh)}
-  & [role=group] span{font:bold 14px var(--nar);text-shadow:var(--ol)}
-  & [aria-label="Open diff"]{background:var(--btn)!important;border:solid #0000!important;border-width:0 6px!important;color:var(--g)!important;height:22px;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
+  & [data-changed-files-header]{position:static!important;background:none!important;padding:0 0 4px}
+  & [data-changed-files-header]>div>span:first-child{font:18px var(--fq);color:#000;font-variant:small-caps}
+  & [data-changed-files-header] button:not([aria-label="Open diff"]) svg{color:#4c2e00}
+  & [aria-label="Open diff"]{height:22px;padding:0 12px;background:var(--btn)!important;border:solid #0000!important;border-width:0 1px!important;color:var(--g)!important;font:12px var(--f);&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
+  & [role=group] span{font:14px var(--fc);text-shadow:var(--ol)}
+  & .text-diff-addition-foreground{color:#1aff1a}
+  & .text-diff-deletion-foreground{color:#ff1a1a}
+  &>div:last-child{padding:0}
 }
+/* hover: the selected-reward highlight (gold rims round the slot and the name frame) */
 [data-changed-file-row]>button{
-  height:32px;background:%h3(chat/plate h=32);color:#fff;
-  &:hover{background:var(--hov),%h3(chat/plate h=32)}
-  & .truncate{font:13px var(--f);color:#fff}
-  &>svg:last-of-type{width:26px!important;height:26px!important;padding:6px;background:%fit(quest/bags-item-slot64)}
+  height:43px;gap:1px;padding-block:0;--hl:linear-gradient(#0000,#0000);--hn:var(--hl);--ic:%fit(vicons/scroll);
+  &:hover{background:none!important;--hl:%fit(vquest/quest-item-highlight-icon);--hn:%fit(vquest/quest-item-highlight-name) border-box}
+  & svg{color:#4c2e00}
+  &>svg:nth-of-type(2){--ic:%fit(vicons/bag)}
+  &>:is(svg[data-pierre-icon],svg:nth-of-type(2)){width:39px!important;height:39px!important;padding:2px;margin-right:0;background:var(--hl),var(--ic) content-box,%fit(chat/slot);image-rendering:auto;& *{visibility:hidden}}
+  &>:is(.truncate,.flex){height:42px;display:flex;align-items:center;min-width:106px;border:solid #0000;border-width:0 14px;padding:0 2px;background:var(--hn),%h3(chat/name);font:12px var(--f);color:#fff;text-shadow:var(--sh)}
 }
 
 /* timeline odds and ends */
-[data-v2-item-type][role=button]:hover{background:var(--hov)}
-[data-scroll-to-end]{background:var(--btn)!important;border:solid #0000!important;border-width:0 6px!important;color:var(--g)!important;backdrop-filter:none!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
-[data-assistant-citation-chip]{background:#9c6a3047!important;color:var(--ink)!important;border:1px solid #7d590d66!important}
-:is(.chat-markdown,[data-user-message-bubble]) img{border:4px solid #0000;border-image:var(--inset)}
+[data-scroll-to-end]{height:22px;background:var(--btn)!important;border:solid #0000!important;border-width:0 1px!important;color:var(--g)!important;font:12px var(--f);backdrop-filter:none!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
+[data-assistant-citation-chip]{background:#7d590d3d!important;color:var(--ink)!important}
 [data-inline=true]{
-  & h1{color:var(--g);font-size:30px;text-shadow:2px 2px 0 #000}
-  & [data-draft-project-trigger]{color:#fff;text-decoration:underline dotted 1px #ffd10099}
+  & h1{font-family:var(--fq);color:var(--g);text-shadow:var(--sh)}
+  & [data-draft-project-trigger]{color:#fff;text-decoration:underline dotted 1px}
   &+p button{color:#bf9c00;&:hover{color:#fff}}
 }
 [data-minimap-strip]{background:#bf9c00!important}

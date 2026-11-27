@@ -1,17 +1,6 @@
 {
-  "chat/page": {
-    "from": "vframes/questlog-parchment",
-    "slice": {
-      "top": 4,
-      "right": 14,
-      "bottom": 12,
-      "left": 56
-    }
-  },
-  "chat/fill": {
-    "from": "vframes/parchment-tile",
-    "darken": 1.64,
-    "tint": "#b9beff",
-    "kind": "tile"
-  }
+  "chat/page": {"from": "vframes/parchment-page-large", "crop": [0, 0, 1000, 604]},
+  "chat/foot": {"from": "vframes/parchment-page-large", "crop": [0, 604, 1000, 64]},
+  "chat/slot": {"from": "vquest/reward-slot", "crop": [12, 12, 39, 39]},
+  "chat/name": {"from": "vquest/quest-item-name-frame", "crop": [11, 11, 106, 42], "slice": {"top": 0, "right": 14, "bottom": 0, "left": 14}}
 }
