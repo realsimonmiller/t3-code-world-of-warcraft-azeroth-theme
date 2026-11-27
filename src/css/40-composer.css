@@ -75,10 +75,10 @@ form [data-chat-composer-footer] button{
 /* the cast bar (CastingBarFrame): border 256x64 over the 195x13 status bar, spark, flash */
 [data-chat-composer-body]::after{
   content:"Working";position:absolute;left:50%;bottom:calc(100% - 8px);margin-left:-128px;width:256px;height:64px;box-sizing:border-box;
-  border:solid #0000;border-width:28px 31px 23px 30px;font:12px/13px var(--f);text-indent:72px;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;
-  background:%fit(vfx/castbar-flash) border-box,%fit(vhud/castbar-border) border-box,%fit(vhud/castbar-fill-success) padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:plus-lighter,normal;
+  border:solid #0000;border-width:28px 31px 23px 30px;font:12px/13px var(--f);text-indent:72px;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;z-index:1;
+  background:%fit(vfx/castbar-flash) border-box,%fit(vhud/castbar-border) border-box,%fit(vhud/castbar-fill-success) padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:screen,normal;
 }
-[data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 114px);bottom:calc(100% + 5px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mix-blend-mode:plus-lighter;image-rendering:auto}
+[data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 114px);bottom:calc(100% + 5px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mask:%at(vhud/castbar-spark) luminance;image-rendering:auto;z-index:2}
 [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]{
   &::after{opacity:1;padding-right:98px;background:%fit(vhud/castbar-border) border-box,%fit(vhud/castbar-fill) content-box,linear-gradient(#0008,#0008) padding-box}
   &::before{display:block;translate:97px}
