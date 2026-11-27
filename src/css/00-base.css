@@ -79,7 +79,7 @@ svg.lucide{stroke-width:2.3px}
 /* edit box (InputBoxTemplate, 20 px, ChatFontNormal) and drop-down (GameFontHighlightSmall, button on the right cap) */
 [data-slot=input-control],[data-slot=input-group]{background:var(--edit)!important;border:solid #0000!important;border-width:0 8px!important;font:14px var(--fc)}
 [data-slot=select-trigger]{
-  height:28px!important;background:var(--drop)!important;border:solid #0000!important;border-width:0 6px!important;padding:0 30px 0 8px!important;font:10px var(--f);color:#fff!important;
+  height:28px!important;background:var(--drop)!important;border:solid #0000!important;border-width:0 6px!important;padding:0 30px 0 8px!important;font:12px var(--f);color:#fff!important;
   &:hover{filter:brightness(1.25)}
 }
 [data-slot=select-icon]{opacity:0}
