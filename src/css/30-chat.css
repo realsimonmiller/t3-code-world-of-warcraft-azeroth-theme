@@ -3,18 +3,10 @@
 /* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
 /* chat header: the breadcrumb on the dialog title plate (UI-DialogBox-Header cut to its art); the plate's middle is flat, so it stretches */
 [data-chat-header] ol{width:max-content;max-width:100%;height:40px;border:solid #0000;border-width:0 24px;padding:0 6px 1px;background:%h3(vframes/dialog-header-3);font:12px var(--f)}
-/* messages: the largest 1.12 page (the options frame's parchment, gold corners top left and bottom right) and the say bubble.
-   The page is one picture from the atlas (a 1.12 paper tile as a lossless data URI would cost 18,600 characters):
-   ::before draws its top 604 rows as they are, ::after its foot (torn edge, gold corner) cross-faded in at the bottom and, on
-   a reply taller than 440 px, the same picture stretched down the middle under a wash of its own colour (so the stretch does
-   not streak), cross-faded in under the top. Same paper, neighbouring rows: no seam at any height. The width is the
-   column's (728 px from 1100 to 2560 wide), so k .728 keeps the page in proportion. */
-:is([data-message-role=assistant] .chat-markdown,[data-changed-files-state]){
-  position:relative;isolation:isolate;min-height:90px;border:0!important;background:none!important;padding:32px 30px 36px 28px;color:var(--ink);text-shadow:none;
-  &::before,&::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;image-rendering:auto}
-  &::before{background:%top(chat/page .728)}
-  &::after{border:solid #0000;border-width:100px 0 46.592px;background:%bot(chat/foot .728) border-box,linear-gradient(90deg,#0000 16px,#aa833aa6 44px calc(100% - 44px),#0000 calc(100% - 16px)) padding-box,%fit(chat/page) padding-box;mask:linear-gradient(#0000 400px,#000 440px),linear-gradient(0deg,#000 35px,#0000 47px)}
-}
+/* messages: a quest pane and the say bubble. The pane is the 1.12 parchment tile at native size, repeating, recoloured to the
+   quest log's light tan and laid thin over that tan (one soft lossy picture), inside the tooltip's border with its fill left
+   out (lossless). Nothing is scaled or stretched, so it holds at every height. */
+:is([data-message-role=assistant] .chat-markdown,[data-changed-files-state]){border:5px solid #0000!important;border-image:%9(chat/rim repeat)!important;background:%tile(chat/fill) padding-box,#d1a564 padding-box!important;padding:11px 17px 13px;color:#1f1408;text-shadow:none}
 [data-user-message-bubble]{border:8px solid #0000!important;border-image:var(--bub)!important;background:none!important}
 /* ---- end of moved structure ---- */
 
@@ -33,22 +25,23 @@
 [data-message-role=assistant] .chat-markdown{
   & :is(h1,h2,h3,h4,th){font-family:var(--fq);color:#000!important;font-weight:400;font-variant:small-caps;line-height:1.2}
   & :is(h1,h2,h3,h4){margin:.8em 0 .3em}
-  & h1{font-size:21px}
-  & h2{font-size:18px}
-  & h3{font-size:16px}
+  & h1{font-size:28px}
+  & h2{font-size:24px}
+  & h3{font-size:20px}
+  & h4{font-size:17px}
   & >:first-child{margin-top:0}
   & strong{color:#000!important;font-weight:700}
-  & ul{list-style:none}
-  & ul>li{position:relative;&::before{content:"";position:absolute;left:-19px;top:.2em;%spr(vquest/quest-bullet)}}
-  & ol>li::marker{color:#4c2e00}
+  & ul{list-style:disc}
+  & li::marker{color:#1f1408}
   & a{color:#8a1500;text-decoration:underline 1px;text-underline-offset:3px;&:hover{color:#c41a00}}
-  & [data-inline-code]{background:#7d590d3d!important;color:var(--ink);padding:0 4px}
+  & [data-inline-code]{background:#7a4f1640!important;color:#1f1408!important;padding:0 4px}
   & blockquote{border-left:2px solid #4c2e0080;padding-left:12px;color:#4c2e00;font-style:italic}
   & hr{height:32px;border:0;margin:4px 0;background:var(--brk);filter:brightness(.5)}
   & table{border-collapse:collapse}
   & :is(th,td){border:0;border-bottom:1px solid #2e1f0f4d;padding:4px 12px 4px 6px;text-align:left}
   & th{font-size:16px;border-bottom:2px solid #2e1f0fa6}
   & img{border:2px solid #2e1f0fa6}
+  & [aria-label="Copy table"] svg{color:#4c2e00!important}
 }
 
 /* code block: a game tooltip (its border and translucent navy, here over solid navy so the page does not show through); the language is the item's name */
@@ -73,13 +66,17 @@
   & span:first-of-type{color:var(--g)}
 }
 
-/* work log: chat frame lines (ChatFontNormal) on the chat frame's wash, combat log colours */
+/* work log: one chat frame per run of rows (the chat frame's border, its black wash, ChatFontNormal, combat log colours).
+   Every row carries the frame's sides; the first row of a run adds the top rim (--t), the last the bottom (--b). */
 [data-timeline-row-kind]:not([data-timeline-row-kind=message]){
-  background:#000000b3;padding:2px 8px;margin-inline:4px;font:14px var(--fc);color:#fff;
+  --t:0px;--b:0px;border:solid #0000;border-width:calc(var(--t)/2) 4px calc(var(--b)/2);border-image:%9(chat/log);border-image-width:var(--t) 8px var(--b);background:#000000a6 padding-box;padding:2px 6px;margin-inline:4px;font:14px var(--fc);color:#fff;
   & :is(.text-secondary-label,.text-muted-foreground){color:inherit}
   & .text-sm{font-size:14px}
   & [data-slot=tooltip-trigger].tabular-nums{color:#999;font-size:12px}
+  &>.border-b{border:0}
 }
+:is(div:first-child,div:has(>*>*>[data-message-role],[data-v2-item-type=approval_request])+div)>*>*>[data-timeline-row-kind]{--t:8px}
+:is(div:last-child,div:has(+div>*>*>[data-message-role],+div [data-v2-item-type=approval_request]))>*>*>[data-timeline-row-kind]{--b:8px}
 [data-v2-item-type=reasoning]{color:#bfbfbf}
 [data-v2-item-type=command_execution]{color:#57a3ff}
 [data-v2-item-type=system_notice]{color:#ff0}
@@ -93,7 +90,7 @@
 [data-v2-item-type][role=button]:hover{background:var(--hov)}
 
 /* approval request: a static pop-up (dialog border, alert icon, panel buttons); fx draws its glow on the card's ::after, so the icon hangs on the first row's */
-[data-timeline-row-kind]:has([data-v2-item-type=approval_request]){background:none;padding:16px 6px}
+[data-timeline-row-kind]:has([data-v2-item-type=approval_request]){background:none;border:0;padding:16px 6px}
 [data-v2-item-type=approval_request]{
   position:relative;border:11px solid #0000;border-image:var(--dlg);padding:5px 13px 9px 61px;color:#fff;font:14px var(--f);
   &::before{content:attr(aria-label);display:block;color:var(--g);margin-bottom:4px}
