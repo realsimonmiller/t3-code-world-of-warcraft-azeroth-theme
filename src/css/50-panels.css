@@ -53,8 +53,8 @@ aside[data-thread-terminal-drawer]{
     &:disabled{filter:none;color:#808080!important;& svg{color:#808080}}
     &[aria-haspopup=menu]{padding:0;width:28px}
   }
-  /* values are the white objective lines, with the game's dash */
-  & [data-composer-label]{color:#fff;display:flex;&::before{content:"- ";white-space:pre}}
+  /* values are the white objective lines */
+  & [data-composer-label]{color:#fff}
   & [data-slot=select-label]{padding-left:0;background:none!important}
   & [data-slot=tooltip-trigger][class~=truncate]{color:#fff}
   & [aria-hidden][class~=w-px]{display:none}
@@ -79,7 +79,8 @@ aside[data-thread-terminal-drawer]{
 [data-active-tab]{
   height:32px;padding:7px 14px 0 10px;border:0!important;color:var(--g)!important;font-size:12px;
   background:%h3(vcontrols/tab-inactive)!important;
-  &:hover{color:#fff!important;background:%fit(vcontrols/tab-highlight-alpha),%h3(vcontrols/tab-inactive)!important}
+  /* hover lights the label; the game's tab highlight is additive art and turns into a blue block here */
+  &:hover{color:#fff!important}
 }
 [data-active-tab=true]{color:#fff!important;background:%h3(vcontrols/tab-active)!important}
 [aria-label="Add panel surface"]{
@@ -88,11 +89,15 @@ aside[data-thread-terminal-drawer]{
   &:hover{background:%mid(vcontrols/plus-highlight-alpha),%mid(vcontrols/plus-up)!important}
   &:active{background:%mid(vcontrols/plus-down)!important}
 }
+/* the editor button is empty until an editor is found: a quill, grey while it is off */
+[data-open-favorite-editor]:not(:has(svg,img))::after{content:"";position:absolute;inset:3px 4px;pointer-events:none;image-rendering:auto;background:%fit(vicons/quill)}
+[data-open-favorite-editor]:disabled::after{filter:grayscale(1) brightness(.7)}
 /* breadcrumb and toolbar row, on the band */
 [data-surface-subheader]{
   border:0!important;background:none!important;
   & nav *{color:var(--g)}
   & li:last-child *{color:#fff}
+  & button:disabled svg{color:#808080}
   & [data-slot=toggle-group],& [data-slot=separator]{background:none!important}
 }
 
