@@ -32,18 +32,27 @@
   &::after{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;box-sizing:border-box;border:solid #0000;border-width:0 6px;padding-right:38%;pointer-events:none;
     background:%tile(cmp/xp-cell) padding-box,%lft(vhud/xpbar-frame-tile#l) border-box,%rgt(vhud/xpbar-frame-tile#r) border-box,%fit(vhud/xpbar-fill) content-box,linear-gradient(#0008,#0008) padding-box}
   /* the 12-slot section, cut to as many pockets as fit, ending in the page section */
-  &>div:first-child{--n:6;width:calc(46px + var(--n)*42px)!important;height:43px!important;padding-left:8px;background:%rgt(vhud/actionbar-page),%at(vhud/actionbar-slots12)!important}
+  &>div:first-child{--n:6;width:calc(46px + var(--n)*42px)!important;height:43px!important;margin:0!important;padding-left:8px;background:%rgt(vhud/actionbar-page),%at(vhud/actionbar-slots12)!important}
   & span:has(>button[type=submit]){width:auto!important;height:auto!important;display:block}
 }
-@container cs (width<700px){[data-chat-composer-footer]>div:first-child{--n:4}}
-@container cs (width<560px){[data-chat-composer-footer]>div:first-child{--n:2}}
-@container cs (width<440px){[data-chat-composer-footer]>div:first-child{--n:1}}
-[data-chat-composer-actions=right]{flex:1;min-width:0;height:43px;gap:0!important;align-items:flex-start!important;padding-right:8px;background:%rgt(vhud/actionbar-right-end)!important;
-  &>div:not([data-chat-composer-controls]){display:flex;gap:0}}
-/* the recess (the micro-button pocket), widened with its own 41 px tile */
+@container cs (width<730px){[data-chat-composer-footer]>div:first-child{--n:4}}
+@container cs (width<640px){[data-chat-composer-footer]>div:first-child{--n:2}}
+/* tight (right panel open): one pocket, no page section; tightest: the drop-down keeps only the model's name */
+@container cs (width<560px){[data-chat-composer-footer]>div:first-child{width:50px!important;background:%at(vhud/actionbar-slots12)!important}}
+@container cs (width<340px){[data-composer-control-label],[data-chat-provider-model-picker-icon]{display:none}}
+[data-chat-composer-actions=right]{flex:1;min-width:0;height:43px;gap:0!important;align-items:flex-start!important;padding-right:8px;background:%rgt(vhud/actionbar-right-end),%tile(cmp/rec-m)!important;
+  &>div:not([data-chat-composer-controls]){display:flex;gap:0;align-items:center}}
+/* the slots after the recess start with the bar's own 8 px end piece, as the first slot does */
+[data-chat-composer-controls=footer]+*{margin-left:8px;position:relative;&::before{content:""!important;position:absolute!important;inset:0 auto auto -8px!important;%spr(vhud/actionbar-left-end)}}
+/* the recess: the game's micro-button section, its two halves and a tile from its middle; the controls in it are 1.12 drop-downs */
 [data-chat-composer-controls=footer]{
-  flex:1;min-width:0;height:43px!important;justify-content:flex-end;align-items:center!important;gap:6px;border:solid #0000;border-width:0 22px;
-  background:%lft(vhud/actionbar-recess#l) border-box,%rgt(vhud/actionbar-recess#r) border-box,%tile(cmp/recess-mid) padding-box!important;
+  flex:1;min-width:0;height:43px!important;justify-content:flex-end;align-items:center!important;gap:4px;padding:0 4px;
+  background:%lft(cmp/rec-l),%rgt(cmp/rec-r),%tile(cmp/rec-m)!important;
+  & button:not([aria-label^=More]){
+    height:28px!important;background:var(--drop)!important;border:solid #0000!important;border-width:0 6px!important;padding:0 28px 0 2px!important;color:#fff!important;font:12px var(--f)!important;
+    &:hover{filter:brightness(1.25)}
+    & [data-composer-control-label]{color:var(--g)}
+  }
 }
 
 /* controls in real pockets: 36x36 button at y3 of the 42x43 slot tile, a real 1.12 icon,
@@ -65,11 +74,14 @@ form [data-chat-composer-footer] button{
   &[aria-label="More composer controls"]{--i:%fit(vicons/gear)}
 }
 
-/* model picker: its icon and name in gold in the recess */
-[data-chat-provider-model-picker]{
-  height:43px!important;padding:0 4px!important;background:none!important;border:0!important;color:var(--g)!important;font-size:13px!important;
-  & [data-composer-control-label]{color:#fff}
-  &:hover{color:#fff!important}
+/* a worded send button (Submit, Next question, Submitting...) is a real panel button on the bar's stone */
+form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg)){
+  --pb:var(--btn);width:auto!important;display:block!important;padding:0 12px!important;border:solid #0000!important;border-width:10px 4px 11px!important;
+  background:var(--pb)!important;background-origin:padding-box!important;background-clip:padding-box!important;background-blend-mode:normal!important;image-rendering:pixelated;filter:none!important;
+  color:var(--g)!important;font:12px/22px var(--f)!important;text-shadow:var(--sh);
+  &:hover{--pb:var(--btnh),var(--btn);color:#fff!important}
+  &:active{--pb:var(--btnp)}
+  &:disabled{--pb:var(--btnd);color:#808080!important}
 }
 
 /* the cast bar (CastingBarFrame): border 256x64 over the 195x13 status bar, spark, flash */
@@ -94,9 +106,9 @@ form [data-chat-composer-footer] button{
 @keyframes cast{from{padding-right:195px}to{padding-right:0}}
 @keyframes spark{from{translate:0}to{translate:195px}}
 
-/* the question banner: a game tooltip over the edit box */
+/* the question banner: a static pop-up like the approval (dialog border); fx draws its glow outside it */
 [data-slot=composer-banner]{
-  background:var(--nv)!important;border:16px solid #0000!important;border-image:var(--tip)!important;backdrop-filter:none!important;
+  background:#000 padding-box!important;border:11px solid #0000!important;border-image:var(--dlg)!important;backdrop-filter:none!important;padding:4px 8px;
   &::before,&::after{display:none!important}
   & [data-slot=composer-banner-content] span{color:var(--g)!important;font-size:12px}
   & .chat-markdown{color:#fff;font-size:14px}
@@ -105,7 +117,7 @@ form [data-chat-composer-footer] button{
     &[aria-pressed=true]{background:var(--sel)!important}
     &>div>span:first-child{color:#fff}
     &>div>span+span{color:#ccc!important}
-    &>span:first-child>span{background:var(--chk)!important;border:0!important;width:18px;height:18px}
+    &>span:first-child>span{background:var(--chk)!important;border:0!important;width:24px;height:22px}
     &[aria-pressed=true]>span:first-child>span{background:var(--chkd),var(--chk)!important}
   }
   & kbd{background:none!important;border:0!important;color:#999!important;font:12px "Arial Narrow",Arial,sans-serif!important}

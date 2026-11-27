@@ -17,12 +17,30 @@
     ],
     "kind": "tile"
   },
-  "cmp/recess-mid": {
-    "from": "vhud/actionbar-recess",
+  "cmp/rec-l": {
+    "from": "vhud/actionbar-micro",
     "crop": [
-      22,
       0,
-      41,
+      0,
+      88,
+      43
+    ]
+  },
+  "cmp/rec-r": {
+    "from": "vhud/actionbar-micro",
+    "crop": [
+      128,
+      0,
+      88,
+      43
+    ]
+  },
+  "cmp/rec-m": {
+    "from": "vhud/actionbar-micro",
+    "crop": [
+      88,
+      0,
+      40,
       43
     ],
     "kind": "tile"
