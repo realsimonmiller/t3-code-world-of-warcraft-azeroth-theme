@@ -10,26 +10,28 @@ texture, drawn at its original size and pixel-exact on high-density screens.
 | --- | --- |
 | ![A new thread](screenshots/new.jpg) | ![A long reply](screenshots/rich.jpg) |
 | ![Right panel and terminal](screenshots/panels.jpg) | ![An approval request while the agent works](screenshots/approval.jpg) |
-
-![Settings](screenshots/settings.jpg)
+| ![A question from the agent](screenshots/input.jpg) | ![Settings](screenshots/settings.jpg) |
 
 Close up, at the size a 2x screen shows it:
 
-![The Quest Log sidebar](screenshots/detail-quest-log.png)
 ![The action bar](screenshots/detail-action-bar.png)
+
+| | |
+| --- | --- |
+| ![The Quest Log sidebar](screenshots/detail-quest-log.png) | ![A reply as quest text, with a code block as a tooltip](screenshots/detail-quest-text.jpg) |
 
 ## What each part becomes
 
 | T3 Code | In the theme |
 | --- | --- |
-| Sidebar | The Quest Log window: the book in the portrait ring, the title bar, the red close button, micro buttons in the footer |
+| Sidebar | The Quest Log window: the book in the portrait ring, the title bar, the red close button, the footer as panel buttons in the window's bottom bar |
 | Threads | Quests, with the game's marks for their state (see below) |
-| Replies | Quest text on parchment, headings in the quest title face |
+| Replies | Quest text on parchment in the tooltip border, headings in the quest title face |
 | Your messages | Say bubbles |
 | Code blocks | Game tooltips |
 | Changed files | Quest reward slots |
 | Approval requests | The game's pop-up with the warning sign and red buttons |
-| Composer | The chat edit box over the stone action bar, with the gryphons and the experience bar |
+| Composer | The chat edit box over the stone action bar, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
 | Right panel | A book window with the game's tabs |
 | Terminal | The chat frame with chat tabs |
 | Menus, tooltips, dialogs | The game's drop-down lists, tooltips and dialog boxes |
@@ -41,7 +43,7 @@ Close up, at the size a 2x screen shows it:
 | --- | --- | --- |
 | Working | Grey `?` | A cast bar fills above the composer |
 | Finished while you watch | Gold `?` | "Quest Complete" appears as the game's zone text, with a star flash |
-| Needs approval or an answer | Gold `!` | The request gets a pulsing gold rim |
+| Needs approval or an answer | Gold `!` | The request, in the game's dialog frame, gets a pulsing gold rim |
 | Failed | Skull | The game's low-health red glow pulses at the window edges |
 
 All motion respects the reduced-motion setting.
@@ -50,7 +52,7 @@ All motion respects the reduced-motion setting.
 
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is about 79,000 characters of CSS; older versions stop
+Needs T3 Code 0.1.11 or later (the theme is about 84,000 characters of CSS; older versions stop
 at 50,000).
 
 Copy the two files in `theme/` into T3's themes folder and pick **Azeroth** in Settings,
@@ -93,7 +95,9 @@ This is a non-commercial fan project. World of Warcraft and all of its art are Â
 Entertainment. This project is not affiliated with or endorsed by Blizzard.
 
 - The interface art is the original 1.12 interface, cut with the texture coordinates from the
-  game's own layout files and used unchanged: not upscaled, not repainted.
+  game's own layout files and drawn as it is: not upscaled, not repainted. One piece is
+  recoloured: the parchment behind replies is the 1.12 parchment tile, tinted to the tan of the
+  quest log so that long text stays easy to read.
 - One piece is not from 1.12: the painting behind the interface is Blizzard's concept art of
   Hallowfall. The 1.12 files hold no picture large enough for a full screen (the largest scene
   is 512 Ã— 284 pixels).
