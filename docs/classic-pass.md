@@ -12,6 +12,27 @@ Every sprite in your part comes from a `v*` group (`vframes`, `vcontrols`, `vhud
 modern-era sprite (a group without the `v`) may stay only where 1.12 has nothing for that job.
 List every one that stays in your report, with the reason.
 
+## Who owns what now
+
+The base and all parts are re-skinned at the same time, so ownership is strict.
+
+- **Each part owns its own window.** The rules that drew your window in round one were moved
+  from `00-base.css` to the top of your file, between the `window structure, moved here` and
+  `end of moved structure` comments. They still use modern art. Rewrite them with your 1.12
+  window; the structure (which element, which pseudo-element, what must not move) is the
+  knowledge to keep.
+- **The base owns** fonts, the world, the pixel rule, generic buttons, edit boxes, drop-downs,
+  check boxes and scrollbars, and the shared tokens. Its author is moving these to 1.12 art
+  while you work.
+- **Shared tokens keep their names:** `--tip --dlg --bub --btn --btnp --btnh --drop --edit --chk
+  --chkd --tab --taba --sel --hov --div --thumb --track`. Use them by name; they turn classic
+  under you (panel button 22 px high, edit box 20 px, tooltip border 16 px, dialog border
+  32 px). `docs/build.md` gets the final table when the base lands.
+- **`--metal --inset --rock --marble --parch` are modern leftovers.** Stop using them. They are
+  deleted when the parts are joined. Declare the 1.12 fill or frame you need in your own file;
+  a sprite used by two parts is stored once.
+- New budgets are in `src/budget.json` (your file's name is the key).
+
 ## Where to look
 
 - `assets/manifest/v*.json`: names, sizes, slices, and where each piece came from.
@@ -43,6 +64,10 @@ List every one that stays in your report, with the reason.
   for textured edges and `stretch` only for flat ones. Anything that must scale freely (a
   full-window effect, a soft glow, a gradient band) sets `image-rendering:auto` on its own
   element. Pictures in the conversation are already protected by the base.
+- Icons are the exception: they are 64 px pictures that the game itself draws at 36 px or
+  smaller. Draw them at the game's size with `image-rendering:auto`.
+- The picture file is compressed. Its quality is being raised for this art; if you still see
+  smeared grain or dulled thin lines at 2x, say so in your report instead of working around it.
 - The classic windows are fixed-size pictures, cut here into nine-slices so they can grow. Check
   yours at the sizes T3 really uses (a 256 px sidebar that is 900 px tall, a 700 px wide panel)
   for stretched ornaments and seams.
