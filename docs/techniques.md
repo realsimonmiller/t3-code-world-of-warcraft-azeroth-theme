@@ -237,6 +237,17 @@ Both matched during a real turn (frames in `proof/turn/`). The second stopped ma
   `[data-chat-header]` all drew at viewport coordinates and were not clipped.
 - An invalid value is dropped by the browser before T3's filter, and the harness's drop report
   cannot see it. Check with `getComputedStyle` (`tools/demo.mjs eval`).
+- The top bar is not always 52 px. In the desktop app `<html>` has the class `wco` and
+  `--workspace-topbar-height` is `max(40px, <the window title bar's height>)`: 40 px on Linux.
+  Everything that flows under the bar moves with it, while a pseudo-element placed in pixels
+  does not. Place such things with `var(--workspace-topbar-height,52px)` (the sidebar's search
+  row and close button do). To see it in the harness: add the classes `wco` and `electron` to
+  `<html>` and set `--workspace-topbar-height:40px` on it in a `run` script.
+- On a screen scaled by a fraction (125 %, 144 %) the art is scaled smoothly, and two pieces
+  that meet edge to edge each cover only part of the device pixel they share: whatever lies
+  behind shows as a hairline. Three-slice and nine-slice pieces are safe (their middle lies
+  under the end pieces). Pieces laid side by side need something opaque in a matching colour
+  under the joint, as the sidebar's header and bottom bar have. Test with `--scale 1.44`.
 
 ## T7 three-slice from the atlas rim, with no pseudo-element
 

@@ -6,9 +6,10 @@
 
 /* the toggle sits in the close socket while the log is open, as the game's close button: 8 px under the frame's top
    as in QuestLogFrameCloseButton, and half a pixel right of the game's own place (a whole one starts to cover the
-   frame's right edge), where the X reads as centred between the socket's heavy left wall and thin right one */
+   frame's right edge), where the X reads as centred between the socket's heavy left wall and thin right one.
+   T3 centres it in a box as tall as its top bar, so the box's top follows that height (38 px for the 52 px bar) */
 [data-sidebar-state=expanded] [data-sidebar-control]{
-  left:calc(var(--sidebar-width) - 30.5px);top:38px;
+  left:calc(var(--sidebar-width) - 30.5px);top:calc(64px - var(--workspace-topbar-height,52px)/2);
   & button{min-width:32px;min-height:32px;border:0!important;background:%at(sb/x)!important;& svg{opacity:0}}
   & button:hover{background:%at(sb/xh),%at(sb/x)!important}
   & button:active{background:%at(sb/xd)!important}
@@ -27,12 +28,16 @@
     padding-bottom:7px;
     /* side rails and the scroll channel, repeated at native size; on top the list channel's own upper socket, whose
        closing line with its two nails starts in the last row of the header art */
-    &::before,&::after{content:"";position:absolute;pointer-events:none}
+    &::before,&::after,&>:nth-child(2)::before{content:"";position:absolute;pointer-events:none}
     &::before{inset:112px 0 63px;z-index:-1;background:%img(sb/rrt) 100% 0 no-repeat,%img(sb/rr) 100% 24px repeat-y,%img(sb/rl) 7px 0 repeat-y}
-    /* the list pane: the dark stone of the game's list area as one large picture, as tall as the pane */
-    &::after{inset:112px 31px 30px 18px;z-index:-2;image-rendering:auto;background:%lft(made/questlog-stone),#0b0b0b}
-    /* search and tools end with the list, clear of the column that holds the X and the scroll bar */
-    &>:nth-child(2){margin:26px 39px 0 70px;width:auto!important}
+    /* the list pane: the dark stone of the game's list area as one large picture, as tall as the pane. It runs on
+       under the bottom bar, and a stone-coloured box lies under the title bar and the strip: on a screen scaled by
+       a fraction (125 %, 144 %) the frame's pieces meet in half-covered pixels, which must not show the backdrop */
+    &::after{inset:112px 31px 6px 18px;z-index:-2;image-rendering:auto;background:%lft(made/questlog-stone),#0b0b0b}
+    &>:nth-child(2)::before{inset:54px 31px auto 70px;height:58px;z-index:-2;background:#25221d}
+    /* search and tools end with the list, clear of the column that holds the X and the scroll bar. They stand 78 px
+       down whatever the height of T3's top bar (52 px in the browser, 40 in the desktop app) */
+    &>:nth-child(2){margin:calc(78px - var(--workspace-topbar-height,52px)) 39px 0 70px;width:auto!important}
     /* the list starts and ends where the game's scroll frames do (frame rows 75 and 436), which stands the arrows in their sockets */
     &>:nth-child(3){margin:13px 9px 0 18px;width:auto!important}
   }
@@ -135,15 +140,17 @@
 /* footer: the whole bottom bar inside the window. T3's buttons stand where the game has Abandon Quest (125 x 22 from
    x 17, over the first socket) as one row of joined red panel buttons: each overlaps the one before by 5 px, which
    lays its left outline on its neighbour's right one. The side borders keep the stretched middle of the button art
-   from showing through the clear margin of its end pieces */
+   from showing through the clear margin of its end pieces. T3's update button, when it has one, is the game's Exit:
+   a red panel button of its own, 77 wide, over the last socket */
 & [data-slot=sidebar-footer]{
   padding:0 0 0 17px!important;
   &::before{content:"";position:absolute;left:0;right:0;bottom:0;height:63px;border-right:24px solid #0000;z-index:-1;background:%rgt(sb/fbr) border-box,%lft(sb/fbl) padding-box;pointer-events:none}
   & ul{gap:0;width:125px}
   & li{flex:1;height:22px;&+li{margin-left:-5px}}
-  & [data-sidebar=menu-button]{
+  & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
+  & :is([data-sidebar=menu-button],li:not(:has(>[data-sidebar]))>*){
     --mf:%h3(vcontrols/red-button-up);
-    width:100%!important;height:22px!important;padding:0!important;border:solid #0000;border-width:0 4px;justify-content:center;background:var(--mf)!important;
+    width:100%!important;height:22px!important;padding:0!important;border:solid #0000;border-width:0 4px;border-radius:0!important;justify-content:center;background:var(--mf)!important;
     &:hover{background:%h3(vcontrols/red-button-highlight-alpha),var(--mf)!important}
     &:active{--mf:%h3(vcontrols/red-button-down);& svg{translate:1px 1px}}
   }

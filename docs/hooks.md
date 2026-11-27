@@ -72,6 +72,18 @@ were not produced here. In the open thread, working shows as
 `[data-timeline-row-kind="working"]` (x1, 736×43, the "Working for 12s" line) plus live rows,
 and the composer's submit button becomes `button[aria-label="Stop generation"]`.
 
+### The update button in the footer
+
+When T3 has an update to offer, the footer's `ul` gets a fifth `li` (classes `ml-auto shrink-0`)
+that holds no `[data-sidebar=menu-button]`: a plain round `button[aria-label="Update 1 provider"]`
+of 32 px. While an update runs the `li` is a container (`@container/sidebar-update`) around a
+`div` with an invisible full-size `button`, a label and an action link that only show when the
+`li` is 5rem wide or more, and a `span` with the icon or a countdown ("5s"). Select the `li` with
+`li:not(:has(>[data-sidebar]))` and style its only child. Its dialog ("Update 1 machine?") is an
+`alert-dialog-popup` with a table between `alert-dialog-header` and `alert-dialog-footer`.
+Read from the 0.1.13 client code and Simon's screenshots; in the harness it is a stand-in
+element (no update is on offer there).
+
 ## Header
 
 `header[data-chat-header]` > `nav[aria-label="Thread breadcrumb"]` > `ol` > `li` (project, with

@@ -86,9 +86,10 @@
 }
 [data-slot=alert-dialog-popup]{
   & [data-slot$=-title]{color:var(--g);font:16px var(--f)}
-  /* the alert icon, at the left edge and centred, as StaticPopup shows it */
-  &::before{content:"";position:absolute;left:1px;top:calc(50% - 32px);%spr(vquest/dialog-alert)}
-  & [data-slot$=-header]{padding-left:64px}
+  /* the alert icon, at the left edge and centred, as StaticPopup shows it. A pop-up that holds more than a heading
+     and its buttons (T3's update list) has it beside the heading instead, clear of what follows */
+  & [data-slot$=-header]{padding-left:64px;&::before{content:"";position:absolute;left:1px;top:calc(50% - 32px);%spr(vquest/dialog-alert)}}
+  &:has([data-slot$=-header]+:not([data-slot$=-footer])) [data-slot$=-header]{position:relative}
 }
 /* the close button in the dialog corner socket (UIPanelCloseButton at -3,-3; UI-DialogBox-Corner at -6,-7) */
 [data-slot=dialog-popup]:has([aria-label=Close])::after{content:"";position:absolute;top:-4px;right:-5px;%spr(vframes/dialog-corner);pointer-events:none}
