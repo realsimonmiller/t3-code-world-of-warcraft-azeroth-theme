@@ -54,6 +54,19 @@
    the check's place on every entry, as the game does */
 :is([data-slot$=-popup],[role=menu]) svg.lucide-check,:is([data-slot=menu-checkbox-item],[data-slot=menu-radio-item])>span>svg,[data-slot=select-item]::before{flex:none;width:32px!important;height:32px!important;margin:-8px!important;background:var(--chkd);color:#0000!important}
 [data-slot=select-item]{&::before{content:"";background:none;margin:-8px 0 -8px -12px!important}&[data-selected]::before{background:var(--chkd)}}
+/* the model menu's last row (T3 nightly): Fast Mode is a radio group, so the game's radio buttons; a switch
+   (Ultracode) is its check button; the access menu is gold text. No boxes round them */
+[data-chat-composer-floating-layer] div:has(>[data-composer-permissions-trigger]){
+  &>div{background:none!important;padding:0!important;gap:10px}
+  & button{background:none!important;color:var(--g)!important;font:12px var(--f)!important;&:hover{color:#fff!important}}
+  & :is([role=radio],[aria-pressed])::before{content:"";flex:none;width:16px;height:16px;background:var(--rd)}
+  & [aria-checked=true]{color:#fff!important;&::before{background:var(--dot),var(--rd)}}
+  & [aria-pressed]{
+    &::before{width:32px;height:32px;margin:-8px -6px;background:var(--chk)}
+    &[aria-pressed=true]{color:#fff!important;&::before{background:var(--chkd),var(--chk)}}
+    & svg{display:none}
+  }
+}
 /* the effort list is a radio group: the game's radio button */
 [data-effort-row]{&::before{content:"";flex:none;width:16px;height:16px;background:var(--rd)}&[aria-checked=true]::before{background:var(--dot),var(--rd)}& svg{display:none}}
 /* sub-menu arrow */

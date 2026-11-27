@@ -3,12 +3,12 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8806  of   9000  (194 left)
-  20-sidebar.css                                              9771  of  10000  (229 left)
-  30-chat.css                                                 7833  of  11000  (3167 left)
-  40-composer.css                                             9351  of  10000  (649 left)
-  50-panels.css                                               6320  of   8000  (1680 left)
-  60-overlays.css                                             8048  of   9000  (952 left)
+  00-base.css                                                 8788  of   9000  (212 left)
+  20-sidebar.css                                             10317  of  10500  (183 left)
+  30-chat.css                                                 7830  of  10500  (2670 left)
+  40-composer.css                                             9402  of  10000  (598 left)
+  50-panels.css                                               6286  of   8000  (1714 left)
+  60-overlays.css                                             8701  of   9000  (299 left)
   70-fx.css                                                   2808  of   4000  (1192 left)
 
 Data URIs
@@ -45,15 +45,15 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        86214  of 100000  (13786 left)
+  css                                                        87409  of 100000  (12591 left)
   budgets add up to 100000 (files 61000, data 38000, spare 1000)
   overruns taken from the spare: 0 of 1000
 
 Atlas
 ------------------------------------------------------------------------------------------
-  theme/wow-azeroth.webp   3804x2188 px, 1198 KB (1.17 MB), quality 96
-  decoded in memory: 31.8 MB (RGBA)
-  sprites: 125 (45 on the rim for T7), gutter 16 px
+  theme/wow-azeroth.webp   3804x2232 px, 1203 KB (1.18 MB), quality 96
+  decoded in memory: 32.4 MB (RGBA)
+  sprites: 129 (47 on the rim for T7), gutter 16 px
   wallpaper: 3200x1800 at 105,0 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
 
 Warnings

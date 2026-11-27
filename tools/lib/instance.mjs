@@ -17,7 +17,8 @@ import net from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const T3_BIN = "/usr/local/libexec/t3";
+// The box's own T3 unless T3_WOW_T3_BIN names another build (a nightly unpacked under the home folder).
+export const T3_BIN = process.env.T3_WOW_T3_BIN || "/usr/local/libexec/t3";
 export const DEMO_ROOT = path.resolve(process.env.T3_WOW_DEMO_DIR ?? "/home/agent/work/t3-wow-demo");
 export const TEMPLATE = path.join(DEMO_ROOT, "template");
 export const PROJECT_NAME = "ironforge-weather";

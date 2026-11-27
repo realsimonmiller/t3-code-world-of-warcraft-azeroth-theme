@@ -14,7 +14,8 @@
 }
 @container cl (width<940px){[data-chat-composer-surface]::before,[data-chat-composer-surface]::after{display:none}}
 /* the bar stands on the bottom edge (MainMenuBar is anchored BOTTOM, y 0): no safe-area spacer, no gap; the new-thread screen too */
-[data-chat-composer-overlay]{align-items:flex-end!important}
+/* (the nightly centres the new-thread composer with a column and a spacer in front of it, 0.1.13 with a row) */
+[data-chat-composer-overlay]{align-items:flex-end!important;justify-content:flex-end!important;&::before{display:none!important}}
 [data-chat-composer-stack] [class*=safe-area-inset-bottom]{display:none}
 [data-chat-composer-main-surface]{padding:0!important}
 /* T3's checkout / branch / access row goes above the edit box, on a dark band */
@@ -89,10 +90,12 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
   &:disabled{--pb:var(--btnd);color:#808080!important}
 }
 
-/* the cast bar (CastingBarFrame): border 256x64 over the 195x13 status bar, spark, flash */
+/* the cast bar (CastingBarFrame): border 256x64 over the 195x13 status bar, spark, flash. The name stands 2 px above
+   the middle of its line (a 9 px line in the 13 px bar): the font sits low in its line, and the game lifts the cast
+   name too (CastingBarText, 16 px high, starts 5 px above the bar) */
 [data-chat-composer-body]::after{
   content:"Working";position:absolute;left:50%;bottom:calc(100% - 8px);margin-left:-128px;width:256px;height:64px;box-sizing:border-box;
-  border:solid #0000;border-width:28px 31px 23px 30px;font:12px/13px var(--f);text-indent:72px;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;z-index:1;
+  border:solid #0000;border-width:28px 31px 23px 30px;font:12px/9px var(--f);text-indent:72px;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;z-index:1;
   background:%fit(vfx/castbar-flash) border-box,%fit(vhud/castbar-border) border-box,%fit(vhud/castbar-fill-success) padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:screen,normal;
 }
 [data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 114px);bottom:calc(100% + 5px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mask:%at(vhud/castbar-spark) luminance;image-rendering:auto;z-index:2}

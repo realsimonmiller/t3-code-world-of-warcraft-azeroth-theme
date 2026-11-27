@@ -11,5 +11,7 @@
   "sb/fbl": {"from": "vframes/questlog-frame", "crop": [0, 402, 262, 63], "clear": [[18, 32, 244, 2]]},
   "sb/fbr": {"from": "vframes/questlog-frame", "crop": [262, 402, 89, 63], "clear": [[0, 32, 58, 2]]},
   "sb/ftm": {"from": "vframes/questlog-frame", "crop": [138, 0, 124, 72]},
-  "sb/fbm": {"from": "vframes/questlog-frame", "crop": [138, 402, 124, 63], "clear": [[0, 32, 124, 2]]}
+  "sb/fbm": {"from": "vframes/questlog-frame", "crop": [138, 402, 124, 63], "clear": [[0, 32, 124, 2]]},
+  "sb/plate": {"from": "vhud/minimap-border-top", "crop": [18, 0, 174, 28], "slice": {"top": 0, "right": 32, "bottom": 0, "left": 12}},
+  "sb/moon": {"from": "vhud/tod-indicator", "crop": [66, 2, 45, 45]}
 }

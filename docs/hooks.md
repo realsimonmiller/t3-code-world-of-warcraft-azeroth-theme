@@ -84,6 +84,19 @@ of 32 px. While an update runs the `li` is a container (`@container/sidebar-upda
 Read from the 0.1.13 client code and Simon's screenshots; in the harness it is a stand-in
 element (no update is on offer there).
 
+### Nightly (0.1.14-nightly.20261127) differences seen so far
+
+- Beside the wordmark: `span[data-slot=badge][data-environment-identification=pill]` with the
+  text "Nightly" (or "Dev"), in a `div.h-7` inside the header's `div.h-8.overflow-hidden`, which
+  wraps and so hides what does not fit. Nothing tells the two labels apart.
+- The model menu (`[data-slot=popover-popup][data-chat-composer-floating-layer]`) ends in a row
+  `div:has(>[data-composer-permissions-trigger])`: `div[role=radiogroup][aria-label="Fast Mode"]`
+  with two `button[role=radio][aria-checked]` (Standard, Fast; only for models that have it), a
+  `div` round `button[aria-pressed]` (Ultracode), and the access menu
+  `button[data-composer-permissions-trigger][data-slot=menu-trigger]`.
+- The new-thread screen centres the composer with `[data-chat-composer-overlay]` as a column and
+  a `::before` spacer of `max(0px, 50% - 80px)`; 0.1.13 used a row with `items-center`.
+
 ## Header
 
 `header[data-chat-header]` > `nav[aria-label="Thread breadcrumb"]` > `ol` > `li` (project, with

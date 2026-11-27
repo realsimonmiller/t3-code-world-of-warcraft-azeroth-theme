@@ -1,8 +1,8 @@
 {
   "data": 38000,
   "00-base": 9000,
-  "20-sidebar": 10000,
-  "30-chat": 11000,
+  "20-sidebar": 10500,
+  "30-chat": 10500,
   "40-composer": 10000,
   "50-panels": 8000,
   "60-overlays": 9000,

@@ -7,6 +7,14 @@ the code refuses any home outside `/home/agent/work/t3-wow-demo`.
 
 Run everything from the repo root. Give every agent its own `--instance` name.
 
+To drive another T3 build (the nightly, which the desktop app's nightly channel matches), set
+`T3_WOW_T3_BIN=/path/to/t3` and use an instance name of its own (`--instance nightly`): a newer
+build migrates the instance's data forward, so never go back to the older build with the same
+instance. A nightly is the release archive `t3-<version>-linux-x64.tar.gz` from
+`github.com/pingdotgg/t3code/releases` (`npm view t3 dist-tags` names the version; check the
+archive against the release's `SHA256SUMS`), unpacked under the home folder. On this box:
+`~/tools/t3-nightly/<version>/t3`.
+
 ## Commands
 
 ```bash
