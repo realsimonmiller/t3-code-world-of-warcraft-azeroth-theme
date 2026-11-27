@@ -1,6 +1,19 @@
 {
-  "sb/ftl": { "from": "vframes/questlog-frame", "crop": [0, 0, 262, 72] },
-  "sb/ftr": { "from": "vframes/questlog-frame", "crop": [262, 0, 89, 72] },
-  "sb/fbot": { "from": "vframes/questlog-frame", "crop": [0, 176, 351, 289], "slice": { "top": 20, "right": 89, "bottom": 63, "left": 138 } },
-  "vframes/dark-tile": { "kind": "tile" }
+  "sb/ftl": {"from": "vframes/questlog-frame", "crop": [0, 0, 262, 72]},
+  "sb/ftr": {"from": "vframes/questlog-frame", "crop": [262, 0, 89, 72]},
+  "vframes/dark-tile": {"kind": "tile"},
+  "sb/sel": {"from": "vcontrols/questlog-title-highlight-alpha", "tint": "#ffd100"},
+  "sb/mup": {"from": "vhud/micro-mainmenu-up", "crop": [0, 23, 32, 41]},
+  "sb/mdn": {"from": "vhud/micro-mainmenu-down", "crop": [0, 23, 32, 41]},
+  "sb/mhl": {"from": "vhud/micro-highlight", "crop": [0, 23, 32, 41]},
+  "sb/x": {"from": "vcontrols/close-up", "crop": [0, 0, 32, 32]},
+  "sb/xd": {"from": "vcontrols/close-down", "crop": [0, 0, 32, 32]},
+  "sb/xh": {"from": "vcontrols/close-highlight-alpha", "crop": [0, 0, 32, 32]},
+  "sb/rl": {"from": "vframes/questlog-frame", "crop": [7, 196, 11, 206]},
+  "sb/rr": {"from": "vframes/questlog-frame", "crop": [320, 196, 31, 206]},
+  "sb/rrt": {"from": "vframes/questlog-frame", "crop": [320, 176, 31, 20]},
+  "sb/fbl": {"from": "vframes/questlog-frame", "crop": [0, 402, 262, 63]},
+  "sb/fbr": {"from": "vframes/questlog-frame", "crop": [262, 402, 89, 63]},
+  "sb/ftm": {"from": "vframes/questlog-frame", "crop": [138, 0, 124, 72]},
+  "sb/fbm": {"from": "vframes/questlog-frame", "crop": [138, 402, 124, 63]}
 }

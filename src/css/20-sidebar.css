@@ -1,125 +1,144 @@
-/* 20-sidebar: the quest log: project headers, thread rows and their states, search, footer. */
+/* 20-sidebar: the 1.12 Quest Log window: frame, title, search and tools, zone headers, quests and their states, micro buttons.
+   Every rule sits under [data-app-sidebar] so nothing reaches the settings screen, which reuses T3's sidebar parts. */
 
-/* brand row above the window */
-
-/* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
-[data-slot=sidebar-inner]>div::before{content:"";position:absolute;pointer-events:none;z-index:-1}
-[data-slot=sidebar-inner]>div::before{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
-/* sidebar: a free-standing window under the logo row */
-[data-slot=sidebar-inner]>div{
-  padding-bottom:14px;
-  &::before{inset:52px 3px 8px 8px}
-  &>:nth-child(n+2){margin:0 9px 0 11px;width:auto!important}
-  &>:nth-child(2){margin-top:22px}
-}
-[data-slot=sidebar-rail]::after{opacity:0}
-
-/* tabs and the gold selection band */
-[data-sidebar-row]{
-  &:hover{background:var(--hov)!important}
-  &[aria-current=page]{background:var(--sel)!important}
-}
-/* ---- end of moved structure ---- */
-a[aria-label="T3 Code home"] *{color:var(--g)!important}
-
-/* the window: title on the strip */
-[data-slot=sidebar-inner]>div{
-  position:relative;
-  &::after{content:"Quest Log";position:absolute;inset:52px 3px auto 8px;height:22px;line-height:23px;text-align:center;color:var(--g);font-size:13px;pointer-events:none}
+/* the toggle sits in the close socket while the log is open, as the game's close button */
+[data-sidebar-state=expanded] [data-sidebar-control]{
+  left:calc(var(--sidebar-width) - 33px);top:37px;
+  & button{width:32px;height:32px;border:0!important;background:%at(sb/x)!important;& svg{opacity:0}}
+  & button:hover{background:%at(sb/xh),%at(sb/x)!important}
+  & button:active{background:%at(sb/xd)!important}
 }
 
-/* search and tools, closed by the quest log's top ornament */
-[data-slot=sidebar-group]:not([role]){
-  position:relative;padding-bottom:8px!important;
-  &::after,&::before{content:"";position:absolute;bottom:-18px;pointer-events:none}
-  &::after{left:0;right:0;height:24px;background:%lft(sb/tl#l),%rgt(sb/tr#r),%fit(sb/tl#c)}
-  &::before{left:calc(50% - 30px);z-index:1;%spr(sb/tc)}
-  & div:has(>[data-slot=input-control]){
-    height:26px;border:solid #0000;border-width:0 6px;background:var(--edit);padding-left:1px;
-    &>svg{color:#0000;%spr(controls/search-icon .5)}
+[data-app-sidebar]{
+/* ---- window structure (owned here since round two) ---- */
+& [data-slot=sidebar-inner]{
+  position:relative;isolation:isolate;
+  /* the quest book under the portrait ring */
+  &::before{content:"";position:absolute;left:4px;top:44px;z-index:-2;%spr(vquest/questlog-book-icon);pointer-events:none}
+  /* ring, title bar with its close socket, stone strip: the top 72 rows, left and right halves */
+  &::after{content:"Quest Log";position:absolute;top:40px;left:0;right:0;height:72px;padding:15px 30px 0 70px;line-height:14px;text-align:center;font-size:12px;color:#fff;z-index:-1;background:%rgt(sb/ftr),%lft(sb/ftl);pointer-events:none}
+  &>div{
+    padding-bottom:11px;
+    /* side rails and the scroll channel, repeated at native size */
+    &::before,&::after{content:"";position:absolute;pointer-events:none}
+    &::before{inset:112px 0 4px;z-index:-1;background:%img(sb/rrt) 100% 0 no-repeat,%img(sb/rr) 100% 20px repeat-y,%img(sb/rl) 7px 0 repeat-y}
+    /* the list pane's dark stone */
+    &::after{inset:112px 31px 35px 18px;z-index:-2;background:%tile(vframes/dark-tile)}
+    &>:nth-child(2){margin:26px 12px 0 70px;width:auto!important}
+    &>:nth-child(3){margin:20px 15px 15px 18px;width:auto!important}
   }
-  & [data-slot=input-control]{background:none!important;border-width:0!important}
-  & input::placeholder{color:#8c8c8c}
+}
+& [data-slot=sidebar-rail]::after{opacity:0}
+/* wider than the art (351 px): native copies of the frame's middle (124 px), never stretched.
+   Each box holds three, one per background box (border, padding, content), sized from --sidebar-width so nothing spills. */
+& [data-slot=sidebar-group]:not([role]){--fm:%lft(sb/ftm);--fl:192px}
+& [data-slot=sidebar-footer]{--fm:%lft(sb/fbm);--fl:262px;& li:first-child{--fl:260px;--fb:-18px}}
+& [data-slot=sidebar-group]:not([role]),& [data-slot=sidebar-group]:not([role])>div,& [data-slot=sidebar-footer] :is(ul,li:first-child){&::before,&::after{content:"";position:absolute;top:-38px;height:72px;--fw:calc(var(--sidebar-width) - 352px - var(--fo));left:calc(var(--fl) + var(--fo));width:clamp(0px,var(--fw),372px);border-left:clamp(0px,var(--fw),124px) solid #0000;padding-left:clamp(0px,var(--fw) - 124px,124px);z-index:-1;background:var(--fm) border-box,var(--fm) padding-box,var(--fm) content-box;pointer-events:none}}
+& [data-slot=sidebar-footer] :is(ul,li:first-child){&::before,&::after{top:auto;bottom:var(--fb,-7px);height:63px}}
+& [data-slot=sidebar-group]:not([role]){&::before{--fo:0px}&::after{--fo:372px}&>div::before{--fo:744px}&>div::after{--fo:1116px}}
+& [data-slot=sidebar-footer]{& ul::before{--fo:0px}& ul::after{--fo:372px}& li:first-child::before{--fo:744px}& li:first-child::after{--fo:1116px}}
+/* ---- end of window structure ---- */
+
+& a[aria-label="T3 Code home"] *{color:var(--g)!important}
+
+/* the stone strip under the title bar: search box and the three tools */
+& [data-slot=sidebar-group]:not([role]){
+  position:relative;z-index:auto!important;padding:0!important;
+  /* the search box; its clear button sits inside it so a narrow log keeps room to type */
+  & div:has(>[data-slot=input-control]){position:relative;height:20px;&>svg{display:none}&>button{position:absolute;right:2px}&:has(>button) input{padding-right:16px!important}}
+  & [data-slot=input-control]{height:20px}
+  & input{height:20px!important;line-height:20px!important;font-size:12px!important}
+  & input::placeholder{color:#808080}
   & [data-sidebar=menu-button]{
-    width:26px!important;height:26px!important;margin-left:2px;background:%fit(controls/recipe-header)!important;
-    &:hover{filter:brightness(1.4)}
-    &:active,&[data-popup-open]{filter:brightness(.75)}
+    width:22px!important;height:24px!important;background:none!important;
+    &:is(:hover,[data-popup-open]){background:%fit(vcontrols/mouse-highlight-alpha)!important;image-rendering:auto}
     &:active svg{translate:1px 1px}
   }
 }
+/* the list; "No threads found" in white GameFontHighlight like "No Active Quests" */
+& [data-slot=sidebar-group][role]{padding-right:8px!important;&>p{color:#fff}}
 
-/* the list sits on the quest log's own dark book page */
-[data-slot=sidebar-inner]>div>div:has(>[data-slot=scroll-area-viewport]){background:%fit(frames/questlog-background)}
-
-/* zone headers (folder mode): grey Friz with the red collapse box */
-[data-testid=sidebar-project-folder]>button{
-  color:#808080!important;font-size:15px;
-  &:hover{color:#fff!important}
+/* zone headers (folder mode, shelves): grey GameFontNormal with the real plus and minus buttons */
+& [data-testid=sidebar-project-folder]>button,& li[data-testid$=-header]>button{
+  --pm:%at(vcontrols/minus-up);
+  color:#b3b3b3!important;font-size:12px;background:none!important;
+  &[aria-expanded=false]{--pm:%at(vcontrols/plus-up)}
+  &:active{--pm:%at(vcontrols/minus-down);&[aria-expanded=false]{--pm:%at(vcontrols/plus-down)}}
+  &:hover{color:#fff!important;--ph:%at(vcontrols/plus-highlight-alpha)}
   & span{color:inherit!important}
   &>svg{display:none}
-  & [data-slot=project-monogram]{width:18px;height:18px;background:%fit(quest/campaign-headericon-open)}
-  &[aria-expanded=false] [data-slot=project-monogram]{background:%fit(quest/campaign-headericon-closed)}
-  & [data-slot=project-monogram] svg{opacity:0}
 }
+& [data-testid=sidebar-project-folder]>button [data-slot=project-monogram],& li[data-testid$=-header]>button::before{width:16px;height:16px;flex:none;background:var(--ph,none),var(--pm)}
+& [data-testid=sidebar-project-folder]>button [data-slot=project-monogram] svg{opacity:0}
+& li[data-testid$=-header]>button{gap:6px;&::before{content:""}& span[aria-hidden]{background:#b3b3b340}}
 
-/* quests */
-[data-thread-item]>div{
-  --tc:var(--g);color:var(--gy)!important;font-size:12px;
-  &:is(:hover,[aria-current=page]){--tc:#fff}
+/* quests (and search hits): gold GameFontNormal titles, white when hovered or selected, the real title highlight */
+& :is([data-sidebar-row],[role=option])[aria-label]{
+  --tc:var(--g);--bt:8px;color:var(--gy)!important;font-size:11px;background:none!important;
+  &:hover{--tc:#fff;--band:%fit(vcontrols/quest-title-highlight-alpha)}
+  &[aria-current=page]{--tc:#fff;--band:%fit(sb/sel)}
   & :is(div,span){color:inherit!important}
-  &::before{content:"";position:absolute;left:18px;top:7px;translate:-50%;pointer-events:none}
-  &:is([aria-label*=", Working,"],[aria-label*=", Connecting,"])::before{%spr(sb/qprog h=18)}
-  &:is([aria-label*=", Approval,"],[aria-label*=", Input,"],[aria-label*=", Request,"],[aria-label*=", Waiting,"]){--qc:var(--g);&::before{%spr(sb/bang h=18)}}
-  &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"]){--qc:var(--g);&::before{%spr(sb/turn h=18)}&::after{content:"";position:absolute;inset:0;background:%fit(quest/questlog-quest-glow-yellow),var(--sel);mix-blend-mode:plus-lighter;opacity:0;pointer-events:none}}
-  &:is([aria-label*=", Failed,"],[aria-label*=", Limited,"]){--qc:#ff3b2b;&::before{%spr(fx/classic-targeting-skull h=18)}}
+  /* the quest mark: gossip ! and ?, a grey ? for unfinished, the skull for failed */
+  &::before{content:"";position:absolute;left:10px;top:var(--bt);width:16px;height:16px;background:var(--qm,none);pointer-events:none}
+  &::after{content:"";position:absolute;left:0;right:0;top:var(--bt);height:16px;background:var(--band,none);image-rendering:auto;pointer-events:none}
+  &:is([aria-label*=", Working,"],[aria-label*=", Connecting,"]){--qm:%at(vquest/quest-active);&::before{filter:grayscale(1) brightness(1.15)}}
+  &:is([aria-label*=", Approval,"],[aria-label*=", Input,"],[aria-label*=", Request,"],[aria-label*=", Waiting,"]){--qm:%at(vquest/quest-available)}
+  &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"]){--qm:%at(vquest/quest-active);&:not(:hover,[aria-current=page]){--band:%fit(sb/sel);&::after{opacity:0}}}
+  &:is([aria-label*=", Failed,"],[aria-label*=", Limited,"]){--qm:%at(vhud/skull .5);--qc:#ff1a1a;&::before{image-rendering:auto}}
+  /* T3's status pill as the quest log's tag: "(Done)" in the title's colour */
   & span:has(>svg.lucide){
-    font-size:11px;gap:3px;color:var(--qc,#ccc)!important;
+    font-size:10px;gap:3px;color:var(--qc,var(--tc))!important;
     &>svg{display:none}
     &::before{content:"(";margin-right:-3px}
     &::after{content:")";margin-left:-3px}
   }
   & button[aria-label="Settle thread"]{color:var(--g)!important;&:hover{color:#fff!important}}
 }
-/* card rows: title first, project and branch as the quest's objectives */
-[data-testid=sidebar-row-card]>div{
-  height:auto!important;display:flex;flex-direction:column;padding:6px 8px 7px 33px!important;
-  &>div{margin:0!important;height:17px}
-  &>div:nth-child(2){order:-1;height:20px;font-size:13px;color:var(--tc)!important}
+/* search hits: the band on the title line, the keyboard pick lit like a hover */
+& [role=option][aria-label]{
+  position:relative;--bt:10px;
+  &:has(>span>span+span){--bt:6px}
+  &[aria-selected=true]:not([aria-current]){--tc:#fff;--band:%fit(vcontrols/quest-title-highlight-alpha)}
+  & .font-medium{font-size:12px;color:var(--tc)!important}
 }
-[data-testid=sidebar-row-folder]{
-  &::before{left:24px;top:9px}
-  &>div:first-child>span:first-child{font-size:13px;color:var(--tc)!important}
+/* card rows: title first, project and branch under it like objectives */
+& :is([data-testid=sidebar-row-card],[data-testid=sidebar-draft-row])>div{
+  height:auto!important;display:flex;flex-direction:column;padding:6px 8px 6px 30px!important;
+  &>div{margin:0!important;height:16px}
+  &>div:nth-child(2){order:-1;height:20px;font-size:12px;color:var(--tc)!important}
+}
+/* drafts: the chat bubble mark instead of T3's pencil */
+& [data-testid=sidebar-draft-row]{--qm:%at(vquest/gossip-chat);&>div>div>svg:first-child{display:none}}
+/* settled rows: grey like the game's trivial quests */
+& [data-testid=sidebar-row-slim][aria-label]{--bt:10px;--tc:#808080;&:hover{--tc:#fff}&>div>span:nth-child(2){font-size:12px;color:var(--tc)!important}}
+& [data-testid=sidebar-row-folder]{
+  --bt:10px;padding-left:30px!important;
+  &:has(>div:nth-child(2)){--bt:8px}
+  &>div:first-child>span:first-child{font-size:12px;color:var(--tc)!important}
+}
+
+/* footer: blank micro buttons in the bottom bar's sockets, T3's icons on them */
+& [data-slot=sidebar-footer]{
+  padding:0 0 0 2px!important;
+  /* the bottom bar with the channel's lower socket */
+  &::before{content:"";position:absolute;left:0;right:0;bottom:-7px;height:63px;z-index:-1;background:%rgt(sb/fbr),%lft(sb/fbl);pointer-events:none}
+  & ul{gap:1px}
+  & li{width:32px;height:41px}
+  & [data-sidebar=menu-button]{
+    --mf:%at(sb/mup);
+    width:32px!important;height:41px!important;padding:0 0 4px!important;justify-content:center;
+    background:linear-gradient(#141414,#141414) 6px 7px/20px 27px no-repeat,var(--mf)!important;
+    &:hover{background:%at(sb/mhl),linear-gradient(#141414,#141414) 6px 7px/20px 27px no-repeat,var(--mf)!important;background-blend-mode:screen,normal,normal}
+    &:active{--mf:%at(sb/mdn);& svg{translate:1px 1px}}
+  }
+}
 }
 
 @media (prefers-reduced-motion:no-preference){
-  [data-thread-item]>div{
+  [data-app-sidebar] [data-sidebar-row][aria-label]{
     &:is([aria-label*=", Working,"],[aria-label*=", Connecting,"])::before{animation:sbp 1.4s ease-in-out infinite alternate}
-    &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"])::after{animation:sbf 2s ease-out}
+    &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"]):not(:hover,[aria-current=page])::after{animation:sbf 2s ease-out}
   }
 }
-@keyframes sbp{to{opacity:.35}}
+@keyframes sbp{to{opacity:.4}}
 @keyframes sbf{15%,30%{opacity:1}}
-
-/* shelf headers: pinned, working, settled */
-li[data-testid$=-header]>button{
-  color:#808080!important;font-size:13px;gap:6px;
-  &:hover{color:#fff!important}
-  & span{color:inherit!important}
-  & span[aria-hidden]{background:#80808040}
-  &>svg{display:none}
-  &::before{content:"";flex:none;width:18px;height:18px;background:%fit(quest/campaign-headericon-open)}
-  &[aria-expanded=false]::before{background:%fit(quest/campaign-headericon-closed)}
-}
-
-/* footer: the micro menu */
-[data-slot=sidebar-footer]{
-  position:relative;padding-top:8px!important;
-  &::before{content:"";position:absolute;left:0;right:0;top:-16px;height:18px;background:%lft(sb/bd#l),%rgt(sb/bd#r),%fit(sb/bd#c);pointer-events:none}
-  & li{width:30px;height:39px}
-  & [data-sidebar=menu-button]{
-    width:30px!important;height:39px!important;padding:0 0 2px!important;justify-content:center;background:%fit(hud/micromenu-buttonbg-up)!important;
-    &:hover{filter:brightness(1.4)}
-    &:active{background:%fit(hud/micromenu-buttonbg-down)!important}
-    &:active svg{translate:1px 1px}
-  }
-}
