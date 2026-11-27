@@ -128,3 +128,9 @@ div[class~=border-input]{border-image:var(--inset)!important;background:#0006!im
 ::-webkit-scrollbar-track{background:var(--track)!important}
 ::-webkit-scrollbar-thumb{background:var(--thumb)!important;border:0!important;min-height:48px}
 ::-webkit-scrollbar-thumb:horizontal,::-webkit-scrollbar-track:horizontal{background:#4a4338!important}
+
+/* 1.12 art is drawn for 1x: on whole-number screen densities show its pixels exactly; pictures and video stay smooth */
+@media (resolution:2dppx),(resolution:3dppx){
+  body>*{image-rendering:pixelated}
+  img,video,canvas{image-rendering:auto}
+}
