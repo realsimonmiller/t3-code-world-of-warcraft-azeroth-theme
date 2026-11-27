@@ -89,7 +89,7 @@ aside[data-thread-terminal-drawer]{
 [data-slot=dialog-popup]:not([data-app-modal]),[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup]{border:12px solid #0000!important;border-image:var(--dlg)!important;background:var(--marble) padding-box var(--dk)!important}
 
 /* messages: parchment and say bubble (30-chat refines) */
-[data-message-role=assistant] .chat-markdown{border:solid #0000;border-width:10px 0}
+[data-message-role=assistant] .chat-markdown{border:solid #0000;border-width:10px 0;text-shadow:none}
 [data-user-message-bubble]{border:16px solid #0000!important;border-image:var(--bub)!important;background:none!important}
 
 /* buttons: the red panel button; borderless ones stay icons and words */

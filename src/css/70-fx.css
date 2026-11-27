@@ -17,31 +17,25 @@
   /* 2. Low health: the real full-screen texture, additive (screen), over the windows, under popups */
   & [data-slot=sidebar-wrapper]::after{
     content:"";position:fixed;inset:0;z-index:40;pointer-events:none;
-    background:%fit(fx/low-health);mix-blend-mode:screen;opacity:.35
+    background:%fit(fx/low-health);mix-blend-mode:screen;opacity:.2
   }
 }
 
-/* 3. Needs you: a glow behind the approval dialog; the proc glow on the Send slot while a question waits */
-[data-v2-item-type=approval_request]{position:relative}
-[data-v2-item-type=approval_request]::after,form:has([data-slot=composer-banner]) [data-chat-composer-footer] button[type=submit]::after{
+/* 3. Needs you: a glow behind the approval dialog; the same behind the question banner (the flipbook proc glow was not shipped) */
+[data-v2-item-type=approval_request],[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner]){position:relative}
+[data-v2-item-type=approval_request]::after,[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner])::after{
   content:"";position:absolute;inset:-24px -30px;z-index:-1;pointer-events:none;background:%fit(fx/loottoast-glow)
 }
-form:has([data-slot=composer-banner]) [data-chat-composer-footer] button[type=submit]::after{inset:-10px;z-index:1;background:%fit(fx/classic-icon-alert-glow)}
 
-/* 4. The world breathes: one fixed layer of real clouds behind every window */
-body::before{
-  content:"";position:fixed;top:-10vh;left:0;width:130vw;height:70vh;z-index:-1;pointer-events:none;
-  background:%fit(fx/clouds);opacity:.12
-}
+/* 4. The world breathes: dropped. A fixed 130vw layer of fx/clouds drifting by transform cost 4 to 5 ms a frame
+   scrolling `rich` in the harness (32.0/30.1 ms with it, 27.0/26.2 without), over the 2 ms limit. */
 
 @media (prefers-reduced-motion:no-preference){
   [data-slot=sidebar-wrapper]::after{animation:fxlh .52s ease-in-out 6 alternate}
-  [data-v2-item-type=approval_request]::after,form:has([data-slot=composer-banner]) [data-chat-composer-footer] button[type=submit]::after{animation:fxpg 1s ease-in-out infinite alternate}
-  body::before{will-change:transform;animation:fxcl 120s ease-in-out infinite alternate}
+  [data-v2-item-type=approval_request]::after,[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner])::after{animation:fxpg 1s ease-in-out infinite alternate}
   /* 5. Windows open as the game's frames do: a fast fade */
   :is([data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup],[data-slot=dialog-popup],[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup])[data-open]{animation:fxin .15s ease-out}
 }
 @keyframes fxlh{from{opacity:1}to{opacity:.15}}
 @keyframes fxpg{from{opacity:1}to{opacity:.45}}
-@keyframes fxcl{to{transform:translateX(-30vw)}}
 @keyframes fxin{from{opacity:0}}
