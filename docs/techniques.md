@@ -248,6 +248,13 @@ Both matched during a real turn (frames in `proof/turn/`). The second stopped ma
   behind shows as a hairline. Three-slice and nine-slice pieces are safe (their middle lies
   under the end pieces). Pieces laid side by side need something opaque in a matching colour
   under the joint, as the sidebar's header and bottom bar have. Test with `--scale 1.44`.
+- Text that changes by itself, with no script: a string in a custom property, changed by
+  `@keyframes` with `step-end` (`2%{--sn:"Fireball"}`), shown with `content:var(--sn,"")`. The
+  cast bar does this, fifty names over fifty casts. When the animation stops, the last string
+  stays for a while with `transition:content 0s .5s allow-discrete` on the resting rule.
+- A box whose fill grows cannot centre text in itself if the fill is the content box (the text
+  lives in the same box). Draw the fill as a background layer whose width is a registered
+  length (`@property --cw`, `0 0/var(--cw) 100% no-repeat`) and animate that length.
 
 ## T7 three-slice from the atlas rim, with no pseudo-element
 

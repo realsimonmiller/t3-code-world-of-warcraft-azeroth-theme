@@ -66,6 +66,10 @@
   & span:first-of-type{color:var(--g)}
 }
 
+/* queued messages (written while the agent works, not sent yet): T3's dashed outline over a wash of the chat frame's
+   black, thinner than the work log's so they read as waiting */
+[data-thread-queue] li>div:first-child{background:#0007}
+
 /* work log: one chat frame per run of rows (the chat frame's border, its black wash, ChatFontNormal, combat log colours).
    Every row carries the frame's sides; the first row of a run adds the top rim (--t), the last the bottom (--b). */
 [data-timeline-row-kind]:not([data-timeline-row-kind=message]){

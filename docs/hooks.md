@@ -96,6 +96,12 @@ element (no update is on offer there).
   `button[data-composer-permissions-trigger][data-slot=menu-trigger]`.
 - The new-thread screen centres the composer with `[data-chat-composer-overlay]` as a column and
   a `::before` spacer of `max(0px, 50% - 80px)`; 0.1.13 used a row with `items-center`.
+- Messages written while the agent works wait in `section[data-thread-queue]` at the end of the
+  timeline (Settings, Chat, Follow-up behavior "Queue"; with "Steer", the default, Ctrl+Enter
+  queues one message): `ol > li[aria-label^="Queued message"]`, each a box
+  `div.border.border-dashed` (no fill of its own, grey text) and under it a row with "Send now",
+  `button[aria-label="Edit queued message"]` and `button[aria-label="Remove queued message"]`.
+  `li[aria-current=true]` while it is being edited in the composer.
 
 ## Header
 
