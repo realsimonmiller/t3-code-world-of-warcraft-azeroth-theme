@@ -50,6 +50,8 @@
 /* the world */
 body{background-color:%wallcolor()!important;%wall();font-family:var(--f);color:#fff;text-shadow:var(--sh)}
 [data-slot=sidebar-inner],[data-slot=sidebar-inset],[data-slot=sidebar-inset]>div,[data-workspace-area=conversation],[data-timeline-loading],[data-chat-header],aside[data-thread-terminal-drawer],aside[data-thread-terminal-drawer] div,[data-slot=sidebar-container],[data-workspace-area=settings-nav]{background:none!important;border-color:#0000!important}
+/* the composer floats over the conversation: the world is repeated behind it, so scrolled text never shows through or under the bar */
+[data-chat-composer-stack]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;image-rendering:auto;background-color:%wallcolor();%wall()}
 code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mono)!important}
 ::selection{background:#6d5c0f;color:#fff}
 /* the game has no rounded cards and no soft shadows; a part that wants either says so with !important */
