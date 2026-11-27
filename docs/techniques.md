@@ -13,6 +13,7 @@ is in `/home/agent/work/t3-wow-demo/proof/` (screenshots, `gen.mjs` that wrote t
 | T4 | Nine-slice from a data URI in a custom property | Works: WebP, PNG and AVIF all pass the filter and render |
 | T5 | Repeating tile from a data URI | Works |
 | T6 | Nine-slice from the atlas's outer edge | Works with `repeat` only; costs the atlas's whole rim |
+| T7 | Three-slice from the atlas rim, vertical and horizontal, no pseudo-element | Works; what the build's `%v3`, `%h3`, `%top`, `%bot`, `%lft`, `%rgt` emit |
 
 Symbols: the atlas is `W`×`H` px. A sprite sits at `x`,`y` and is `w`×`h`. The wallpaper sits
 at `wx`,`wy` and is `ww`×`wh`. The test atlas was 2656×3008 with the wallpaper 2560×1440 at
@@ -139,7 +140,7 @@ X{border:32px solid transparent;border-image:var(--n9) 32 fill/32px/0 round}
 centre slice; leave it out for a frame only.
 
 - WebP (lossless, with alpha), PNG and AVIF data URIs all passed T3's filter, decoded and
-  rendered. The AVIF test file had no alpha, so AVIF alpha is not verified.
+  rendered. AVIF with alpha works too: see "AVIF with alpha in a data URI" below.
 - Quoted and unquoted (`url(data:…)`) both pass.
 - `stretch` and `round` both render as CSS defines them.
 
@@ -236,3 +237,101 @@ Both matched during a real turn (frames in `proof/turn/`). The second stopped ma
   `[data-chat-header]` all drew at viewport coordinates and were not clipped.
 - An invalid value is dropped by the browser before T3's filter, and the harness's drop report
   cannot see it. Check with `getComputedStyle` (`tools/demo.mjs eval`).
+
+## T7 three-slice from the atlas rim, with no pseudo-element
+
+Proved in the real app in both directions (`/home/agent/work/t3-wow-demo/proof/t7/`, built by
+`tools/build.mjs`), and in use: the parchment, the red button, the dropdown, the edit box, the
+tabs and the scrollbar thumb are all T7.
+
+The idea: a background layer can be a fixed number of pixels in one direction and a percentage
+of the box in the other. Scale the atlas so the cap is as wide as the box (T3's maths on one
+axis) and pin the atlas's own edge to the box's edge on the other. A cap that touches the
+atlas's rim has nothing beyond it, so nothing else from the atlas can show next to it.
+
+| Cap | Where the sprite must sit | Layer (atlas `W`×`H`, sprite `x`,`y` `w`×`h`, scale `k`) |
+| --- | --- | --- |
+| top | touching the atlas's **bottom** edge | `var(--A) x/(W-w)% -(H-h)·k px / W/w% H·k px no-repeat` |
+| bottom | touching the atlas's **top** edge | `var(--A) x/(W-w)% calc(100% + (H-h)·k px) / W/w% H·k px no-repeat` |
+| left | touching the atlas's **right** edge | `var(--A) -(W-w)·k px y/(H-h)% / W·k px H/h% no-repeat` |
+| right | touching the atlas's **left** edge | `var(--A) calc(100% + (W-w)·k px) y/(H-h)% / W·k px H/h% no-repeat` |
+
+The reversal is the point: the top cap is drawn with the atlas hanging upwards out of the box,
+so what would show below the cap is past the atlas's bottom edge, which is nothing. A middle
+layer (plain T3) goes last in the list and fills the rest.
+
+```css
+/* vertical: top cap, bottom cap, stretched middle */
+X{background:<top> border-box,<bottom> border-box,<middle T3> padding-box;border:solid #0000;border-width:10px 0}
+/* horizontal: left cap, right cap, stretched middle */
+X{background:<left> border-box,<right> border-box,<middle T3> padding-box;border:solid #0000;border-width:0 6px}
+```
+
+- **The box keyword per layer matters.** A cap with a torn or cut outline is transparent at its
+  outer edge, and a middle layer under it would show through. Give the caps `border-box`, the
+  middle `padding-box`, and the element a transparent border as deep as the cut (10 px for the
+  parchment's burnt edge, 6 px for the button's cut corners).
+- Five layers make a nine-slice with a tiled centre, which a stretched T3 cannot do. The
+  parchment is `%top(#t) border-box, %bot(#b) border-box, %lft(#ml) padding-box, %rgt(#mr)
+  padding-box, <tile from a data URI> padding-box content-box`: the side caps span only the
+  padding box, so they do not peek out of the torn corners, and the tile is clipped to the
+  content box, so it does not show through the torn sides. That needs 8 to 30 px of side padding.
+- The caps stretch along the edge with the box. A cap cut from a 700 px wide scroll looks right
+  from about 300 to 1,400 px.
+- The build's packer puts every cap on the right rim, keeps 16 px gutters between rim sprites,
+  and places the wallpaper inside the ring (T1's `wx`,`wy` handle the inset).
+- It works on `::-webkit-scrollbar-thumb` too: custom properties reach scrollbar parts and the
+  percentages resolve against the thumb.
+- The stretched middle of `frames/parchment-scroll` shows a tonal step against its caps; that is
+  the art, not the technique. `frames/parchment-panel` squeezed (`squeeze` in `src/art.json`)
+  has none.
+
+## The `--A` alias
+
+`--theme-background-image` does not exist until the image has loaded, and a declaration that
+uses a missing variable is invalid at computed-value time: the whole `background` falls back,
+including a colour in the same shorthand. The build defines
+`:root{--A:var(--theme-background-image,none)}` and every macro uses `var(--A)`, so before the
+image arrives each layer is `none` and the fallback colour in the same declaration still paints.
+On this box T3 set the variable about 2 s after the page started loading.
+
+## AVIF with alpha in a data URI
+
+Works. `frames/dialog-gold`, `frames/metal-frame` and `frames/chat-bubble` ship as lossy AVIF
+with alpha in `border-image` and render with clean transparent centres and edges
+(`proof/t7/shots/crop-avif.png`, and every dialog in the theme). Sizes for the 384×384 dialog
+frame: lossless WebP 22,920 characters, WebP q80 7,668, AVIF q60 3,200. Below about 100×100 px
+AVIF's header outweighs the gain: the 30×30 tooltip rim is 530 characters as lossless WebP.
+
+## Fonts, as shipped
+
+- Friz Quadrata is never embedded. `@font-face{font-family:Friz;src:local("Friz Quadrata
+  Std"),local("Friz Quadrata TT"),local("FrizQuadrataTT"),local("Friz Quadrata")}` is first in
+  the stack and matches nothing on a machine without it.
+- Second is an embedded stand-in, family `Azeroth`: Artifika (SIL OFL 1.1), subset to ASCII plus
+  the Nordic, German and common accented letters and typographic punctuation, hinting and
+  kerning removed, units per em reduced to 400, capital I redrawn. 7,544 bytes, 10,088
+  characters of CSS. Compared at 12 to 16 px against Optima, Palatino and Georgia stand-ins and
+  against Marcellus, Quando and Stoke: Artifika has Friz Quadrata's wedge serifs, wide round
+  letters and low contrast, and holds up at 12 px. Marcellus was too light and its 1 and 0 read
+  as I and O.
+- Metric overrides on the embedded face: `size-adjust:94%;ascent-override:91%;
+  descent-override:23%;line-gap-override:0%`, so 13 px text sits in T3's 20 px rows without
+  clipping. `font-weight:100 600` on the face stops Chrome from synthesising bold for 500 and
+  600; 700 uses the same outlines.
+- After it: Optima, Palatino, Georgia, serif. Code stays on the app's `--font-mono`.
+
+## Scrollbars and the harness
+
+Playwright's headless Chrome hides scrollbars by default, so earlier shots never showed one.
+`tools/lib/app.mjs` now launches with `ignoreDefaultArgs:["--hide-scrollbars"]`. T3 reserves
+the gutter on both edges of the timeline (`scrollbar-gutter:stable both-edges`).
+
+## Performance, measured
+
+Scrolling the `rich` thread for 240 frames at 1600×1000, device scale 2, in the harness
+(software rendering, no GPU): 22.0 ms a frame on average with the theme (95th percentile 27 ms),
+20.0 ms with the wallpaper's `background-attachment` switched to `scroll`, 20.8 ms with no
+wallpaper at all. The differences are inside the run-to-run noise, so the fixed wallpaper and
+the atlas layers cost nothing that shows here. The atlas is 3320×1992 px, 0.44 MB as a file and
+25 MB decoded.

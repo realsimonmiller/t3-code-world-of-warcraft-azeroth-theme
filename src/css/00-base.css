@@ -1,0 +1,141 @@
+/* 00-base: fonts, wallpaper, shared tokens and primitives, the window skeleton and generic controls. Every part builds on this. */
+
+@font-face{font-family:Friz;src:local("Friz Quadrata Std"),local("Friz Quadrata TT"),local("FrizQuadrataTT"),local("Friz Quadrata")}
+@font-face{font-family:Azeroth;src:%data(assets/fonts/azeroth-ui.woff2) format("woff2");font-weight:100 600;size-adjust:94%;ascent-override:91%;descent-override:23%;line-gap-override:0%}
+
+:root{
+  /* tokens */
+  --g:#ffd100;            /* names and controls */
+  --gy:#b3b3b3;           /* quiet text */
+  --ink:#2e1f0f;          /* text on parchment */
+  --nv:#11141d;           /* tooltip navy */
+  --dk:#0b0b0b;           /* near-black panel */
+  --sh:1px 1px 0 #000;    /* the game's text shadow */
+  --f:Friz,Azeroth,Optima,Palatino,Georgia,serif;
+  --font-sans:var(--f);
+  /* frames: use as border-image */
+  --metal:%9(frames/metal-frame);
+  --inset:%9(frames/inset-frame);
+  --tip:%9(frames/tooltip);
+  --dlg:%9(frames/dialog-gold);
+  --bub:%9(frames/chat-bubble fill);
+  /* fills, bands and control faces: use as background */
+  --rock:%tile(frames/rock-tile);
+  --marble:%tile(frames/marble-tile);
+  --parch:%top(my/parch#t) border-box,%bot(my/parch#b) border-box,%lft(my/parch#ml) padding-box,%rgt(my/parch#mr) padding-box,%tile(my/parch-fill) padding-box content-box;
+  --btn:%h3(controls/red-button h=28);
+  --btnp:%h3(controls/red-button-pressed h=28);
+  --btnh:%fit(controls/red-button-highlight);
+  --drop:%h3(controls/dropdown h=28);
+  --edit:%h3(controls/search-box h=28);
+  --chk:%fit(controls/checkbox);
+  --chkd:%fit(controls/checkmark);
+  --tab:%h3(controls/options-tab h=24);
+  --taba:%h3(controls/options-tab-active h=24);
+  --sel:%fit(controls/list-active);
+  --hov:%fit(controls/list-hover);
+  --div:%bot(controls/divider-line);
+  --thumb:%v3(controls/scrollbar-thumb);
+  --track:%fit(controls/scrollbar-track);
+}
+
+/* the world */
+body{background-color:%wallcolor()!important;%wall();font-family:var(--f);color:#fff;text-shadow:var(--sh)}
+[data-slot=sidebar-inner],[data-slot=sidebar-inset],[data-slot=sidebar-inset]>div,[data-workspace-area=conversation],[data-timeline-loading],[data-chat-header],aside[data-thread-terminal-drawer],aside[data-thread-terminal-drawer] div,[data-slot=sidebar-container],[data-workspace-area=settings-nav]{background:none!important;border-color:#0000!important}
+code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mono)!important}
+::selection{background:#6d5c0f;color:#fff}
+/* the game has no rounded cards and no soft shadows; a part that wants either says so with !important */
+*{border-radius:0!important;box-shadow:none!important}
+
+/* windows: metal rim with a title strip, rock inside */
+[data-slot=sidebar-inner]>div::before,aside[data-thread-terminal-drawer]::before,[data-workspace-area=panel]::after,[data-chat-header]::before{content:"";position:absolute;pointer-events:none;z-index:-1}
+[data-slot=sidebar-inner]>div::before,aside[data-thread-terminal-drawer]::before,[data-workspace-area=panel]::after,[data-app-modal]{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
+
+/* sidebar: a free-standing window under the logo row */
+[data-slot=sidebar-inner]>div{
+  padding-bottom:14px;
+  &::before{inset:52px 3px 8px 8px}
+  &>:nth-child(n+2){margin:0 9px 0 11px;width:auto!important}
+  &>:nth-child(2){margin-top:22px}
+}
+[data-slot=sidebar-rail]::after{opacity:0}
+
+/* chat header: a title bar floating over the world */
+[data-chat-header]{
+  isolation:isolate;
+  &::before{inset:15px 8px auto 4px;border:solid #0000;border-width:59px 75px 0 63px;border-image:%img(frames/metal-frame) 118 150 0 126/59px 75px 0 63px round;clip-path:inset(0 0 36px)}
+}
+[data-sidebar-state=collapsed] [data-chat-header]::before{left:84px}
+
+/* right panel: the frame lies over the panel and nothing in it moves */
+[data-workspace-area=panel]{
+  border:0!important;isolation:isolate;background:var(--rock) #191611!important;
+  &::after{inset:0;z-index:30;background:none!important}
+}
+[data-right-panel-tabbar]{align-items:flex-end!important;padding-top:22px}
+[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:11px}
+
+/* terminal drawer */
+aside[data-thread-terminal-drawer]{
+  &::before{inset:0 8px 8px 4px}
+  &>div:last-child{padding:24px 16px 16px 9px}
+  &>div:nth-child(2){top:0;right:14px}
+}
+
+/* popups and floating cards: tooltip rim on navy */
+[data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup],[data-thread-details-card],[data-chat-composer-surface]{background:var(--nv)!important;backdrop-filter:none!important;border:5px solid #0000!important;border-image:var(--tip)!important;border-radius:5px!important}
+[data-slot=popover-popup]::before,[data-slot=tooltip-popup]::before,[data-slot=composer-shell]::before,[data-slot=input-control]::before{display:none}
+[data-highlighted]{background:var(--hov)!important}
+
+/* dialogs */
+[data-slot=dialog-popup]:not([data-app-modal]),[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup]{border:12px solid #0000!important;border-image:var(--dlg)!important;background:var(--marble) padding-box var(--dk)!important}
+
+/* messages: parchment and say bubble (30-chat refines) */
+[data-message-role=assistant] .chat-markdown{background:var(--parch);border:solid #0000;border-width:10px 0;padding:12px 26px;color:var(--ink);text-shadow:none}
+.chat-markdown :is(h1,h2,h3,h4,th,strong,[data-inline-code]){color:inherit!important}
+[data-inline-code]{background:#0002!important}
+[data-user-message-bubble]{border:16px solid #0000!important;border-image:var(--bub)!important;background:none!important}
+
+/* buttons: the red panel button; borderless ones stay icons and words */
+button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not([data-slot=select-trigger]),[data-slot=inline-button]{
+  background:var(--btn)!important;border:solid #0000!important;border-width:0 6px!important;color:var(--g)!important;text-shadow:var(--sh);
+  &:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}
+  &:active{background:var(--btnp)!important}
+}
+button{
+  &:disabled{filter:grayscale(1) brightness(.8)}
+  & svg{color:var(--g)}
+  &:hover svg,&[data-pressed] svg{color:#fff}
+  &[class~=border-transparent]{background:none!important}
+  &:focus-visible{outline:1px solid var(--g)!important;outline-offset:1px}
+}
+svg.lucide{stroke-width:2.3px}
+
+/* selects, inputs, check buttons */
+[data-slot=select-trigger],[data-slot=input-control],[data-slot=input-group]{border:solid #0000!important;border-width:0 6px!important;background:var(--edit)!important}
+[data-slot=select-trigger]{
+  background:var(--drop)!important;
+  &:hover{filter:brightness(1.3)}
+}
+[data-slot=select-icon]{opacity:0}
+div[class~=border-input]{border-image:var(--inset)!important;background:#0006!important}
+[data-slot=switch],[data-slot=checkbox]{
+  position:relative;width:20px!important;height:20px!important;background:var(--chk)!important;border:0!important;
+  &:hover{filter:brightness(1.3)}
+}
+[data-slot=switch-thumb]{position:absolute!important;inset:0;width:auto!important;height:auto!important;transform:none!important;translate:none!important;background:var(--chkd)!important;opacity:0}
+[data-checked]>[data-slot=switch-thumb]{opacity:1}
+
+/* tabs and the gold selection band */
+[data-active-tab]{background:var(--tab)!important;border:solid #0000!important;border-width:0 4px!important;color:var(--gy)}
+[data-active-tab=true]{background:var(--taba)!important;color:#fff}
+[data-sidebar-row]{
+  &:hover{background:var(--hov)!important}
+  &[aria-current=page]{background:var(--sel)!important}
+}
+
+/* scrollbars */
+::-webkit-scrollbar{width:8px!important;height:8px!important;background:none!important}
+::-webkit-scrollbar-track{background:var(--track)!important}
+::-webkit-scrollbar-thumb{background:var(--thumb)!important;border:0!important;min-height:48px}
+::-webkit-scrollbar-thumb:horizontal,::-webkit-scrollbar-track:horizontal{background:#4a4338!important}

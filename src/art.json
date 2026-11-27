@@ -1,0 +1,131 @@
+{
+  "wallpaper": {
+    "file": [
+      "assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg",
+      "assets/wallpaper/khazalgar-hallowfall-concept-2560.jpg"
+    ],
+    "width": 3200,
+    "height": 1800,
+    "multiply": 0.66,
+    "saturate": 0.9,
+    "vignette": 0.45,
+    "vignetteInner": 0.35
+  },
+  "atlas": {
+    "quality": 90,
+    "gutter": 16
+  },
+  "sprites": {
+    "frames/metal-frame": {
+      "crop": [
+        23,
+        32,
+        341,
+        214
+      ],
+      "slice": {
+        "top": 118,
+        "right": 150,
+        "bottom": 64,
+        "left": 126
+      },
+      "uri": {
+        "format": "avif",
+        "quality": 65
+      }
+    },
+    "frames/dialog-gold": {
+      "uri": {
+        "format": "avif",
+        "quality": 60
+      }
+    },
+    "frames/inset-frame": {
+      "uri": {
+        "format": "webp",
+        "lossless": true
+      }
+    },
+    "frames/tooltip": {
+      "uri": {
+        "format": "webp",
+        "lossless": true
+      }
+    },
+    "frames/chat-bubble": {
+      "uri": {
+        "format": "avif",
+        "quality": 65
+      }
+    },
+    "frames/rock-tile": {
+      "resize": 0.25,
+      "density": 1,
+      "uri": {
+        "format": "webp",
+        "quality": 65
+      }
+    },
+    "frames/marble-tile": {
+      "density": 1,
+      "uri": {
+        "format": "webp",
+        "quality": 55
+      }
+    },
+    "my/parch": {
+      "from": "frames/parchment-panel",
+      "squeeze": {
+        "from": {
+          "top": 96,
+          "right": 88,
+          "bottom": 96,
+          "left": 88
+        },
+        "to": {
+          "top": 40,
+          "right": 30,
+          "bottom": 40,
+          "left": 30
+        }
+      }
+    },
+    "my/parch-fill": {
+      "from": "frames/parchment-popup-fill",
+      "resize": 0.5,
+      "uri": {
+        "format": "webp",
+        "quality": 60
+      }
+    },
+    "controls/red-button": {
+      "resize": {
+        "h": 64
+      },
+      "slice": {
+        "left": 36,
+        "right": 36
+      }
+    },
+    "controls/red-button-pressed": {
+      "resize": {
+        "h": 64
+      },
+      "slice": {
+        "left": 36,
+        "right": 36
+      }
+    },
+    "controls/red-button-highlight": {
+      "resize": {
+        "h": 64
+      }
+    },
+    "controls/dropdown": {
+      "slice": {
+        "left": 24,
+        "right": 56
+      }
+    }
+  }
+}

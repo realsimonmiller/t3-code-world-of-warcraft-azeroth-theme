@@ -5,3 +5,6 @@ node_modules/
 .DS_Store
 docs/contact-sheets/*.png
 __pycache__/
+
+tools/.cache/
+theme/try-*.png

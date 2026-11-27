@@ -36,7 +36,7 @@ export function smallJpg(png) {
 }
 
 export async function openApp(L, server, { width = 1600, height = 1000, scale = 2, colorScheme = "dark", reducedMotion = "no-preference" } = {}) {
-  const browser = await chromium.launch({ executablePath: CHROME, args: ["--hide-scrollbars=false"] });
+  const browser = await chromium.launch({ executablePath: CHROME, ignoreDefaultArgs: ["--hide-scrollbars"] });
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, colorScheme, reducedMotion });
   await context.addInitScript(scrubInPage, privateRules());
   // When did T3 hand the theme image to CSS? (ms since this document started loading)

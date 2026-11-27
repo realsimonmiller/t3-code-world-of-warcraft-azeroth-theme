@@ -1,0 +1,39 @@
+Azeroth theme build report
+built from src/ by tools/build.mjs
+
+CSS characters after minifying (data URIs counted apart)
+------------------------------------------------------------------------------------------
+  00-base.css                                                 8657  of   9000  (343 left)
+  20-sidebar.css                                                 0  of   9000  (9000 left)
+  30-chat.css                                                    0  of  11000  (11000 left)
+  40-composer.css                                                0  of   9000  (9000 left)
+  50-panels.css                                                  0  of   6000  (6000 left)
+  60-overlays.css                                                0  of   8000  (8000 left)
+  70-fx.css                                                      0  of   6000  (6000 left)
+
+Data URIs
+------------------------------------------------------------------------------------------
+  atlas alias --A and :root wrapper                             45
+  --u0 frames/metal-frame (341x214, avif q65)                 1566
+  --u1 frames/inset-frame (44x44, webp lossless)               634
+  --u2 frames/tooltip (30x30, webp lossless)                   530
+  --u3 frames/dialog-gold (384x384, avif q60)                 3202
+  --u4 frames/chat-bubble (96x96, avif q65)                   1202
+  --u5 frames/rock-tile (256x256, webp q65)                    566
+  --u6 frames/marble-tile (256x256, webp q55)                  814
+  --u7 my/parch-fill (138x138, webp q60)                      1122
+  inline assets/fonts/azeroth-ui.woff2                       10088
+  data URIs in total                                         19769  of  38000  (18231 left)
+
+Total
+------------------------------------------------------------------------------------------
+  css                                                        28426  of 100000  (71574 left)
+  budgets add up to 100000 (files 58000, data 38000, spare 4000)
+  overruns taken from the spare: 0 of 4000
+
+Atlas
+------------------------------------------------------------------------------------------
+  theme/wow-azeroth.webp   3320x1992 px, 447 KB (0.44 MB), quality 90
+  decoded in memory: 25.2 MB (RGBA)
+  sprites: 32 (19 on the rim for T7), gutter 16 px
+  wallpaper: 3200x1800 at 72,56 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
