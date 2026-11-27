@@ -4,7 +4,7 @@ built from src/ by tools/build.mjs
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
   00-base.css                                                 8788  of   9000  (212 left)
-  20-sidebar.css                                             10317  of  10500  (183 left)
+  20-sidebar.css                                             10357  of  10500  (143 left)
   30-chat.css                                                 7886  of   9000  (1114 left)
   40-composer.css                                            10653  of  11500  (847 left)
   50-panels.css                                               6286  of   8000  (1714 left)
@@ -46,7 +46,7 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        89054  of 100000  (10946 left)
+  css                                                        89094  of 100000  (10906 left)
   budgets add up to 100000 (files 61000, data 38000, spare 1000)
   overruns taken from the spare: 0 of 1000
 
@@ -54,7 +54,7 @@ Atlas
 ------------------------------------------------------------------------------------------
   theme/wow-azeroth.webp   3804x2232 px, 1203 KB (1.17 MB), quality 96
   decoded in memory: 32.4 MB (RGBA)
-  sprites: 128 (47 on the rim for T7), gutter 16 px
+  sprites: 129 (47 on the rim for T7), gutter 16 px
   wallpaper: 3200x1800 at 105,0 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
 
 Warnings

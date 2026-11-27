@@ -2,6 +2,7 @@
   "sb/ftl": {"from": "vframes/questlog-frame", "crop": [0, 0, 262, 72]},
   "sb/ftr": {"from": "vframes/questlog-frame", "crop": [262, 0, 89, 72]},
   "sb/sel": {"from": "vcontrols/questlog-title-highlight-alpha", "tint": "#ffd100"},
+  "sb/selg": {"from": "vcontrols/questlog-title-highlight-alpha", "tint": "#40bf40"},
   "sb/x": {"from": "vcontrols/close-up", "crop": [0, 0, 32, 32]},
   "sb/xd": {"from": "vcontrols/close-down", "crop": [0, 0, 32, 32]},
   "sb/xh": {"from": "vcontrols/close-highlight-alpha", "crop": [0, 0, 32, 32]},

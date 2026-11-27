@@ -42,7 +42,7 @@ Close up, at the size a 2x screen shows it:
 | State | In the sidebar | On the screen |
 | --- | --- | --- |
 | Working | Grey `?` | A cast bar fills above the composer, naming a spell from the game with every cast |
-| Finished while you watch | Gold `?` | "Quest Complete" appears as the game's zone text, with a star flash |
+| Finished while you watch | Gold `?`, the title in the quest log's green | "Quest Complete" appears as the game's zone text, with a star flash |
 | Needs approval or an answer | Gold `!` | The request, in the game's dialog frame, gets a pulsing gold rim |
 | Failed | Skull | The game's low-health red glow pulses at the window edges |
 

@@ -110,7 +110,7 @@ The README carries that notice, and the repo is not affiliated with or endorsed 
 | State | In the sidebar | On the screen |
 | --- | --- | --- |
 | Working | Silver `?` (quest in progress) | A real cast bar fills above the composer, with its spark |
-| Finished while you watch | Gold `?` (ready to turn in), row flashes once | A "Quest Complete" banner in the level-up art rises and fades |
+| Finished while you watch | Gold `?` (ready to turn in), title in the quest log's green, row flashes once | A "Quest Complete" banner in the level-up art rises and fades |
 | Needs approval or input | Gold `!` | The approval dialog gets the action-button proc glow |
 | Failed or rate limited | Red skull | The game's low-health red vignette pulses at the screen edges |
 
@@ -197,3 +197,4 @@ Sub-agents run in parallel within a phase. Each owns its own files.
 - [x] Simon's laptop (the desktop app, a 14 inch screen scaled 144 %): the Quest Log's search row, close button and the header's middle pieces follow the top bar's height (40 px in the desktop app, 52 in the browser) instead of assuming 52; T3's update button is a red panel button over the bar's last socket, where the game has Exit; the alert sign stands beside the heading when a confirmation holds a list (the update dialog); a stone-coloured backing under the frame's joints, so no hairlines show at fractional scaling.
 - [x] Simon's sixth remarks, checked on the nightly build (the harness can now drive it): the Nightly label as the minimap's zone name plate with the moon of the day and night dial in its socket; the model menu's last row as the game's radio buttons (Standard, Fast), check button (Ultracode) and gold text (access); the cast bar's name 2 px higher, in the middle of the bar; the new-thread composer on the bottom edge on the nightly too.
 - [x] Simon's seventh remarks: queued messages (written while the agent works) stand on a see-through wash of black, thinner than the work log's; the cast bar shows the name of a spell from the game instead of "Working", a new one with every cast (fifty in all, starting with Shadow Bolt), centred in the bar and held through the green flash at the end
+- [x] Simon's eighth remark: a done thread's title and its (Done) tag stand in the quest log's green (QuestDifficultyColor standard, #40bf40); white when hovered or selected as in the game, where the selection band takes the title's colour (a green band for a done thread, which also flashes green when it finishes)

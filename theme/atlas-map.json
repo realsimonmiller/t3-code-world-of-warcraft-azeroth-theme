@@ -2,7 +2,7 @@
  "atlas": {
   "width": 3804,
   "height": 2232,
-  "bytes": 1231944,
+  "bytes": 1231916,
   "gutter": 16
  },
  "wallpaper": {
@@ -94,7 +94,7 @@
    "density": 1
   },
   "panels/foot#c": {
-   "x": 489,
+   "x": 617,
    "y": 2146,
    "w": 316,
    "h": 14,
@@ -231,6 +231,14 @@
   },
   "sb/sel": {
    "x": 2571,
+   "y": 2088,
+   "w": 128,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "sb/selg": {
+   "x": 2715,
    "y": 2088,
    "w": 128,
    "h": 16,
@@ -414,7 +422,7 @@
    "density": 1
   },
   "vcontrols/expand-arrow": {
-   "x": 3147,
+   "x": 3291,
    "y": 2088,
    "w": 16,
    "h": 16,
@@ -422,7 +430,7 @@
    "density": 1
   },
   "vcontrols/listbox-highlight-alpha": {
-   "x": 2715,
+   "x": 2859,
    "y": 2088,
    "w": 128,
    "h": 16,
@@ -430,16 +438,16 @@
    "density": 1
   },
   "vcontrols/minus-down": {
-   "x": 3179,
-   "y": 2088,
+   "x": 105,
+   "y": 2146,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/minus-up": {
-   "x": 3211,
-   "y": 2088,
+   "x": 137,
+   "y": 2146,
    "w": 16,
    "h": 16,
    "edge": null,
@@ -454,23 +462,23 @@
    "density": 1
   },
   "vcontrols/plus-down": {
-   "x": 3243,
-   "y": 2088,
+   "x": 169,
+   "y": 2146,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/plus-highlight-alpha": {
-   "x": 3275,
-   "y": 2088,
+   "x": 201,
+   "y": 2146,
    "w": 16,
    "h": 16,
    "edge": null,
    "density": 1
   },
   "vcontrols/plus-up": {
-   "x": 105,
+   "x": 233,
    "y": 2146,
    "w": 16,
    "h": 16,
@@ -478,14 +486,6 @@
    "density": 1
   },
   "vcontrols/quest-title-highlight-alpha": {
-   "x": 2859,
-   "y": 2088,
-   "w": 128,
-   "h": 16,
-   "edge": null,
-   "density": 1
-  },
-  "vcontrols/questlog-title-highlight-alpha": {
    "x": 3003,
    "y": 2088,
    "w": 128,
@@ -493,8 +493,16 @@
    "edge": null,
    "density": 1
   },
+  "vcontrols/questlog-title-highlight-alpha": {
+   "x": 3147,
+   "y": 2088,
+   "w": 128,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
   "vcontrols/radio-checked": {
-   "x": 137,
+   "x": 265,
    "y": 2146,
    "w": 16,
    "h": 16,
@@ -502,7 +510,7 @@
    "density": 1
   },
   "vcontrols/radio-normal": {
-   "x": 169,
+   "x": 297,
    "y": 2146,
    "w": 16,
    "h": 16,
@@ -606,38 +614,6 @@
    "density": 1
   },
   "vcontrols/scroll-down-disabled": {
-   "x": 201,
-   "y": 2146,
-   "w": 16,
-   "h": 16,
-   "edge": null,
-   "density": 1
-  },
-  "vcontrols/scroll-down-down": {
-   "x": 233,
-   "y": 2146,
-   "w": 16,
-   "h": 16,
-   "edge": null,
-   "density": 1
-  },
-  "vcontrols/scroll-down-up": {
-   "x": 265,
-   "y": 2146,
-   "w": 16,
-   "h": 16,
-   "edge": null,
-   "density": 1
-  },
-  "vcontrols/scroll-up-disabled": {
-   "x": 297,
-   "y": 2146,
-   "w": 16,
-   "h": 16,
-   "edge": null,
-   "density": 1
-  },
-  "vcontrols/scroll-up-down": {
    "x": 329,
    "y": 2146,
    "w": 16,
@@ -645,8 +621,40 @@
    "edge": null,
    "density": 1
   },
-  "vcontrols/scroll-up-up": {
+  "vcontrols/scroll-down-down": {
    "x": 361,
+   "y": 2146,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/scroll-down-up": {
+   "x": 393,
+   "y": 2146,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/scroll-up-disabled": {
+   "x": 425,
+   "y": 2146,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/scroll-up-down": {
+   "x": 457,
+   "y": 2146,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/scroll-up-up": {
+   "x": 489,
    "y": 2146,
    "w": 16,
    "h": 16,
@@ -846,7 +854,7 @@
    "density": 1
   },
   "vhud/castbar-fill-success": {
-   "x": 821,
+   "x": 949,
    "y": 2146,
    "w": 64,
    "h": 8,
@@ -894,7 +902,7 @@
    "density": 1
   },
   "vhud/xpbar-fill": {
-   "x": 901,
+   "x": 1029,
    "y": 2146,
    "w": 64,
    "h": 8,
@@ -990,7 +998,7 @@
    "density": 1
   },
   "vquest/gossip-chat": {
-   "x": 393,
+   "x": 521,
    "y": 2146,
    "w": 16,
    "h": 16,
@@ -998,7 +1006,7 @@
    "density": 1
   },
   "vquest/quest-active": {
-   "x": 425,
+   "x": 553,
    "y": 2146,
    "w": 16,
    "h": 16,
@@ -1006,7 +1014,7 @@
    "density": 1
   },
   "vquest/quest-available": {
-   "x": 457,
+   "x": 585,
    "y": 2146,
    "w": 16,
    "h": 16,

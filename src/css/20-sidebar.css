@@ -101,17 +101,18 @@
 
 /* quests (and search hits): gold GameFontNormal titles, white when hovered or selected, the real title highlight */
 & :is([data-sidebar-row],[role=option])[aria-label]{
-  --tc:var(--g);--bt:8px;color:var(--gy)!important;font-size:11px;background:none!important;
-  /* hover is the faint highlight, selection the strong one */
+  --tc:var(--g);--sl:%fit(sb/sel);--bt:8px;color:var(--gy)!important;font-size:11px;background:none!important;
+  /* hover is the faint highlight, selection the strong one, in the title's colour as the game tints it (--sl) */
   &:hover{--tc:#fff;--bo:.3;--band:%fit(vcontrols/quest-title-highlight-alpha)}
-  &[aria-current=page]{--tc:#fff;--bo:1;--band:%fit(sb/sel)}
+  &[aria-current=page]{--tc:#fff;--bo:1;--band:var(--sl)}
   & :is(div,span){color:inherit!important}
   /* the quest mark: gossip ! and ?, a grey ? for unfinished, the skull for failed */
   &::before{content:"";position:absolute;left:10px;top:var(--bt);width:16px;height:16px;background:var(--qm,none);pointer-events:none}
   &::after{content:"";position:absolute;left:0;right:0;top:var(--bt);height:16px;background:var(--band,none);opacity:var(--bo,1);image-rendering:auto;pointer-events:none}
   &:is([aria-label*=", Working,"],[aria-label*=", Connecting,"]){--qm:%at(vquest/quest-active);&::before{filter:grayscale(1) brightness(1.15)}}
   &:is([aria-label*=", Approval,"],[aria-label*=", Input,"],[aria-label*=", Request,"],[aria-label*=", Waiting,"]){--qm:%at(vquest/quest-available)}
-  &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"]){--qm:%at(vquest/quest-active);&:not(:hover,[aria-current=page]){--band:%fit(sb/sel);&::after{opacity:0}}}
+  /* done: the title and its tag in the quest log's green (QuestDifficultyColor standard), white when hovered or selected */
+  &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"]){--qm:%at(vquest/quest-active);--sl:%fit(sb/selg);&:not(:hover,[aria-current=page]){--tc:#40bf40;--band:var(--sl);&::after{opacity:0}}}
   &:is([aria-label*=", Failed,"],[aria-label*=", Limited,"]){--qm:%at(vhud/skull .5);--qc:#ff1a1a;&::before{image-rendering:auto}}
   /* T3's status pill as the quest log's tag: "(Done)" in the title's colour */
   & span:has(>svg.lucide){
