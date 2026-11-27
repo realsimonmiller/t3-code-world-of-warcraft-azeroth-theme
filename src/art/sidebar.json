@@ -8,8 +8,9 @@
   "sb/rl": {"from": "vframes/questlog-frame", "crop": [7, 196, 11, 206]},
   "sb/rr": {"from": "vframes/questlog-frame", "crop": [320, 196, 31, 206]},
   "sb/rrt": {"from": "vframes/questlog-frame", "crop": [320, 176, 31, 20]},
-  "sb/fbl": {"from": "vframes/questlog-frame", "crop": [0, 402, 262, 63]},
-  "sb/fbr": {"from": "vframes/questlog-frame", "crop": [262, 402, 89, 63]},
+  "sb/fbl": {"from": "vframes/questlog-frame", "crop": [0, 402, 262, 63], "clear": [[18, 32, 244, 2]]},
+  "sb/fbr": {"from": "vframes/questlog-frame", "crop": [262, 402, 89, 63], "clear": [[0, 32, 58, 2]]},
   "sb/ftm": {"from": "vframes/questlog-frame", "crop": [138, 0, 124, 72]},
-  "sb/fbm": {"from": "vframes/questlog-frame", "crop": [138, 402, 124, 63]}
+  "sb/fbm": {"from": "vframes/questlog-frame", "crop": [138, 402, 124, 63], "clear": [[0, 32, 124, 2]]},
+  "sb/list": {"from": "vframes/questlog-list", "crop": [162, 18, 80, 78], "flatten": 12, "wrap": 16, "kind": "tile"}
 }

@@ -231,6 +231,8 @@ Per sprite, all optional, applied in this order:
 | --- | --- |
 | `from` | makes a new sprite under this key from a manifest sprite (`"base/tip": {"from": "vframes/tooltip-filled", …}`); it stays 1.12 art if its source is |
 | `crop: [x, y, w, h]` | cuts a region |
+| `clear: [[x, y, w, h], …]` | makes rectangles transparent (pixels after the crop): for a sliver of a neighbouring pane that a cut left behind |
+| `flatten: sigma`, `wrap: n` | a seamless tile from art that was never meant to repeat: `flatten` takes out brightness drift wider than about `sigma` pixels (grain and mean colour stay), `wrap` cross-fades the last `n` columns and rows into the first `n`, so the tile comes out `n` smaller each way and its edges meet. Give the result `"kind": "tile"` |
 | `squeeze: {from: {top,right,bottom,left}, to: {…}}` | resamples the four border bands to new sizes and sets the slices to `to` (modern art only: it resamples) |
 | `trim: {top,right,bottom,left}` | keeps the outer n pixels of each border band and drops the rest of the band: a smaller nine-slice, pixel-exact, for frames whose bands end in flat fill |
 | `resize` | a factor, or `{ "w": n }` / `{ "h": n }`; `kernel` picks the filter (not for 1.12 art) |

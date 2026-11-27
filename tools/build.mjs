@@ -158,6 +158,53 @@ async function processed(key, where) {
     w = cw;
     h = ch;
   }
+  if (o.clear) {
+    // Rectangles made transparent, in pixels after the crop: a sliver of a neighbouring pane that a cut left behind.
+    const raw = Buffer.from(await img.raw().toBuffer());
+    for (const [x0, y0, cw, ch] of o.clear) {
+      if (x0 < 0 || y0 < 0 || x0 + cw > w || y0 + ch > h) die(`src/art.json: clear of ${key} is outside its ${w}x${h} pixels.`);
+      for (let y = y0; y < y0 + ch; y++) raw.fill(0, (y * w + x0) * 4, (y * w + x0 + cw) * 4);
+    }
+    img = sharp(raw, { raw: { width: w, height: h, channels: 4 } });
+  }
+  if (o.flatten || o.wrap) {
+    // A seamless tile from art that was never meant to repeat. "flatten" takes out brightness drift wider
+    // than about that many pixels (grain and mean colour stay); "wrap" cross-fades the last n columns and
+    // rows into the first n, so the tile comes out n smaller each way and its edges meet. The fade keeps
+    // the grain's contrast (square-root weights), so no soft band shows where the edges were.
+    const n = o.wrap ?? 0;
+    if (n * 2 >= Math.min(w, h)) die(`src/art.json: wrap of ${key} is too wide for its ${w}x${h} source.`);
+    const raw = await img.raw().toBuffer();
+    const src = Float32Array.from(raw);
+    const mean = [0, 0, 0, 0];
+    for (let i = 0; i < src.length; i++) mean[i & 3] += src[i] / (w * h);
+    if (o.flatten) {
+      const soft = await sharp(raw, { raw: { width: w, height: h, channels: 4 } }).blur(o.flatten).raw().toBuffer();
+      for (let i = 0; i < src.length; i++) src[i] += mean[i & 3] - soft[i];
+    }
+    const nw = w - n;
+    const nh = h - n;
+    const rows = new Float32Array(nw * h * 4);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < nw; x++)
+        for (let c = 0; c < 4; c++) {
+          const a = x < n ? x / n : 1;
+          const far = x < n ? src[(y * w + x + nw) * 4 + c] - mean[c] : 0;
+          rows[(y * nw + x) * 4 + c] = mean[c] + Math.sqrt(a) * (src[(y * w + x) * 4 + c] - mean[c]) + Math.sqrt(1 - a) * far;
+        }
+    const canvas = Buffer.alloc(nw * nh * 4);
+    for (let y = 0; y < nh; y++)
+      for (let x = 0; x < nw; x++)
+        for (let c = 0; c < 4; c++) {
+          const a = y < n ? y / n : 1;
+          const far = y < n ? rows[((y + nh) * nw + x) * 4 + c] - mean[c] : 0;
+          canvas[(y * nw + x) * 4 + c] = Math.max(0, Math.min(255, Math.round(mean[c] + Math.sqrt(a) * (rows[(y * nw + x) * 4 + c] - mean[c]) + Math.sqrt(1 - a) * far)));
+        }
+    img = sharp(canvas, { raw: { width: nw, height: nh, channels: 4 } });
+    slice = { top: 0, right: 0, bottom: 0, left: 0 };
+    w = nw;
+    h = nh;
+  }
   if (o.squeeze) {
     // Resample the four border bands to new sizes and leave the centre alone: the gradient
     // of a deep vignette (parchment) fits a thin cap without cutting it off.
