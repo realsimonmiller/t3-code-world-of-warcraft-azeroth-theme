@@ -1,0 +1,4453 @@
+[
+ {
+  "name": "dialog",
+  "file": "assets/sprites/vframes/dialog.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Border.blp",
+   "xml": "FrameXML/StaticPopup.xml:35 (and 21 other <Backdrop>s)",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/DialogFrame/UI-DialogBox-Background.blp",
+   "insets": {
+    "left": 11,
+    "right": 12,
+    "top": 12,
+    "bottom": 11
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": false,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "bgInset": {
+   "left": 11,
+   "right": 12,
+   "top": 12,
+   "bottom": 11
+  },
+  "notes": "The grey dialog box (StaticPopup, game menu, options). 1.12 backdrop assembled into one nine-slice: slices 32 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 11, 'right': 12, 'top': 12, 'bottom': 11}) under the border. Edges repeat cleanly at 32 px."
+ },
+ {
+  "name": "dialog-bg",
+  "file": "assets/sprites/vframes/dialog-bg.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Background.blp",
+   "xml": "FrameXML/StaticPopup.xml:35 (and 21 other <Backdrop>s)"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of dialog (tile=true). Flat colour rgba(0, 0, 0, 153): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "dialog-filled",
+  "file": "assets/sprites/vframes/dialog-filled.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Border.blp",
+   "xml": "FrameXML/StaticPopup.xml:35 (and 21 other <Backdrop>s)",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/DialogFrame/UI-DialogBox-Background.blp",
+   "insets": {
+    "left": 11,
+    "right": 12,
+    "top": 12,
+    "bottom": 11
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": false,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "notes": "dialog with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "dialog-gold",
+  "file": "assets/sprites/vframes/dialog-gold.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Gold-Border.blp",
+   "xml": "FrameXML/LootFrame.lua:264 (SetBackdrop for group loot)",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/DialogFrame/UI-DialogBox-Gold-Background.blp",
+   "insets": {
+    "left": 11,
+    "right": 12,
+    "top": 12,
+    "bottom": 11
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  },
+  "bgInset": {
+   "left": 11,
+   "right": 12,
+   "top": 12,
+   "bottom": 11
+  },
+  "notes": "The gold dialog box (group loot roll). 1.12 backdrop assembled into one nine-slice: slices 32 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 11, 'right': 12, 'top': 12, 'bottom': 11}) under the border. Edges repeat cleanly at 32 px."
+ },
+ {
+  "name": "dialog-gold-bg",
+  "file": "assets/sprites/vframes/dialog-gold-bg.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Gold-Background.blp",
+   "xml": "FrameXML/LootFrame.lua:264 (SetBackdrop for group loot)"
+  },
+  "kind": "surface",
+  "scale": 1,
+  "seamless": false,
+  "notes": "Background tile of dialog-gold (tile=true). Seam check (wrap step / typical step) x=1.0, y=40.09: visible seam when tiled."
+ },
+ {
+  "name": "dialog-gold-filled",
+  "file": "assets/sprites/vframes/dialog-gold-filled.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Gold-Border.blp",
+   "xml": "FrameXML/LootFrame.lua:264 (SetBackdrop for group loot)",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/DialogFrame/UI-DialogBox-Gold-Background.blp",
+   "insets": {
+    "left": 11,
+    "right": 12,
+    "top": 12,
+    "bottom": 11
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": false,
+   "bottom": false,
+   "left": false,
+   "right": false
+  },
+  "notes": "dialog-gold with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "tooltip",
+  "file": "assets/sprites/vframes/tooltip.png",
+  "w": 48,
+  "h": 48,
+  "source": {
+   "path": "Interface/Tooltips/UI-Tooltip-Border.blp",
+   "xml": "FrameXML/GameTooltip.xml:41; colours GameTooltip.lua:3-4",
+   "layout": "edgeFile: 8 segments of 16x16 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 16,
+   "bgFile": "Interface/Tooltips/UI-Tooltip-Background.blp",
+   "insets": {
+    "left": 5,
+    "right": 5,
+    "top": 5,
+    "bottom": 5
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "bgInset": {
+   "left": 5,
+   "right": 5,
+   "top": 5,
+   "bottom": 5
+  },
+  "notes": "The game tooltip (also dropdown lists, party frames, options boxes). 1.12 backdrop assembled into one nine-slice: slices 16 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 5, 'right': 5, 'top': 5, 'bottom': 5}) under the border. Edges repeat cleanly at 16 px."
+ },
+ {
+  "name": "tooltip-bg",
+  "file": "assets/sprites/vframes/tooltip-bg.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Tooltips/UI-Tooltip-Background.blp",
+   "xml": "FrameXML/GameTooltip.xml:41; colours GameTooltip.lua:3-4"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of tooltip (tile=true). Flat colour rgba(138, 138, 138, 187): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "tooltip-bg-tinted",
+  "file": "assets/sprites/vframes/tooltip-bg-tinted.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Tooltips/UI-Tooltip-Background.blp",
+   "xml": "FrameXML/GameTooltip.xml:41; colours GameTooltip.lua:3-4",
+   "vertexColor": [
+    0.09,
+    0.09,
+    0.19
+   ]
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "tooltip-bg multiplied by the colour the game sets with SetBackdropColor(0.09, 0.09, 0.19) (what the player sees). Flat rgba(12, 12, 26, 187). Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "tooltip-filled",
+  "file": "assets/sprites/vframes/tooltip-filled.png",
+  "w": 48,
+  "h": 48,
+  "source": {
+   "path": "Interface/Tooltips/UI-Tooltip-Border.blp",
+   "xml": "FrameXML/GameTooltip.xml:41; colours GameTooltip.lua:3-4",
+   "layout": "edgeFile: 8 segments of 16x16 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 16,
+   "bgFile": "Interface/Tooltips/UI-Tooltip-Background.blp",
+   "insets": {
+    "left": 5,
+    "right": 5,
+    "top": 5,
+    "bottom": 5
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "notes": "tooltip with its background (tinted as in game) already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "chat-bubble",
+  "file": "assets/sprites/vframes/chat-bubble.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/Tooltips/ChatBubble-Backdrop.blp",
+   "xml": "no XML: chat bubbles are drawn by the client, insets not stated. The edge segments carry their own dark fill behind the rim, so the background only covers the centre cell (insets = 32)",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/Tooltips/ChatBubble-Background.blp",
+   "insets": {
+    "left": 32,
+    "right": 32,
+    "top": 32,
+    "bottom": 32
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "bgInset": {
+   "left": 32,
+   "right": 32,
+   "top": 32,
+   "bottom": 32
+  },
+  "notes": "Chat bubble (the tail is vframes/chat-bubble-tail). 1.12 backdrop assembled into one nine-slice: slices 32 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 32, 'right': 32, 'top': 32, 'bottom': 32}) under the border. Edges repeat cleanly at 32 px."
+ },
+ {
+  "name": "chat-bubble-bg",
+  "file": "assets/sprites/vframes/chat-bubble-bg.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Tooltips/ChatBubble-Background.blp",
+   "xml": "no XML: chat bubbles are drawn by the client, insets not stated. The edge segments carry their own dark fill behind the rim, so the background only covers the centre cell (insets = 32)"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of chat-bubble (tile=true). Flat colour rgba(0, 0, 0, 187): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "chat-bubble-filled",
+  "file": "assets/sprites/vframes/chat-bubble-filled.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/Tooltips/ChatBubble-Backdrop.blp",
+   "xml": "no XML: chat bubbles are drawn by the client, insets not stated. The edge segments carry their own dark fill behind the rim, so the background only covers the centre cell (insets = 32)",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/Tooltips/ChatBubble-Background.blp",
+   "insets": {
+    "left": 32,
+    "right": 32,
+    "top": 32,
+    "bottom": 32
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "notes": "chat-bubble with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "chat-bubble-tail",
+  "file": "assets/sprites/vframes/chat-bubble-tail.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Tooltips/ChatBubble-Tail.blp",
+   "xml": "client"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat bubble tail, hangs under the bubble's bottom edge (left third in game)."
+ },
+ {
+  "name": "quest-text",
+  "file": "assets/sprites/vframes/quest-text.png",
+  "w": 48,
+  "h": 48,
+  "source": {
+   "path": "Interface/QuestFrame/UI-TextBackground-Backdrop.blp",
+   "xml": "no <Backdrop> uses it in 1.12 FrameXML; insets measured",
+   "layout": "edgeFile: 8 segments of 16x16 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 16,
+   "bgFile": "Interface/QuestFrame/UI-TextBackground-BackdropBackground.blp",
+   "insets": {
+    "left": 3,
+    "right": 3,
+    "top": 3,
+    "bottom": 3
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "bgInset": {
+   "left": 3,
+   "right": 3,
+   "top": 3,
+   "bottom": 3
+  },
+  "notes": "Soft grey text backdrop from QuestFrame. 1.12 backdrop assembled into one nine-slice: slices 16 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 3, 'right': 3, 'top': 3, 'bottom': 3}) under the border. Edges repeat cleanly at 16 px."
+ },
+ {
+  "name": "quest-text-bg",
+  "file": "assets/sprites/vframes/quest-text-bg.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/QuestFrame/UI-TextBackground-BackdropBackground.blp",
+   "xml": "no <Backdrop> uses it in 1.12 FrameXML; insets measured"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of quest-text (tile=true). Flat colour rgba(0, 0, 0, 85): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "quest-text-filled",
+  "file": "assets/sprites/vframes/quest-text-filled.png",
+  "w": 48,
+  "h": 48,
+  "source": {
+   "path": "Interface/QuestFrame/UI-TextBackground-Backdrop.blp",
+   "xml": "no <Backdrop> uses it in 1.12 FrameXML; insets measured",
+   "layout": "edgeFile: 8 segments of 16x16 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 16,
+   "bgFile": "Interface/QuestFrame/UI-TextBackground-BackdropBackground.blp",
+   "insets": {
+    "left": 3,
+    "right": 3,
+    "top": 3,
+    "bottom": 3
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "notes": "quest-text with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "minimap-tooltip",
+  "file": "assets/sprites/vframes/minimap-tooltip.png",
+  "w": 48,
+  "h": 48,
+  "source": {
+   "path": "Interface/Minimap/TooltipBackdrop.blp",
+   "xml": "no XML: used by the client for minimap tooltips; insets measured",
+   "layout": "edgeFile: 8 segments of 16x16 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 16,
+   "bgFile": "Interface/Minimap/TooltipBackdrop-Background.blp",
+   "insets": {
+    "left": 4,
+    "right": 4,
+    "top": 4,
+    "bottom": 4
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": false,
+   "bottom": false,
+   "left": true,
+   "right": true
+  },
+  "bgInset": {
+   "left": 4,
+   "right": 4,
+   "top": 4,
+   "bottom": 4
+  },
+  "notes": "Gold-rimmed minimap tooltip. 1.12 backdrop assembled into one nine-slice: slices 16 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 4, 'right': 4, 'top': 4, 'bottom': 4}) under the border. Edges repeat cleanly at 16 px."
+ },
+ {
+  "name": "minimap-tooltip-bg",
+  "file": "assets/sprites/vframes/minimap-tooltip-bg.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Minimap/TooltipBackdrop-Background.blp",
+   "xml": "no XML: used by the client for minimap tooltips; insets measured"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of minimap-tooltip (tile=true). Flat colour rgba(0, 0, 0, 170): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "minimap-tooltip-filled",
+  "file": "assets/sprites/vframes/minimap-tooltip-filled.png",
+  "w": 48,
+  "h": 48,
+  "source": {
+   "path": "Interface/Minimap/TooltipBackdrop.blp",
+   "xml": "no XML: used by the client for minimap tooltips; insets measured",
+   "layout": "edgeFile: 8 segments of 16x16 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 16,
+   "bgFile": "Interface/Minimap/TooltipBackdrop-Background.blp",
+   "insets": {
+    "left": 4,
+    "right": 4,
+    "top": 4,
+    "bottom": 4
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": false,
+   "bottom": false,
+   "left": true,
+   "right": true
+  },
+  "notes": "minimap-tooltip with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "glue-tooltip",
+  "file": "assets/sprites/vframes/glue-tooltip.png",
+  "w": 48,
+  "h": 48,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Tooltip-Border.blp",
+   "xml": "GlueXML/CharacterSelect.xml:415",
+   "layout": "edgeFile: 8 segments of 16x16 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 16,
+   "bgFile": "Interface/Glues/Common/Glue-Tooltip-Background.blp",
+   "insets": {
+    "left": 10,
+    "right": 5,
+    "top": 4,
+    "bottom": 9
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "bgInset": {
+   "left": 10,
+   "right": 5,
+   "top": 4,
+   "bottom": 9
+  },
+  "notes": "Login-screen panel border (character select lists). 1.12 backdrop assembled into one nine-slice: slices 16 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 10, 'right': 5, 'top': 4, 'bottom': 9}) under the border. Edges repeat cleanly at 16 px."
+ },
+ {
+  "name": "glue-tooltip-bg",
+  "file": "assets/sprites/vframes/glue-tooltip-bg.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Tooltip-Background.blp",
+   "xml": "GlueXML/CharacterSelect.xml:415"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of glue-tooltip (tile=true). Flat colour rgba(0, 0, 0, 170): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "glue-tooltip-filled",
+  "file": "assets/sprites/vframes/glue-tooltip-filled.png",
+  "w": 48,
+  "h": 48,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Tooltip-Border.blp",
+   "xml": "GlueXML/CharacterSelect.xml:415",
+   "layout": "edgeFile: 8 segments of 16x16 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 16,
+   "bgFile": "Interface/Glues/Common/Glue-Tooltip-Background.blp",
+   "insets": {
+    "left": 10,
+    "right": 5,
+    "top": 4,
+    "bottom": 9
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "notes": "glue-tooltip with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "text-panel",
+  "file": "assets/sprites/vframes/text-panel.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/Glues/Common/TextPanel-Border.blp",
+   "xml": "GlueXML/CharacterCreate.xml:349",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/Tooltips/UI-Tooltip-Background.blp",
+   "insets": {
+    "left": 8,
+    "right": 4,
+    "top": 4,
+    "bottom": 8
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": false,
+   "right": false
+  },
+  "bgInset": {
+   "left": 8,
+   "right": 4,
+   "top": 4,
+   "bottom": 8
+  },
+  "notes": "Character-create text panel (grey rim with gold trim). 1.12 backdrop assembled into one nine-slice: slices 32 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 8, 'right': 4, 'top': 4, 'bottom': 8}) under the border. Edges repeat cleanly at 32 px."
+ },
+ {
+  "name": "text-panel-bg",
+  "file": "assets/sprites/vframes/text-panel-bg.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Tooltips/UI-Tooltip-Background.blp",
+   "xml": "GlueXML/CharacterCreate.xml:349"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of text-panel (tile=true). Flat colour rgba(138, 138, 138, 187): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "text-panel-filled",
+  "file": "assets/sprites/vframes/text-panel-filled.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/Glues/Common/TextPanel-Border.blp",
+   "xml": "GlueXML/CharacterCreate.xml:349",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/Tooltips/UI-Tooltip-Background.blp",
+   "insets": {
+    "left": 8,
+    "right": 4,
+    "top": 4,
+    "bottom": 8
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": false,
+   "right": false
+  },
+  "notes": "text-panel with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "party",
+  "file": "assets/sprites/vframes/party.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/CharacterFrame/UI-Party-Border.blp",
+   "xml": "FrameXML/PartyFrame.xml:297",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/CharacterFrame/UI-Party-Background.blp",
+   "insets": {
+    "left": 32,
+    "right": 32,
+    "top": 32,
+    "bottom": 32
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "bgInset": {
+   "left": 32,
+   "right": 32,
+   "top": 32,
+   "bottom": 32
+  },
+  "notes": "Rounded black party-member box. 1.12 backdrop assembled into one nine-slice: slices 32 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 32, 'right': 32, 'top': 32, 'bottom': 32}) under the border. Edges repeat cleanly at 32 px."
+ },
+ {
+  "name": "party-bg",
+  "file": "assets/sprites/vframes/party-bg.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/CharacterFrame/UI-Party-Background.blp",
+   "xml": "FrameXML/PartyFrame.xml:297"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of party (tile=true). Flat colour rgba(0, 0, 0, 255): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "tutorial",
+  "file": "assets/sprites/vframes/tutorial.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/TutorialFrame/TutorialFrameBorder.blp",
+   "xml": "GlueXML/AccountLogin.xml:509",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/TutorialFrame/TutorialFrameBackground.blp",
+   "insets": {
+    "left": 6,
+    "right": 2,
+    "top": 4,
+    "bottom": 5
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": false,
+   "right": true
+  },
+  "bgInset": {
+   "left": 6,
+   "right": 2,
+   "top": 4,
+   "bottom": 5
+  },
+  "notes": "Tutorial / login-news frame. 1.12 backdrop assembled into one nine-slice: slices 32 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 6, 'right': 2, 'top': 4, 'bottom': 5}) under the border. Edges repeat cleanly at 32 px."
+ },
+ {
+  "name": "tutorial-bg",
+  "file": "assets/sprites/vframes/tutorial-bg.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/TutorialFrame/TutorialFrameBackground.blp",
+   "xml": "GlueXML/AccountLogin.xml:509"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of tutorial (tile=true). Flat colour rgba(0, 0, 0, 153): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "tutorial-filled",
+  "file": "assets/sprites/vframes/tutorial-filled.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "path": "Interface/TutorialFrame/TutorialFrameBorder.blp",
+   "xml": "GlueXML/AccountLogin.xml:509",
+   "layout": "edgeFile: 8 segments of 32x32 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 32,
+   "bgFile": "Interface/TutorialFrame/TutorialFrameBackground.blp",
+   "insets": {
+    "left": 6,
+    "right": 2,
+    "top": 4,
+    "bottom": 5
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 32,
+   "right": 32,
+   "bottom": 32,
+   "left": 32
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": false,
+   "right": true
+  },
+  "notes": "tutorial with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "chat-frame",
+  "file": "assets/sprites/vframes/chat-frame.png",
+  "w": 64,
+  "h": 109,
+  "source": {
+   "path": "Interface/ChatFrame/ChatFrameBorder.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml:273-560",
+   "texcoords": {
+    "tl": [
+     0,
+     0.25,
+     0,
+     0.125
+    ],
+    "tr": [
+     0.75,
+     1,
+     0,
+     0.125
+    ],
+    "bl": [
+     0,
+     0.25,
+     0.7265625,
+     0.8515625
+    ],
+    "br": [
+     0.75,
+     1,
+     0.7265625,
+     0.8515625
+    ],
+    "top": [
+     0.25,
+     0.75,
+     0,
+     0.125
+    ],
+    "bottom": [
+     0.25,
+     0.75,
+     0.7265625,
+     0.8515625
+    ],
+    "left": [
+     0,
+     0.25,
+     0.125,
+     0.7265625
+    ],
+    "right": [
+     0.75,
+     1,
+     0.125,
+     0.7265625
+    ]
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 16,
+   "right": 16,
+   "bottom": 16,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "notes": "Chat frame border: the outline the game shows round a chat window while it is moved or resized (pieces are 16x16; corners from the TexCoords, rect 0,0,64,109). A normal chat window has no border, only chat-frame-bg (white, tinted black at alpha 0.25 by DEFAULT_CHATFRAME_COLOR/ALPHA, FloatingChatFrame.lua:11-12)."
+ },
+ {
+  "name": "chat-frame-bg",
+  "file": "assets/sprites/vframes/chat-frame-bg.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/ChatFrame/ChatFrameBackground.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml:233"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Chat frame background: white, the game tints it with SetVertexColor(0,0,0) and alpha 0.25 (rgba(0,0,0,.25)). Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "chat-frame-inner-border",
+  "file": "assets/sprites/vframes/chat-frame-inner-border.png",
+  "w": 64,
+  "h": 128,
+  "source": {
+   "path": "Interface/ChatFrame/ChatFrameInnerBorder.blp",
+   "xml": "not referenced by 1.12 FrameXML"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "ChatFrameInnerBorder as stored (a small atlas of rim pieces); 1.12 code never uses it, so there are no TexCoords to cut it by."
+ },
+ {
+  "name": "statusbar-border",
+  "file": "assets/sprites/vframes/statusbar-border.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/Tooltips/UI-StatusBar-Border.blp",
+   "xml": "not referenced by 1.12 FrameXML"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 5,
+   "right": 8,
+   "bottom": 5,
+   "left": 8
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Status-bar border, one 128x16 picture with rounded ends; slices measured (ends 8, rims 5). Its middle is flat: stretch or repeat both work."
+ },
+ {
+  "name": "nameplate-border",
+  "file": "assets/sprites/vframes/nameplate-border.png",
+  "w": 128,
+  "h": 32,
+  "source": {
+   "path": "Interface/Tooltips/Nameplate-Border.blp",
+   "xml": "client (nameplates)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Nameplate health-bar border with the level socket on the right, as stored."
+ },
+ {
+  "name": "dialog-header",
+  "file": "assets/sprites/vframes/dialog-header.png",
+  "w": 256,
+  "h": 64,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Header.blp",
+   "xml": "FrameXML/SoundOptionsFrame.xml:38 (256x64, anchored TOP, y +12)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Dialog title plate, whole file as the game draws it: centred on the dialog's top edge, 12 px above it. Title text sits at its middle (y about 14 from its top)."
+ },
+ {
+  "name": "dialog-header-3",
+  "file": "assets/sprites/vframes/dialog-header-3.png",
+  "w": 139,
+  "h": 40,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Header.blp",
+   "rect": [
+    58,
+    0,
+    139,
+    40
+   ]
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "notes": "The title plate cropped to its art (139x40) as a three-slice: 24 px end caps with the studs, the middle repeats (check seam on the sheet). Not a game cut: the game only draws it at one size."
+ },
+ {
+  "name": "dialog-gold-header",
+  "file": "assets/sprites/vframes/dialog-gold-header.png",
+  "w": 256,
+  "h": 64,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Gold-Header.blp",
+   "xml": "none in 1.12 FrameXML (gold twin of UI-DialogBox-Header)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Gold title plate, whole file. Draw it like dialog-header (centred, 12 px above the top edge)."
+ },
+ {
+  "name": "dialog-gold-header-3",
+  "file": "assets/sprites/vframes/dialog-gold-header-3.png",
+  "w": 139,
+  "h": 40,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Gold-Header.blp",
+   "rect": [
+    58,
+    0,
+    139,
+    40
+   ]
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "notes": "Gold title plate cropped to its art as a three-slice (24 px caps)."
+ },
+ {
+  "name": "dialog-corner",
+  "file": "assets/sprites/vframes/dialog-corner.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Corner.blp",
+   "xml": "FrameXML/LootFrame.xml:299 (32x32 at TOPRIGHT -6,-7)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Corner socket with a close-button hole, sits in the top right corner of a dialog."
+ },
+ {
+  "name": "dialog-gold-corner",
+  "file": "assets/sprites/vframes/dialog-gold-corner.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Gold-Corner.blp",
+   "xml": "none in 1.12 FrameXML (gold twin of UI-DialogBox-Corner)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Gold corner socket."
+ },
+ {
+  "name": "dialog-gold-dragon",
+  "file": "assets/sprites/vframes/dialog-gold-dragon.png",
+  "w": 128,
+  "h": 128,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Gold-Dragon.blp",
+   "xml": "FrameXML/LootFrame.xml:287 (drawn 120x120 at TOPLEFT -30,+15)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "The gold dragon that wraps the group-loot frame's left edge. The game draws this 128x128 file at 120x120; here it is native."
+ },
+ {
+  "name": "questlog",
+  "file": "assets/sprites/vframes/questlog.png",
+  "w": 351,
+  "h": 465,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "layers": [
+    {
+     "path": "Interface/QuestFrame/UI-QuestLog-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestLog-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestLog-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestLog-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    351,
+    465
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Quest log (QuestLogFrame, 384x512). Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 0, y 0)."
+ },
+ {
+  "name": "questlog-ring",
+  "file": "assets/sprites/vframes/questlog-ring.png",
+  "w": 72,
+  "h": 70,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "from": "questlog",
+   "rect": [
+    0,
+    0,
+    72,
+    70
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Portrait ring of the quest log (the book icon sits in it in game: QuestFrame/UI-QuestLog-BookIcon)."
+ },
+ {
+  "name": "questlog-title-bar",
+  "file": "assets/sprites/vframes/questlog-title-bar.png",
+  "w": 286,
+  "h": 28,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "from": "questlog",
+   "rect": [
+    66,
+    10,
+    286,
+    28
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Title bar strip with the close-button socket at its right end."
+ },
+ {
+  "name": "questlog-list",
+  "file": "assets/sprites/vframes/questlog-list.png",
+  "w": 304,
+  "h": 98,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "from": "questlog",
+   "rect": [
+    18,
+    72,
+    304,
+    98
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Black quest list area (the upper pane)."
+ },
+ {
+  "name": "questlog-divider",
+  "file": "assets/sprites/vframes/questlog-divider.png",
+  "w": 336,
+  "h": 16,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "from": "questlog",
+   "rect": [
+    14,
+    166,
+    336,
+    16
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "The bevelled divider between list and parchment."
+ },
+ {
+  "name": "questlog-parchment",
+  "file": "assets/sprites/vframes/questlog-parchment.png",
+  "w": 301,
+  "h": 258,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "from": "questlog",
+   "rect": [
+    18,
+    176,
+    301,
+    258
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "The quest log's lower parchment pane, torn right and bottom edges."
+ },
+ {
+  "name": "questlog-scroll-strip",
+  "file": "assets/sprites/vframes/questlog-scroll-strip.png",
+  "w": 32,
+  "h": 362,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "from": "questlog",
+   "rect": [
+    318,
+    72,
+    32,
+    362
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "The scrollbar channel on the right with its sockets."
+ },
+ {
+  "name": "questlog-bottom-bar",
+  "file": "assets/sprites/vframes/questlog-bottom-bar.png",
+  "w": 346,
+  "h": 38,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "from": "questlog",
+   "rect": [
+    8,
+    430,
+    346,
+    38
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Bottom button bar with three slots."
+ },
+ {
+  "name": "questlog-frame",
+  "file": "assets/sprites/vframes/questlog-frame.png",
+  "w": 351,
+  "h": 465,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:158-189",
+   "layers": [
+    {
+     "path": "Interface/QuestFrame/UI-QuestLog-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestLog-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestLog-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestLog-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    351,
+    465
+   ],
+   "cleared": [
+    [
+     18,
+     72,
+     322,
+     170
+    ],
+    [
+     18,
+     176,
+     320,
+     434
+    ]
+   ]
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 196,
+   "right": 89,
+   "bottom": 63,
+   "left": 138
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": false,
+   "left": false,
+   "right": true
+  },
+  "seam": {
+   "top": 1.79,
+   "bottom": 1.35,
+   "left": 1.96,
+   "right": 2.13
+  },
+  "fill": "questlog-list (top) and questlog-parchment (bottom), or vframes/parchment-tile",
+  "content": [
+   18,
+   72,
+   319,
+   433
+  ],
+  "notes": "Frame of questlog as a nine-slice, interior cleared to transparent (put a fill behind it). Slices t196 r89 b63 l138: the corners keep the portrait ring, title bar ends, close socket and bottom corners whole. Edge segments were picked inside the art's safe range so each wraps onto itself: seam (wrap step / typical step) top 1.79, bottom 1.35, left 1.96, right 2.13. Under about 1.6 the repeat is invisible. Use `border-image-repeat: repeat`; with CSS's centred tiling the joint between a corner and the first partial tile falls at any phase, so noisy stone may show a faint joint there. Content: quest list x 18-322 y 72-170, parchment pane x 18-319 y 178-433 (canvas px). The bottom bar's slot dividers sit in the bottom edge segment and repeat with it."
+ },
+ {
+  "name": "questlog-empty-page",
+  "file": "assets/sprites/vframes/questlog-empty-page.png",
+  "w": 302,
+  "h": 362,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml:370-420 (EmptyQuestLogFrame at TOPLEFT 19,-73)",
+   "layers": [
+    "Interface/QuestFrame/UI-QuestLog-Empty-TopLeft.blp",
+    "-TopRight",
+    "-BotLeft",
+    "-BotRight"
+   ],
+   "crop": [
+    0,
+    0,
+    302,
+    362
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "The 'no quests' overlay (cobweb list, book page). In game it sits at x 19, y 73 of the quest log."
+ },
+ {
+  "name": "questlog-empty",
+  "file": "assets/sprites/vframes/questlog-empty.png",
+  "w": 351,
+  "h": 465,
+  "source": {
+   "xml": "FrameXML/QuestLogFrame.xml",
+   "composed": "questlog + questlog-empty-page at 19,73"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Quest log in its empty state, whole window."
+ },
+ {
+  "name": "quest-greeting",
+  "file": "assets/sprites/vframes/quest-greeting.png",
+  "w": 354,
+  "h": 446,
+  "source": {
+   "xml": "FrameXML/QuestFrameTemplates.xml:3-44 (QuestFramePanelTemplate)",
+   "layers": [
+    {
+     "path": "Interface/QuestFrame/UI-QuestGreeting-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestGreeting-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestGreeting-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestGreeting-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    354,
+    446
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Quest frame as 1.12 draws it for every quest panel (greeting, detail, progress, reward): QuestFramePanelTemplate. The close-button socket and the two button holes in the bottom bar are transparent: the game puts buttons there. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 0, y 0)."
+ },
+ {
+  "name": "quest-greeting-ring",
+  "file": "assets/sprites/vframes/quest-greeting-ring.png",
+  "w": 70,
+  "h": 70,
+  "source": {
+   "xml": "FrameXML/QuestFrameTemplates.xml:3-44 (QuestFramePanelTemplate)",
+   "from": "quest-greeting",
+   "rect": [
+    0,
+    0,
+    70,
+    70
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Portrait ring (the NPC portrait sits at 7,6, 60x60)."
+ },
+ {
+  "name": "quest-greeting-title-bar",
+  "file": "assets/sprites/vframes/quest-greeting-title-bar.png",
+  "w": 286,
+  "h": 26,
+  "source": {
+   "xml": "FrameXML/QuestFrameTemplates.xml:3-44 (QuestFramePanelTemplate)",
+   "from": "quest-greeting",
+   "rect": [
+    66,
+    16,
+    286,
+    26
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Title bar with the (transparent) close socket."
+ },
+ {
+  "name": "quest-greeting-parchment",
+  "file": "assets/sprites/vframes/quest-greeting-parchment.png",
+  "w": 300,
+  "h": 336,
+  "source": {
+   "xml": "FrameXML/QuestFrameTemplates.xml:3-44 (QuestFramePanelTemplate)",
+   "from": "quest-greeting",
+   "rect": [
+    20,
+    78,
+    300,
+    336
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Quest text parchment, torn edges."
+ },
+ {
+  "name": "quest-greeting-scroll-strip",
+  "file": "assets/sprites/vframes/quest-greeting-scroll-strip.png",
+  "w": 32,
+  "h": 334,
+  "source": {
+   "xml": "FrameXML/QuestFrameTemplates.xml:3-44 (QuestFramePanelTemplate)",
+   "from": "quest-greeting",
+   "rect": [
+    318,
+    80,
+    32,
+    334
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Scrollbar channel."
+ },
+ {
+  "name": "quest-greeting-bottom-bar",
+  "file": "assets/sprites/vframes/quest-greeting-bottom-bar.png",
+  "w": 342,
+  "h": 42,
+  "source": {
+   "xml": "FrameXML/QuestFrameTemplates.xml:3-44 (QuestFramePanelTemplate)",
+   "from": "quest-greeting",
+   "rect": [
+    12,
+    408,
+    342,
+    42
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Bottom bar with two transparent button holes."
+ },
+ {
+  "name": "quest-greeting-frame",
+  "file": "assets/sprites/vframes/quest-greeting-frame.png",
+  "w": 354,
+  "h": 446,
+  "source": {
+   "xml": "FrameXML/QuestFrameTemplates.xml:3-44 (QuestFramePanelTemplate)",
+   "layers": [
+    {
+     "path": "Interface/QuestFrame/UI-QuestGreeting-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestGreeting-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestGreeting-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-QuestGreeting-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    354,
+    446
+   ],
+   "cleared": [
+    [
+     20,
+     78,
+     321,
+     414
+    ]
+   ]
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 100,
+   "right": 93,
+   "bottom": 55,
+   "left": 109
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": false,
+   "right": true
+  },
+  "seam": {
+   "top": 1.38,
+   "bottom": 2.17,
+   "left": 3.13,
+   "right": 2.48
+  },
+  "fill": "vframes/quest-greeting-parchment stretched, or a material page (vframes/page-*)",
+  "content": [
+   20,
+   80,
+   320,
+   414
+  ],
+  "notes": "Frame of quest-greeting as a nine-slice, interior cleared to transparent (put a fill behind it). Slices t100 r93 b55 l109: the corners keep the portrait ring, title bar ends, close socket and bottom corners whole. Edge segments were picked inside the art's safe range so each wraps onto itself: seam (wrap step / typical step) top 1.38, bottom 2.17, left 3.13, right 2.48. Under about 1.6 the repeat is invisible. Use `border-image-repeat: repeat`; with CSS's centred tiling the joint between a corner and the first partial tile falls at any phase, so noisy stone may show a faint joint there. Content: parchment x 20-320 y 80-414. Material pages (stone, marble, ...) go at x 21, y 75 in game."
+ },
+ {
+  "name": "quest-dialog",
+  "file": "assets/sprites/vframes/quest-dialog.png",
+  "w": 384,
+  "h": 456,
+  "source": {
+   "xml": "none: UI-Quest-TopLeft/TopRight/BotLeft/BotRight are shipped in 1.12 but no FrameXML file draws them; laid out like every 384x512 panel (256+128 by 256+256)",
+   "layers": [
+    {
+     "path": "Interface/QuestFrame/UI-Quest-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-Quest-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-Quest-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-Quest-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    384,
+    456
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Marble quest dialog (UI-Quest-*), the person's assembled quest-dialog.png. Unused by 1.12's own code. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 0, y 0)."
+ },
+ {
+  "name": "quest-dialog-ring",
+  "file": "assets/sprites/vframes/quest-dialog-ring.png",
+  "w": 70,
+  "h": 70,
+  "source": {
+   "xml": "none: UI-Quest-TopLeft/TopRight/BotLeft/BotRight are shipped in 1.12 but no FrameXML file draws them; laid out like every 384x512 panel (256+128 by 256+256)",
+   "from": "quest-dialog",
+   "rect": [
+    0,
+    0,
+    70,
+    70
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Portrait ring (silver)."
+ },
+ {
+  "name": "quest-dialog-nameplate",
+  "file": "assets/sprites/vframes/quest-dialog-nameplate.png",
+  "w": 142,
+  "h": 28,
+  "source": {
+   "xml": "none: UI-Quest-TopLeft/TopRight/BotLeft/BotRight are shipped in 1.12 but no FrameXML file draws them; laid out like every 384x512 panel (256+128 by 256+256)",
+   "from": "quest-dialog",
+   "rect": [
+    66,
+    26,
+    142,
+    28
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "NPC name plate."
+ },
+ {
+  "name": "quest-dialog-marble",
+  "file": "assets/sprites/vframes/quest-dialog-marble.png",
+  "w": 346,
+  "h": 386,
+  "source": {
+   "xml": "none: UI-Quest-TopLeft/TopRight/BotLeft/BotRight are shipped in 1.12 but no FrameXML file draws them; laid out like every 384x512 panel (256+128 by 256+256)",
+   "from": "quest-dialog",
+   "rect": [
+    30,
+    58,
+    346,
+    386
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Dark marble interior."
+ },
+ {
+  "name": "quest-dialog-frame",
+  "file": "assets/sprites/vframes/quest-dialog-frame.png",
+  "w": 384,
+  "h": 456,
+  "source": {
+   "xml": "none: UI-Quest-TopLeft/TopRight/BotLeft/BotRight are shipped in 1.12 but no FrameXML file draws them; laid out like every 384x512 panel (256+128 by 256+256)",
+   "layers": [
+    {
+     "path": "Interface/QuestFrame/UI-Quest-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-Quest-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-Quest-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/QuestFrame/UI-Quest-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    384,
+    456
+   ],
+   "cleared": [
+    [
+     30,
+     58,
+     376,
+     444
+    ]
+   ]
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 72,
+   "right": 64,
+   "bottom": 38,
+   "left": 233
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "seam": {
+   "top": 1.51,
+   "bottom": 0.31,
+   "left": 4.22,
+   "right": 8.62
+  },
+  "fill": "vframes/quest-dialog-marble",
+  "content": [
+   30,
+   58,
+   376,
+   444
+  ],
+  "notes": "Frame of quest-dialog as a nine-slice, interior cleared to transparent (put a fill behind it). Slices t72 r64 b38 l233: the corners keep the portrait ring, title bar ends, close socket and bottom corners whole. Edge segments were picked inside the art's safe range so each wraps onto itself: seam (wrap step / typical step) top 1.51, bottom 0.31, left 4.22, right 8.62. Under about 1.6 the repeat is invisible. Use `border-image-repeat: repeat`; with CSS's centred tiling the joint between a corner and the first partial tile falls at any phase, so noisy stone may show a faint joint there. Content: marble x 30-376 y 58-444."
+ },
+ {
+  "name": "spellbook",
+  "file": "assets/sprites/vframes/spellbook.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/SpellBookFrame.xml:232-262",
+   "layers": [
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    352,
+    440
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Spellbook (SpellBookFrame, 384x512). Its bottom tabs are separate (vcontrols/spellbook-tab-*). Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 0, y 0)."
+ },
+ {
+  "name": "spellbook-ring",
+  "file": "assets/sprites/vframes/spellbook-ring.png",
+  "w": 72,
+  "h": 70,
+  "source": {
+   "xml": "FrameXML/SpellBookFrame.xml:232-262",
+   "from": "spellbook",
+   "rect": [
+    0,
+    0,
+    72,
+    70
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Portrait ring (Spellbook-Icon sits at 10,8)."
+ },
+ {
+  "name": "spellbook-title-bar",
+  "file": "assets/sprites/vframes/spellbook-title-bar.png",
+  "w": 288,
+  "h": 28,
+  "source": {
+   "xml": "FrameXML/SpellBookFrame.xml:232-262",
+   "from": "spellbook",
+   "rect": [
+    66,
+    10,
+    288,
+    28
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Title bar with close socket."
+ },
+ {
+  "name": "spellbook-header",
+  "file": "assets/sprites/vframes/spellbook-header.png",
+  "w": 340,
+  "h": 42,
+  "source": {
+   "xml": "FrameXML/SpellBookFrame.xml:232-262",
+   "from": "spellbook",
+   "rect": [
+    14,
+    34,
+    340,
+    42
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Dark stone band under the title bar."
+ },
+ {
+  "name": "spellbook-parchment",
+  "file": "assets/sprites/vframes/spellbook-parchment.png",
+  "w": 323,
+  "h": 361,
+  "source": {
+   "xml": "FrameXML/SpellBookFrame.xml:232-262",
+   "from": "spellbook",
+   "rect": [
+    20,
+    72,
+    323,
+    361
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Spellbook parchment page, torn on all sides."
+ },
+ {
+  "name": "spellbook-bottom-bar",
+  "file": "assets/sprites/vframes/spellbook-bottom-bar.png",
+  "w": 346,
+  "h": 18,
+  "source": {
+   "xml": "FrameXML/SpellBookFrame.xml:232-262",
+   "from": "spellbook",
+   "rect": [
+    8,
+    426,
+    346,
+    18
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Bottom rim."
+ },
+ {
+  "name": "spellbook-frame",
+  "file": "assets/sprites/vframes/spellbook-frame.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/SpellBookFrame.xml:232-262",
+   "layers": [
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    352,
+    440
+   ],
+   "cleared": [
+    [
+     20,
+     74,
+     343,
+     431
+    ]
+   ]
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 77,
+   "right": 58,
+   "bottom": 14,
+   "left": 112
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": false,
+   "right": true
+  },
+  "seam": {
+   "top": 1.45,
+   "bottom": 0.63,
+   "left": 0.69,
+   "right": 2.99
+  },
+  "fill": "vframes/spellbook-parchment stretched, or vframes/parchment-tile",
+  "content": [
+   20,
+   74,
+   343,
+   431
+  ],
+  "notes": "Frame of spellbook as a nine-slice, interior cleared to transparent (put a fill behind it). Slices t77 r58 b14 l112: the corners keep the portrait ring, title bar ends, close socket and bottom corners whole. Edge segments were picked inside the art's safe range so each wraps onto itself: seam (wrap step / typical step) top 1.45, bottom 0.63, left 0.69, right 2.99. Under about 1.6 the repeat is invisible. Use `border-image-repeat: repeat`; with CSS's centred tiling the joint between a corner and the first partial tile falls at any phase, so noisy stone may show a faint joint there. The cleanest classic window frame: ring, title bar, close socket, plain border. Recommended for any tall panel (the sidebar)."
+ },
+ {
+  "name": "item-text",
+  "file": "assets/sprites/vframes/item-text.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml:34-77",
+   "layers": [
+    {
+     "path": "Interface/ItemTextFrame/UI-ItemText-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/UI-ItemText-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    352,
+    440
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Item text (books, letters, plaques) in its default Parchment material. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 0, y 0)."
+ },
+ {
+  "name": "item-text-parchment",
+  "file": "assets/sprites/vframes/item-text-parchment.png",
+  "w": 323,
+  "h": 361,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml:34-77",
+   "from": "item-text",
+   "rect": [
+    20,
+    72,
+    323,
+    361
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Item-text parchment page (the default material)."
+ },
+ {
+  "name": "item-text-frame",
+  "file": "assets/sprites/vframes/item-text-frame.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml:34-77",
+   "layers": [
+    {
+     "path": "Interface/ItemTextFrame/UI-ItemText-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/UI-ItemText-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/Spellbook/UI-SpellbookPanel-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    352,
+    440
+   ],
+   "cleared": [
+    [
+     20,
+     74,
+     343,
+     431
+    ]
+   ]
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 77,
+   "right": 58,
+   "bottom": 14,
+   "left": 112
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": false,
+   "right": true
+  },
+  "seam": {
+   "top": 1.45,
+   "bottom": 0.63,
+   "left": 0.69,
+   "right": 2.99
+  },
+  "fill": "vframes/item-text-parchment or a material page",
+  "content": [
+   20,
+   74,
+   343,
+   431
+  ],
+  "notes": "Frame of item-text as a nine-slice, interior cleared to transparent (put a fill behind it). Slices t77 r58 b14 l112: the corners keep the portrait ring, title bar ends, close socket and bottom corners whole. Edge segments were picked inside the art's safe range so each wraps onto itself: seam (wrap step / typical step) top 1.45, bottom 0.63, left 0.69, right 2.99. Under about 1.6 the repeat is invisible. Use `border-image-repeat: repeat`; with CSS's centred tiling the joint between a corner and the first partial tile falls at any phase, so noisy stone may show a faint joint there. "
+ },
+ {
+  "name": "page-stone",
+  "file": "assets/sprites/vframes/page-stone.png",
+  "w": 320,
+  "h": 356,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml:80-120 (ItemTextMaterial*, 256+64 by 256+128 at 21,-75), ItemTextFrame.lua:66-69",
+   "layers": [
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Stone-TopLeft.blp",
+     "at": [
+      21,
+      75
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Stone-TopRight.blp",
+     "at": [
+      277,
+      75
+     ],
+     "size": [
+      64,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Stone-BotLeft.blp",
+     "at": [
+      21,
+      331
+     ],
+     "size": [
+      256,
+      128
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Stone-BotRight.blp",
+     "at": [
+      277,
+      331
+     ],
+     "size": [
+      64,
+      128
+     ]
+    }
+   ],
+   "crop": [
+    21,
+    75,
+    341,
+    431
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "The stone item-text page, whole (320x356). The game lays it over the parchment at x 21, y 75. Also used by quest frames of that material (QuestFrame.lua:591, drawn there at 239+64 by 241+128)."
+ },
+ {
+  "name": "item-text-stone",
+  "file": "assets/sprites/vframes/item-text-stone.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml",
+   "composed": "item-text + page-stone at 21,75"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Item text window in the stone material, whole."
+ },
+ {
+  "name": "page-marble",
+  "file": "assets/sprites/vframes/page-marble.png",
+  "w": 320,
+  "h": 358,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml:80-120 (ItemTextMaterial*, 256+64 by 256+128 at 21,-75), ItemTextFrame.lua:66-69",
+   "layers": [
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Marble-TopLeft.blp",
+     "at": [
+      21,
+      75
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Marble-TopRight.blp",
+     "at": [
+      277,
+      75
+     ],
+     "size": [
+      64,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Marble-BotLeft.blp",
+     "at": [
+      21,
+      331
+     ],
+     "size": [
+      256,
+      128
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Marble-BotRight.blp",
+     "at": [
+      277,
+      331
+     ],
+     "size": [
+      64,
+      128
+     ]
+    }
+   ],
+   "crop": [
+    21,
+    75,
+    341,
+    433
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "The marble item-text page, whole (320x358). The game lays it over the parchment at x 21, y 75. Also used by quest frames of that material (QuestFrame.lua:591, drawn there at 239+64 by 241+128)."
+ },
+ {
+  "name": "item-text-marble",
+  "file": "assets/sprites/vframes/item-text-marble.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml",
+   "composed": "item-text + page-marble at 21,75"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Item text window in the marble material, whole."
+ },
+ {
+  "name": "page-bronze",
+  "file": "assets/sprites/vframes/page-bronze.png",
+  "w": 320,
+  "h": 356,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml:80-120 (ItemTextMaterial*, 256+64 by 256+128 at 21,-75), ItemTextFrame.lua:66-69",
+   "layers": [
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Bronze-TopLeft.blp",
+     "at": [
+      21,
+      75
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Bronze-TopRight.blp",
+     "at": [
+      277,
+      75
+     ],
+     "size": [
+      64,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Bronze-BotLeft.blp",
+     "at": [
+      21,
+      331
+     ],
+     "size": [
+      256,
+      128
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Bronze-BotRight.blp",
+     "at": [
+      277,
+      331
+     ],
+     "size": [
+      64,
+      128
+     ]
+    }
+   ],
+   "crop": [
+    21,
+    75,
+    341,
+    431
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "The bronze item-text page, whole (320x356). The game lays it over the parchment at x 21, y 75. Also used by quest frames of that material (QuestFrame.lua:591, drawn there at 239+64 by 241+128)."
+ },
+ {
+  "name": "item-text-bronze",
+  "file": "assets/sprites/vframes/item-text-bronze.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml",
+   "composed": "item-text + page-bronze at 21,75"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Item text window in the bronze material, whole."
+ },
+ {
+  "name": "page-silver",
+  "file": "assets/sprites/vframes/page-silver.png",
+  "w": 320,
+  "h": 356,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml:80-120 (ItemTextMaterial*, 256+64 by 256+128 at 21,-75), ItemTextFrame.lua:66-69",
+   "layers": [
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Silver-TopLeft.blp",
+     "at": [
+      21,
+      75
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Silver-TopRight.blp",
+     "at": [
+      277,
+      75
+     ],
+     "size": [
+      64,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Silver-BotLeft.blp",
+     "at": [
+      21,
+      331
+     ],
+     "size": [
+      256,
+      128
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Silver-BotRight.blp",
+     "at": [
+      277,
+      331
+     ],
+     "size": [
+      64,
+      128
+     ]
+    }
+   ],
+   "crop": [
+    21,
+    75,
+    341,
+    431
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "The silver item-text page, whole (320x356). The game lays it over the parchment at x 21, y 75. Also used by quest frames of that material (QuestFrame.lua:591, drawn there at 239+64 by 241+128)."
+ },
+ {
+  "name": "item-text-silver",
+  "file": "assets/sprites/vframes/item-text-silver.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml",
+   "composed": "item-text + page-silver at 21,75"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Item text window in the silver material, whole."
+ },
+ {
+  "name": "page-valentine",
+  "file": "assets/sprites/vframes/page-valentine.png",
+  "w": 320,
+  "h": 358,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml:80-120 (ItemTextMaterial*, 256+64 by 256+128 at 21,-75), ItemTextFrame.lua:66-69",
+   "layers": [
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Valentine-TopLeft.blp",
+     "at": [
+      21,
+      75
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Valentine-TopRight.blp",
+     "at": [
+      277,
+      75
+     ],
+     "size": [
+      64,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Valentine-BotLeft.blp",
+     "at": [
+      21,
+      331
+     ],
+     "size": [
+      256,
+      128
+     ]
+    },
+    {
+     "path": "Interface/ItemTextFrame/ItemText-Valentine-BotRight.blp",
+     "at": [
+      277,
+      331
+     ],
+     "size": [
+      64,
+      128
+     ]
+    }
+   ],
+   "crop": [
+    21,
+    75,
+    341,
+    433
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "The valentine item-text page, whole (320x358). The game lays it over the parchment at x 21, y 75. Also used by quest frames of that material (QuestFrame.lua:591, drawn there at 239+64 by 241+128)."
+ },
+ {
+  "name": "item-text-valentine",
+  "file": "assets/sprites/vframes/item-text-valentine.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/ItemTextFrame.xml",
+   "composed": "item-text + page-valentine at 21,75"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Item text window in the valentine material, whole."
+ },
+ {
+  "name": "character",
+  "file": "assets/sprites/vframes/character.png",
+  "w": 352,
+  "h": 440,
+  "source": {
+   "xml": "FrameXML/PaperDollFrame.xml:130-170",
+   "layers": [
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-CharacterTab-L1.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-CharacterTab-R1.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-CharacterTab-BottomLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-CharacterTab-BottomRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    352,
+    440
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Character sheet (PaperDollFrame): equipment slot columns, weapon slots, model area. No clean nine-slice: the slot grid and the weapon row are fixed; use vframes/spellbook-frame and these parts. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 0, y 0)."
+ },
+ {
+  "name": "character-ring",
+  "file": "assets/sprites/vframes/character-ring.png",
+  "w": 72,
+  "h": 70,
+  "source": {
+   "xml": "FrameXML/PaperDollFrame.xml:130-170",
+   "from": "character",
+   "rect": [
+    0,
+    0,
+    72,
+    70
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Portrait ring."
+ },
+ {
+  "name": "character-title-bar",
+  "file": "assets/sprites/vframes/character-title-bar.png",
+  "w": 288,
+  "h": 28,
+  "source": {
+   "xml": "FrameXML/PaperDollFrame.xml:130-170",
+   "from": "character",
+   "rect": [
+    66,
+    10,
+    288,
+    28
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Title bar with close socket."
+ },
+ {
+  "name": "character-slots-left",
+  "file": "assets/sprites/vframes/character-slots-left.png",
+  "w": 50,
+  "h": 340,
+  "source": {
+   "xml": "FrameXML/PaperDollFrame.xml:130-170",
+   "from": "character",
+   "rect": [
+    16,
+    70,
+    50,
+    340
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Left equipment slot column (8 sockets)."
+ },
+ {
+  "name": "character-slots-right",
+  "file": "assets/sprites/vframes/character-slots-right.png",
+  "w": 52,
+  "h": 340,
+  "source": {
+   "xml": "FrameXML/PaperDollFrame.xml:130-170",
+   "from": "character",
+   "rect": [
+    300,
+    70,
+    52,
+    340
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Right equipment slot column."
+ },
+ {
+  "name": "character-model",
+  "file": "assets/sprites/vframes/character-model.png",
+  "w": 238,
+  "h": 308,
+  "source": {
+   "xml": "FrameXML/PaperDollFrame.xml:130-170",
+   "from": "character",
+   "rect": [
+    64,
+    72,
+    238,
+    308
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Black model area between the slot columns."
+ },
+ {
+  "name": "character-weapons",
+  "file": "assets/sprites/vframes/character-weapons.png",
+  "w": 88,
+  "h": 54,
+  "source": {
+   "xml": "FrameXML/PaperDollFrame.xml:130-170",
+   "from": "character",
+   "rect": [
+    144,
+    376,
+    88,
+    54
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Weapon slot row (3 sockets)."
+ },
+ {
+  "name": "character-stat-top",
+  "file": "assets/sprites/vframes/character-stat-top.png",
+  "w": 115,
+  "h": 16,
+  "source": {
+   "path": "Interface/PaperDollInfoFrame/UI-Character-StatBackground.blp",
+   "xml": "FrameXML/PaperDollFrame.xml:287-320",
+   "texcoords": [
+    0,
+    0.8984375,
+    0,
+    0.125
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Stat box background, top piece (the middle is stretched vertically in game)."
+ },
+ {
+  "name": "character-stat-middle",
+  "file": "assets/sprites/vframes/character-stat-middle.png",
+  "w": 115,
+  "h": 9,
+  "source": {
+   "path": "Interface/PaperDollInfoFrame/UI-Character-StatBackground.blp",
+   "xml": "FrameXML/PaperDollFrame.xml:287-320",
+   "texcoords": [
+    0,
+    0.8984375,
+    0.125,
+    0.1953125
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Stat box background, middle piece (the middle is stretched vertically in game)."
+ },
+ {
+  "name": "character-stat-bottom",
+  "file": "assets/sprites/vframes/character-stat-bottom.png",
+  "w": 115,
+  "h": 16,
+  "source": {
+   "path": "Interface/PaperDollInfoFrame/UI-Character-StatBackground.blp",
+   "xml": "FrameXML/PaperDollFrame.xml:287-320",
+   "texcoords": [
+    0,
+    0.8984375,
+    0.484375,
+    0.609375
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Stat box background, bottom piece (the middle is stretched vertically in game)."
+ },
+ {
+  "name": "character-general",
+  "file": "assets/sprites/vframes/character-general.png",
+  "w": 348,
+  "h": 437,
+  "source": {
+   "xml": "FrameXML/FriendsFrame.xml:536 / PaperDollInfoFrame",
+   "layers": [
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-BottomLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-BottomRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    2,
+    2,
+    348,
+    437
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Character-frame family window (UI-Character-General). Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 2, y 2)."
+ },
+ {
+  "name": "character-honor",
+  "file": "assets/sprites/vframes/character-honor.png",
+  "w": 322,
+  "h": 363,
+  "source": {
+   "xml": "FrameXML/FriendsFrame.xml:536 / PaperDollInfoFrame",
+   "layers": [
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-Honor-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-Honor-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-Honor-BottomLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      128
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-Honor-BottomRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      128
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    322,
+    363
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Character-frame family window (UI-Character-Honor). Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 0, y 0)."
+ },
+ {
+  "name": "options",
+  "file": "assets/sprites/vframes/options.png",
+  "w": 1024,
+  "h": 768,
+  "source": {
+   "xml": "FrameXML/UIOptionsFrame.xml:23-70 (four pieces round CENTER, y -128)",
+   "layers": [
+    {
+     "path": "Interface/OptionsFrame/UIOptionsFrame-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "path": "Interface/OptionsFrame/UIOptionsFrame-TopRight.blp",
+     "at": [
+      512,
+      0
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "path": "Interface/OptionsFrame/UIOptionsFrame-BottomLeft.blp",
+     "at": [
+      0,
+      512
+     ],
+     "size": [
+      512,
+      256
+     ]
+    },
+    {
+     "path": "Interface/OptionsFrame/UIOptionsFrame-BottomRight.blp",
+     "at": [
+      512,
+      512
+     ],
+     "size": [
+      512,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Interface options frame (UIOptionsFrame), 1024x768, a full screen at 1x. Whole window at native size, cropped to its visible bounds (canvas 1024x768 from x 0, y 0)."
+ },
+ {
+  "name": "options-title-bar",
+  "file": "assets/sprites/vframes/options-title-bar.png",
+  "w": 1024,
+  "h": 24,
+  "source": {
+   "xml": "FrameXML/UIOptionsFrame.xml:23-70 (four pieces round CENTER, y -128)",
+   "from": "options",
+   "rect": [
+    0,
+    0,
+    1024,
+    24
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Title bar across the top."
+ },
+ {
+  "name": "options-header",
+  "file": "assets/sprites/vframes/options-header.png",
+  "w": 1024,
+  "h": 48,
+  "source": {
+   "xml": "FrameXML/UIOptionsFrame.xml:23-70 (four pieces round CENTER, y -128)",
+   "from": "options",
+   "rect": [
+    0,
+    22,
+    1024,
+    48
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Header band with the scroll ornaments at both ends."
+ },
+ {
+  "name": "options-bottom-bar",
+  "file": "assets/sprites/vframes/options-bottom-bar.png",
+  "w": 1024,
+  "h": 34,
+  "source": {
+   "xml": "FrameXML/UIOptionsFrame.xml:23-70 (four pieces round CENTER, y -128)",
+   "from": "options",
+   "rect": [
+    0,
+    734,
+    1024,
+    34
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Bottom band."
+ },
+ {
+  "name": "options-frame",
+  "file": "assets/sprites/vframes/options-frame.png",
+  "w": 1024,
+  "h": 768,
+  "source": {
+   "xml": "FrameXML/UIOptionsFrame.xml:23-70 (four pieces round CENTER, y -128)",
+   "layers": [
+    {
+     "path": "Interface/OptionsFrame/UIOptionsFrame-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "path": "Interface/OptionsFrame/UIOptionsFrame-TopRight.blp",
+     "at": [
+      512,
+      0
+     ],
+     "size": [
+      512,
+      512
+     ]
+    },
+    {
+     "path": "Interface/OptionsFrame/UIOptionsFrame-BottomLeft.blp",
+     "at": [
+      0,
+      512
+     ],
+     "size": [
+      512,
+      256
+     ]
+    },
+    {
+     "path": "Interface/OptionsFrame/UIOptionsFrame-BottomRight.blp",
+     "at": [
+      512,
+      512
+     ],
+     "size": [
+      512,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ],
+   "cleared": [
+    [
+     12,
+     68,
+     1012,
+     736
+    ]
+   ]
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 76,
+   "right": 176,
+   "bottom": 35,
+   "left": 125
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": false,
+   "bottom": false,
+   "left": true,
+   "right": true
+  },
+  "seam": {
+   "top": 1.01,
+   "bottom": 1.12,
+   "left": 3.16,
+   "right": 2.84
+  },
+  "fill": "vframes/parchment-page-large (stretched) or vframes/parchment-tile",
+  "content": [
+   12,
+   68,
+   1012,
+   736
+  ],
+  "notes": "Frame of options as a nine-slice, interior cleared to transparent (put a fill behind it). Slices t76 r176 b35 l125: the corners keep the portrait ring, title bar ends, close socket and bottom corners whole. Edge segments were picked inside the art's safe range so each wraps onto itself: seam (wrap step / typical step) top 1.01, bottom 1.12, left 3.16, right 2.84. Under about 1.6 the repeat is invisible. Use `border-image-repeat: repeat`; with CSS's centred tiling the joint between a corner and the first partial tile falls at any phase, so noisy stone may show a faint joint there. "
+ },
+ {
+  "name": "parchment-page-large",
+  "file": "assets/sprites/vframes/parchment-page-large.png",
+  "w": 1000,
+  "h": 668,
+  "source": {
+   "path": "Interface/OptionsFrame/UIOptionsFrame-*.blp",
+   "xml": "FrameXML/UIOptionsFrame.xml:23-70",
+   "rect": [
+    12,
+    68,
+    1000,
+    668
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "The largest clean parchment in 1.12: the options frame's page, 1000x668, torn edges, gold corner ornaments top left and bottom right. Stretch it (T3)."
+ },
+ {
+  "name": "friends",
+  "file": "assets/sprites/vframes/friends.png",
+  "w": 348,
+  "h": 437,
+  "source": {
+   "xml": "FrameXML/FriendsFrame.xml:536-580",
+   "layers": [
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/FriendsFrame/UI-FriendsFrame-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/FriendsFrame/UI-FriendsFrame-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    2,
+    2,
+    348,
+    437
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Friends list. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 2, y 2)."
+ },
+ {
+  "name": "open-mail",
+  "file": "assets/sprites/vframes/open-mail.png",
+  "w": 348,
+  "h": 439,
+  "source": {
+   "xml": "FrameXML/MailFrame.xml:1333-1364",
+   "layers": [
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/MailFrame/UI-OpenMail-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    2,
+    2,
+    348,
+    439
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Open mail (the inbox frame is the item-text frame). Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 2, y 2)."
+ },
+ {
+  "name": "merchant",
+  "file": "assets/sprites/vframes/merchant.png",
+  "w": 350,
+  "h": 454,
+  "source": {
+   "xml": "FrameXML/MerchantFrame.xml:146-176",
+   "layers": [
+    {
+     "path": "Interface/MerchantFrame/UI-Merchant-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/MerchantFrame/UI-Merchant-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/MerchantFrame/UI-Merchant-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/MerchantFrame/UI-Merchant-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    350,
+    454
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Merchant. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 0, y 0)."
+ },
+ {
+  "name": "trainer",
+  "file": "assets/sprites/vframes/trainer.png",
+  "w": 348,
+  "h": 439,
+  "source": {
+   "xml": "AddOns/Blizzard_TrainerUI/Blizzard_TrainerUI.xml:34-64",
+   "layers": [
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    2,
+    2,
+    348,
+    439
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Class trainer. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 2, y 2)."
+ },
+ {
+  "name": "talents",
+  "file": "assets/sprites/vframes/talents.png",
+  "w": 348,
+  "h": 439,
+  "source": {
+   "xml": "AddOns/Blizzard_TalentUI/Blizzard_TalentUI.xml:35-80 (offset 2,-1 dropped)",
+   "layers": [
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/TalentFrame/UI-TalentFrame-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/TalentFrame/UI-TalentFrame-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    2,
+    2,
+    348,
+    439
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Talents (without the class background). Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 2, y 2)."
+ },
+ {
+  "name": "tradeskill",
+  "file": "assets/sprites/vframes/tradeskill.png",
+  "w": 348,
+  "h": 439,
+  "source": {
+   "xml": "AddOns/Blizzard_TradeSkillUI/Blizzard_TradeSkillUI.xml:66-96",
+   "layers": [
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/TradeSkillFrame/UI-TradeSkill-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/ClassTrainerFrame/UI-ClassTrainer-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    2,
+    2,
+    348,
+    439
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Trade skill. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 2, y 2)."
+ },
+ {
+  "name": "macro",
+  "file": "assets/sprites/vframes/macro.png",
+  "w": 348,
+  "h": 437,
+  "source": {
+   "xml": "AddOns/Blizzard_MacroUI/Blizzard_MacroUI.xml:103-133",
+   "layers": [
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/PaperDollInfoFrame/UI-Character-General-TopRight.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/MacroFrame/MacroFrame-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/MacroFrame/MacroFrame-BotRight.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    2,
+    2,
+    348,
+    437
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Macro window. Whole window at native size, cropped to its visible bounds (canvas 384x512 from x 2, y 2)."
+ },
+ {
+  "name": "bank",
+  "file": "assets/sprites/vframes/bank.png",
+  "w": 350,
+  "h": 423,
+  "source": {
+   "xml": "FrameXML/BankFrame.xml:107",
+   "layers": [
+    {
+     "path": "Interface/BankFrame/UI-BankFrame.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      512,
+      512
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    1,
+    350,
+    423
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Bank (one 512x512 texture). Whole window at native size, cropped to its visible bounds (canvas 512x512 from x 0, y 1)."
+ },
+ {
+  "name": "help",
+  "file": "assets/sprites/vframes/help.png",
+  "w": 598,
+  "h": 502,
+  "source": {
+   "xml": "FrameXML/HelpFrame.xml:143-198",
+   "layers": [
+    {
+     "path": "Interface/HelpFrame/HelpFrame-TopLeft.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/HelpFrame/HelpFrame-Top.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/HelpFrame/HelpFrame-TopRight.blp",
+     "at": [
+      512,
+      0
+     ],
+     "size": [
+      128,
+      256
+     ]
+    },
+    {
+     "path": "Interface/HelpFrame/HelpFrame-BotLeft.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/HelpFrame/HelpFrame-Bottom.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/HelpFrame/HelpFrame-BotRight.blp",
+     "at": [
+      512,
+      256
+     ],
+     "size": [
+      128,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    1,
+    1,
+    598,
+    502
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Help (GM) window, 640 wide. Whole window at native size, cropped to its visible bounds (canvas 640x512 from x 1, y 1)."
+ },
+ {
+  "name": "world-map-frame",
+  "file": "assets/sprites/vframes/world-map-frame.png",
+  "w": 1024,
+  "h": 768,
+  "source": {
+   "xml": "FrameXML/WorldMapFrame.xml:19-160 (12 tiles round CENTER)",
+   "layers": [
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Top1.blp",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Top2.blp",
+     "at": [
+      256,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Top3.blp",
+     "at": [
+      512,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Top4.blp",
+     "at": [
+      768,
+      0
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Middle1.blp",
+     "at": [
+      0,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Middle2.blp",
+     "at": [
+      256,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Middle3.blp",
+     "at": [
+      512,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Middle4.blp",
+     "at": [
+      768,
+      256
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Bottom1.blp",
+     "at": [
+      0,
+      512
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Bottom2.blp",
+     "at": [
+      256,
+      512
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Bottom3.blp",
+     "at": [
+      512,
+      512
+     ],
+     "size": [
+      256,
+      256
+     ]
+    },
+    {
+     "path": "Interface/WorldMap/UI-WorldMap-Bottom4.blp",
+     "at": [
+      768,
+      512
+     ],
+     "size": [
+      256,
+      256
+     ]
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    1024,
+    768
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "World map border (the map itself is not part of it). Whole window at native size, cropped to its visible bounds (canvas 1024x768 from x 0, y 0)."
+ },
+ {
+  "name": "parchment-tile",
+  "file": "assets/sprites/vframes/parchment-tile.png",
+  "w": 128,
+  "h": 128,
+  "source": {
+   "from": "vframes/parchment-page-large",
+   "rect": [
+    168,
+    264,
+    128,
+    128
+   ],
+   "path": "Interface/OptionsFrame/UIOptionsFrame-*.blp"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Parchment tile: the crop of the options-frame parchment that wraps best (searched, pixels untouched). Brightness drift across it: 0.1 horizontally, 0.2 vertically (0-255). Seam check (wrap step / typical step) x=1.62, y=1.62: visible seam when tiled. Judged by eye on the contact sheet: seamless."
+ },
+ {
+  "name": "parchment-tile-small",
+  "file": "assets/sprites/vframes/parchment-tile-small.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "from": "vframes/spellbook-parchment",
+   "rect": [
+    202,
+    156,
+    96,
+    96
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "seamless": false,
+  "notes": "Smaller parchment tile from the spellbook page (warmer, a little more contrast). Brightness drift 0.0 / -0.1. Seam check (wrap step / typical step) x=2.02, y=1.57: visible seam when tiled. Judged by eye on the contact sheet: not seamless."
+ },
+ {
+  "name": "stone-tile",
+  "file": "assets/sprites/vframes/stone-tile.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "from": "vframes/page-stone",
+   "rect": [
+    32,
+    76,
+    96,
+    96
+   ]
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Stone tile: best-wrapping crop of the stone item-text page. Brightness drift 0.2 / 0.3. Seam check (wrap step / typical step) x=1.67, y=1.74: visible seam when tiled. Judged by eye on the contact sheet: seamless."
+ },
+ {
+  "name": "marble-tile",
+  "file": "assets/sprites/vframes/marble-tile.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "from": "vframes/page-marble",
+   "rect": [
+    176,
+    212,
+    96,
+    96
+   ]
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Marble tile: best-wrapping crop of the marble item-text page. Brightness drift -2.3 / -0.5. Seam check (wrap step / typical step) x=2.05, y=2.07: visible seam when tiled. Judged by eye on the contact sheet: seamless."
+ },
+ {
+  "name": "bronze-tile",
+  "file": "assets/sprites/vframes/bronze-tile.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "from": "vframes/page-bronze",
+   "rect": [
+    52,
+    176,
+    96,
+    96
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "seamless": false,
+  "notes": "Bronze tile: best-wrapping crop of the bronze item-text page. Brightness drift 1.0 / 0.9. Seam check (wrap step / typical step) x=4.56, y=2.13: visible seam when tiled. Judged by eye on the contact sheet: not seamless."
+ },
+ {
+  "name": "silver-tile",
+  "file": "assets/sprites/vframes/silver-tile.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "from": "vframes/page-silver",
+   "rect": [
+    56,
+    200,
+    96,
+    96
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "seamless": false,
+  "notes": "Silver tile: best-wrapping crop of the silver item-text page. Brightness drift -0.6 / 3.1. Seam check (wrap step / typical step) x=3.34, y=2.78: visible seam when tiled. Judged by eye on the contact sheet: not seamless."
+ },
+ {
+  "name": "dark-tile",
+  "file": "assets/sprites/vframes/dark-tile.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "from": "vframes/questlog-list",
+   "rect": [
+    170,
+    26,
+    64,
+    64
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "seamless": false,
+  "notes": "Dark stone from the quest log's list pane. Best-wrapping crop. Brightness drift 4.5 / -0.6. Seam check (wrap step / typical step) x=2.55, y=3.05: visible seam when tiled. Judged by eye on the contact sheet: not seamless."
+ },
+ {
+  "name": "char-dark-tile",
+  "file": "assets/sprites/vframes/char-dark-tile.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "from": "vframes/character-model",
+   "rect": [
+    98,
+    118,
+    64,
+    64
+   ]
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Dark stone from the character sheet's model area. Best-wrapping crop. Brightness drift -1.0 / -1.3. Seam check (wrap step / typical step) x=2.07, y=2.31: visible seam when tiled. Judged by eye on the contact sheet: seamless."
+ },
+ {
+  "name": "marble-dark-tile",
+  "file": "assets/sprites/vframes/marble-dark-tile.png",
+  "w": 96,
+  "h": 96,
+  "source": {
+   "from": "vframes/quest-dialog-marble",
+   "rect": [
+    178,
+    218,
+    96,
+    96
+   ]
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Dark marble from the UI-Quest dialog. Best-wrapping crop. Brightness drift -0.5 / 0.1. Seam check (wrap step / typical step) x=1.86, y=1.7: visible seam when tiled. Judged by eye on the contact sheet: seamless."
+ },
+ {
+  "name": "stationery-plain",
+  "file": "assets/sprites/vframes/stationery-plain.png",
+  "w": 306,
+  "h": 256,
+  "source": {
+   "path": [
+    "Interface/Stationery/StationeryTest1.blp",
+    "Interface/Stationery/StationeryTest2.blp"
+   ],
+   "xml": "FrameXML/MailFrame.xml:557-575 (StationeryBackgroundLeft/Right, side by side)",
+   "crop": [
+    0,
+    0,
+    306,
+    256
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "Mail stationery StationeryTest: the two halves side by side, cropped to the art."
+ },
+ {
+  "name": "stationery-orgrimmar",
+  "file": "assets/sprites/vframes/stationery-orgrimmar.png",
+  "w": 306,
+  "h": 256,
+  "source": {
+   "path": [
+    "Interface/Stationery/Stationery_OG1.blp",
+    "Interface/Stationery/Stationery_OG2.blp"
+   ],
+   "xml": "FrameXML/MailFrame.xml:557-575 (StationeryBackgroundLeft/Right, side by side)",
+   "crop": [
+    0,
+    0,
+    306,
+    256
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "Mail stationery Stationery_OG: the two halves side by side, cropped to the art."
+ },
+ {
+  "name": "stationery-thunderbluff",
+  "file": "assets/sprites/vframes/stationery-thunderbluff.png",
+  "w": 306,
+  "h": 256,
+  "source": {
+   "path": [
+    "Interface/Stationery/Stationery_TB1.blp",
+    "Interface/Stationery/Stationery_TB2.blp"
+   ],
+   "xml": "FrameXML/MailFrame.xml:557-575 (StationeryBackgroundLeft/Right, side by side)",
+   "crop": [
+    0,
+    0,
+    306,
+    256
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "Mail stationery Stationery_TB: the two halves side by side, cropped to the art."
+ },
+ {
+  "name": "stationery-undercity",
+  "file": "assets/sprites/vframes/stationery-undercity.png",
+  "w": 306,
+  "h": 256,
+  "source": {
+   "path": [
+    "Interface/Stationery/Stationery_UC1.blp",
+    "Interface/Stationery/Stationery_UC2.blp"
+   ],
+   "xml": "FrameXML/MailFrame.xml:557-575 (StationeryBackgroundLeft/Right, side by side)",
+   "crop": [
+    0,
+    0,
+    306,
+    256
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "Mail stationery Stationery_UC: the two halves side by side, cropped to the art."
+ },
+ {
+  "name": "stationery-valentine",
+  "file": "assets/sprites/vframes/stationery-valentine.png",
+  "w": 306,
+  "h": 256,
+  "source": {
+   "path": [
+    "Interface/Stationery/Stationery_Val1.blp",
+    "Interface/Stationery/Stationery_Val2.blp"
+   ],
+   "xml": "FrameXML/MailFrame.xml:557-575 (StationeryBackgroundLeft/Right, side by side)",
+   "crop": [
+    0,
+    0,
+    306,
+    256
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "Mail stationery Stationery_Val: the two halves side by side, cropped to the art."
+ },
+ {
+  "name": "stationery-auction",
+  "file": "assets/sprites/vframes/stationery-auction.png",
+  "w": 306,
+  "h": 256,
+  "source": {
+   "path": [
+    "Interface/Stationery/AuctionStationery1.blp",
+    "Interface/Stationery/AuctionStationery2.blp"
+   ],
+   "xml": "FrameXML/MailFrame.xml:557-575 (StationeryBackgroundLeft/Right, side by side)",
+   "crop": [
+    0,
+    0,
+    306,
+    256
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "Mail stationery AuctionStationery: the two halves side by side, cropped to the art."
+ },
+ {
+  "name": "stationery-gm",
+  "file": "assets/sprites/vframes/stationery-gm.png",
+  "w": 306,
+  "h": 256,
+  "source": {
+   "path": [
+    "Interface/Stationery/GMStationery1.blp",
+    "Interface/Stationery/GMStationery2.blp"
+   ],
+   "xml": "FrameXML/MailFrame.xml:557-575 (StationeryBackgroundLeft/Right, side by side)",
+   "crop": [
+    0,
+    0,
+    306,
+    256
+   ]
+  },
+  "kind": "surface",
+  "scale": 1,
+  "notes": "Mail stationery GMStationery: the two halves side by side, cropped to the art."
+ },
+ {
+  "name": "spell-slot-bg",
+  "file": "assets/sprites/vframes/spell-slot-bg.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Spellbook/UI-Spellbook-SpellBackground.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:80"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Spell button socket background (64x64 drawn at -3,3 of a 37x37 button)."
+ }
+]

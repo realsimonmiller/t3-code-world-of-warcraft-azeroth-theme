@@ -1,0 +1,2684 @@
+[
+ {
+  "name": "slider-border",
+  "file": "assets/sprites/vcontrols/slider-border.png",
+  "w": 24,
+  "h": 24,
+  "source": {
+   "path": "Interface/Buttons/UI-SliderBar-Border.blp",
+   "xml": "FrameXML/OptionsFrameTemplates.xml:74 (OptionsSliderTemplate)",
+   "layout": "edgeFile: 8 segments of 8x8 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 8,
+   "bgFile": "Interface/Buttons/UI-SliderBar-Background.blp",
+   "insets": {
+    "left": 3,
+    "right": 3,
+    "top": 6,
+    "bottom": 6
+   }
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 8,
+   "right": 8,
+   "bottom": 8,
+   "left": 8
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "bgInset": {
+   "left": 3,
+   "right": 3,
+   "top": 6,
+   "bottom": 6
+  },
+  "notes": "Slider track border. 1.12 backdrop assembled into one nine-slice: slices 8 on every side (= the edge file's segment size). Centre transparent; the game tiles the background inside the insets ({'left': 3, 'right': 3, 'top': 6, 'bottom': 6}) under the border. Edges repeat cleanly at 8 px."
+ },
+ {
+  "name": "slider-border-bg",
+  "file": "assets/sprites/vcontrols/slider-border-bg.png",
+  "w": 8,
+  "h": 8,
+  "source": {
+   "path": "Interface/Buttons/UI-SliderBar-Background.blp",
+   "xml": "FrameXML/OptionsFrameTemplates.xml:74 (OptionsSliderTemplate)"
+  },
+  "kind": "tile",
+  "scale": 1,
+  "seamless": true,
+  "notes": "Background tile of slider-border (tile=true). Flat colour rgba(0, 0, 0, 136): a CSS colour does the same job. Seam check (wrap step / typical step) x=1.0, y=1.0: tiles seamlessly."
+ },
+ {
+  "name": "slider-border-filled",
+  "file": "assets/sprites/vcontrols/slider-border-filled.png",
+  "w": 24,
+  "h": 24,
+  "source": {
+   "path": "Interface/Buttons/UI-SliderBar-Border.blp",
+   "xml": "FrameXML/OptionsFrameTemplates.xml:74 (OptionsSliderTemplate)",
+   "layout": "edgeFile: 8 segments of 8x8 (L, R, T, B, TL, TR, BL, BR); T and B rotated 90 degrees clockwise",
+   "edgeSize": 8,
+   "bgFile": "Interface/Buttons/UI-SliderBar-Background.blp",
+   "insets": {
+    "left": 3,
+    "right": 3,
+    "top": 6,
+    "bottom": 6
+   },
+   "composed": "background tile under the border inside the insets"
+  },
+  "kind": "nineslice",
+  "slice": {
+   "top": 8,
+   "right": 8,
+   "bottom": 8,
+   "left": 8
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "stretchable": {
+   "top": true,
+   "bottom": true,
+   "left": true,
+   "right": true
+  },
+  "notes": "slider-border with its background already under it inside the insets, as the game draws it. Use with `border-image \u2026 fill`."
+ },
+ {
+  "name": "red-button-up",
+  "file": "assets/sprites/vcontrols/red-button-up.png",
+  "w": 80,
+  "h": 22,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-Button-Up.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:3-17 and UIPanelButtonTemplate2 :28-75",
+   "texcoords": [
+    0,
+    0.625,
+    0,
+    0.6875
+   ],
+   "slices_from": "UIPanelButtonTemplate2 Left 0-0.09375, Right 0.53125-0.625"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Red panel button, up (80x22, the game's default button height is 22). Three-slice: caps 12 and 12; middle 56 px, flat enough to stretch (flatness 0.86, wrap seam 2.05)."
+ },
+ {
+  "name": "red-button-down",
+  "file": "assets/sprites/vcontrols/red-button-down.png",
+  "w": 80,
+  "h": 22,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-Button-Down.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:3-17 and UIPanelButtonTemplate2 :28-75",
+   "texcoords": [
+    0,
+    0.625,
+    0,
+    0.6875
+   ],
+   "slices_from": "UIPanelButtonTemplate2 Left 0-0.09375, Right 0.53125-0.625"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Red panel button, down (80x22, the game's default button height is 22). Three-slice: caps 12 and 12; middle 56 px, flat enough to stretch (flatness 0.45, wrap seam 1.44)."
+ },
+ {
+  "name": "red-button-disabled",
+  "file": "assets/sprites/vcontrols/red-button-disabled.png",
+  "w": 80,
+  "h": 22,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-Button-Disabled.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:3-17 and UIPanelButtonTemplate2 :28-75",
+   "texcoords": [
+    0,
+    0.625,
+    0,
+    0.6875
+   ],
+   "slices_from": "UIPanelButtonTemplate2 Left 0-0.09375, Right 0.53125-0.625"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Red panel button, disabled (80x22, the game's default button height is 22). Three-slice: caps 12 and 12; middle 56 px, flat enough to stretch (flatness 1.14, wrap seam 1.62)."
+ },
+ {
+  "name": "red-button-disabled-down",
+  "file": "assets/sprites/vcontrols/red-button-disabled-down.png",
+  "w": 80,
+  "h": 22,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-Button-Disabled-Down.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:3-17 and UIPanelButtonTemplate2 :28-75",
+   "texcoords": [
+    0,
+    0.625,
+    0,
+    0.6875
+   ],
+   "slices_from": "UIPanelButtonTemplate2 Left 0-0.09375, Right 0.53125-0.625"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Red panel button, disabled-down (80x22, the game's default button height is 22). Three-slice: caps 12 and 12; middle 56 px, flat enough to stretch (flatness 0.7, wrap seam 1.05)."
+ },
+ {
+  "name": "red-button-highlight",
+  "file": "assets/sprites/vcontrols/red-button-highlight.png",
+  "w": 80,
+  "h": 22,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-Button-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:15",
+   "texcoords": [
+    0,
+    0.625,
+    0,
+    0.6875
+   ],
+   "alphaMode": "ADD"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "blend": "add",
+  "repeat": "stretch",
+  "notes": "Red button hover glow (ADD), laid over the whole button. Three-slice: caps 12 and 12; middle 56 px, flat enough to stretch (flatness 0.48, wrap seam 2.86)."
+ },
+ {
+  "name": "red-button-highlight-alpha",
+  "file": "assets/sprites/vcontrols/red-button-highlight-alpha.png",
+  "w": 80,
+  "h": 22,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-Button-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:15",
+   "texcoords": [
+    0,
+    0.625,
+    0,
+    0.6875
+   ],
+   "alphaMode": "ADD"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "from": "red-button-highlight",
+  "notes": "Normal-blend twin of the additive red-button-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "glue-button-up",
+  "file": "assets/sprites/vcontrols/glue-button-up.png",
+  "w": 148,
+  "h": 48,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Panel-Button-Up.blp",
+   "xml": "GlueXML/GlueButtons.xml:24-35 (GlueButtonTemplate 170x45)",
+   "texcoords": [
+    0,
+    0.578125,
+    0,
+    0.75
+   ]
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Big login-screen button, up: 148x48 cut, the game stretches it to 170x45. Caps 24 measured (no 1.12 three-slice of it). Three-slice: caps 24 and 24; middle 100 px, flat enough to stretch (flatness 0.3, wrap seam 4.96)."
+ },
+ {
+  "name": "glue-button-down",
+  "file": "assets/sprites/vcontrols/glue-button-down.png",
+  "w": 148,
+  "h": 48,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Panel-Button-Down.blp",
+   "xml": "GlueXML/GlueButtons.xml:24-35 (GlueButtonTemplate 170x45)",
+   "texcoords": [
+    0,
+    0.578125,
+    0,
+    0.75
+   ]
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Big login-screen button, down: 148x48 cut, the game stretches it to 170x45. Caps 24 measured (no 1.12 three-slice of it). Three-slice: caps 24 and 24; middle 100 px, flat enough to stretch (flatness 0.47, wrap seam 2.55)."
+ },
+ {
+  "name": "glue-button-disabled",
+  "file": "assets/sprites/vcontrols/glue-button-disabled.png",
+  "w": 148,
+  "h": 48,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Panel-Button-Disabled.blp",
+   "xml": "GlueXML/GlueButtons.xml:24-35 (GlueButtonTemplate 170x45)",
+   "texcoords": [
+    0,
+    0.578125,
+    0,
+    0.75
+   ]
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Big login-screen button, disabled: 148x48 cut, the game stretches it to 170x45. Caps 24 measured (no 1.12 three-slice of it). Three-slice: caps 24 and 24; middle 100 px, flat enough to stretch (flatness 0.43, wrap seam 5.38)."
+ },
+ {
+  "name": "glue-button-highlight",
+  "file": "assets/sprites/vcontrols/glue-button-highlight.png",
+  "w": 160,
+  "h": 44,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Panel-Button-Highlight.blp",
+   "xml": "GlueXML/GlueButtons.xml:36",
+   "texcoords": [
+    0,
+    0.625,
+    0,
+    0.6875
+   ],
+   "alphaMode": "ADD"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "blend": "add",
+  "repeat": "stretch",
+  "notes": "Login button hover (ADD). Note its TexCoords differ from the button's (160x44 vs 148x48), as in the XML. Three-slice: caps 24 and 24; middle 112 px, flat enough to stretch (flatness 0.33, wrap seam 24.51)."
+ },
+ {
+  "name": "glue-button-highlight-alpha",
+  "file": "assets/sprites/vcontrols/glue-button-highlight-alpha.png",
+  "w": 160,
+  "h": 44,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Panel-Button-Highlight.blp",
+   "xml": "GlueXML/GlueButtons.xml:36",
+   "texcoords": [
+    0,
+    0.625,
+    0,
+    0.6875
+   ],
+   "alphaMode": "ADD"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "from": "glue-button-highlight",
+  "notes": "Normal-blend twin of the additive glue-button-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "glue-button-glow",
+  "file": "assets/sprites/vcontrols/glue-button-glow.png",
+  "w": 148,
+  "h": 48,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Panel-Button-Glow.blp",
+   "xml": "GlueXML/CharacterSelect.xml:225",
+   "texcoords": [
+    0,
+    0.578125,
+    0,
+    0.75
+   ],
+   "alphaMode": "ADD"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "blend": "add",
+  "repeat": "stretch",
+  "notes": "Gold pulsing glow round the login button (ADD). 1.12 has no UI-Panel-Button-Glow; this is the closest. Three-slice: caps 24 and 24; middle 100 px, flat enough to stretch (flatness 0.0, wrap seam 1.0)."
+ },
+ {
+  "name": "glue-button-glow-alpha",
+  "file": "assets/sprites/vcontrols/glue-button-glow-alpha.png",
+  "w": 148,
+  "h": 48,
+  "source": {
+   "path": "Interface/Glues/Common/Glue-Panel-Button-Glow.blp",
+   "xml": "GlueXML/CharacterSelect.xml:225",
+   "texcoords": [
+    0,
+    0.578125,
+    0,
+    0.75
+   ],
+   "alphaMode": "ADD"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 24,
+   "bottom": 0,
+   "left": 24
+  },
+  "scale": 1,
+  "from": "glue-button-glow",
+  "notes": "Normal-blend twin of the additive glue-button-glow: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "dialog-button-up",
+  "file": "assets/sprites/vcontrols/dialog-button-up.png",
+  "w": 128,
+  "h": 23,
+  "source": {
+   "path": "Interface/Buttons/UI-DialogBox-Button-Up.blp",
+   "rect": [
+    0,
+    0,
+    128,
+    23
+   ],
+   "xml": "client / StaticPopup (no TexCoords in 1.12 XML)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Wide red dialog button, up, rect 0,0,128,23 (the art's bounds). Caps 12 as the panel button. Three-slice: caps 12 and 12; middle 104 px, flat enough to stretch (flatness 0.62, wrap seam 2.34)."
+ },
+ {
+  "name": "dialog-button-down",
+  "file": "assets/sprites/vcontrols/dialog-button-down.png",
+  "w": 128,
+  "h": 23,
+  "source": {
+   "path": "Interface/Buttons/UI-DialogBox-Button-Down.blp",
+   "rect": [
+    0,
+    0,
+    128,
+    23
+   ],
+   "xml": "client / StaticPopup (no TexCoords in 1.12 XML)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Wide red dialog button, down, rect 0,0,128,23 (the art's bounds). Caps 12 as the panel button. Three-slice: caps 12 and 12; middle 104 px, flat enough to stretch (flatness 0.55, wrap seam 1.28)."
+ },
+ {
+  "name": "dialog-button-disabled",
+  "file": "assets/sprites/vcontrols/dialog-button-disabled.png",
+  "w": 128,
+  "h": 23,
+  "source": {
+   "path": "Interface/Buttons/UI-DialogBox-Button-Disabled.blp",
+   "rect": [
+    0,
+    0,
+    128,
+    23
+   ],
+   "xml": "client / StaticPopup (no TexCoords in 1.12 XML)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 12,
+   "bottom": 0,
+   "left": 12
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Wide red dialog button, disabled, rect 0,0,128,23 (the art's bounds). Caps 12 as the panel button. Three-slice: caps 12 and 12; middle 104 px, flat enough to stretch (flatness 1.2, wrap seam 1.27)."
+ },
+ {
+  "name": "dialog-button-highlight",
+  "file": "assets/sprites/vcontrols/dialog-button-highlight.png",
+  "w": 128,
+  "h": 23,
+  "source": {
+   "path": "Interface/Buttons/UI-DialogBox-Button-Highlight.blp",
+   "rect": [
+    0,
+    0,
+    128,
+    23
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Dialog button hover (ADD)."
+ },
+ {
+  "name": "dialog-button-highlight-alpha",
+  "file": "assets/sprites/vcontrols/dialog-button-highlight-alpha.png",
+  "w": 128,
+  "h": 23,
+  "source": {
+   "path": "Interface/Buttons/UI-DialogBox-Button-Highlight.blp",
+   "rect": [
+    0,
+    0,
+    128,
+    23
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "dialog-button-highlight",
+  "notes": "Normal-blend twin of the additive dialog-button-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "close-up",
+  "file": "assets/sprites/vcontrols/close-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-MinimizeButton-Up.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:91-98 (UIPanelCloseButton 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Close (X) button, up, 32x32 as drawn. The game places it in the window's close socket."
+ },
+ {
+  "name": "close-down",
+  "file": "assets/sprites/vcontrols/close-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-MinimizeButton-Down.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:91-98 (UIPanelCloseButton 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Close (X) button, down, 32x32 as drawn. The game places it in the window's close socket."
+ },
+ {
+  "name": "close-disabled",
+  "file": "assets/sprites/vcontrols/close-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-MinimizeButton-Disabled.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:91-98 (UIPanelCloseButton 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Close (X) button, disabled, 32x32 as drawn. The game places it in the window's close socket."
+ },
+ {
+  "name": "close-highlight",
+  "file": "assets/sprites/vcontrols/close-highlight.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-MinimizeButton-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:91-98 (UIPanelCloseButton 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Close (X) button, highlight, 32x32 as drawn. The game places it in the window's close socket."
+ },
+ {
+  "name": "close-highlight-alpha",
+  "file": "assets/sprites/vcontrols/close-highlight-alpha.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-Panel-MinimizeButton-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:91-98 (UIPanelCloseButton 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "close-highlight",
+  "notes": "Normal-blend twin of the additive close-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "checkbox-up",
+  "file": "assets/sprites/vcontrols/checkbox-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-CheckBox-Up.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:280-302 (UICheckButtonTemplate 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Check box up, 32x32. The check mark is a separate layer over the box."
+ },
+ {
+  "name": "checkbox-down",
+  "file": "assets/sprites/vcontrols/checkbox-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-CheckBox-Down.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:280-302 (UICheckButtonTemplate 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Check box down, 32x32. The check mark is a separate layer over the box."
+ },
+ {
+  "name": "checkbox-highlight",
+  "file": "assets/sprites/vcontrols/checkbox-highlight.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-CheckBox-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:280-302 (UICheckButtonTemplate 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Check box highlight, 32x32. The check mark is a separate layer over the box."
+ },
+ {
+  "name": "checkbox-highlight-alpha",
+  "file": "assets/sprites/vcontrols/checkbox-highlight-alpha.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-CheckBox-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:280-302 (UICheckButtonTemplate 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "checkbox-highlight",
+  "notes": "Normal-blend twin of the additive checkbox-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "checkbox-check",
+  "file": "assets/sprites/vcontrols/checkbox-check.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-CheckBox-Check.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:280-302 (UICheckButtonTemplate 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Check box check, 32x32. The check mark is a separate layer over the box."
+ },
+ {
+  "name": "checkbox-check-disabled",
+  "file": "assets/sprites/vcontrols/checkbox-check-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-CheckBox-Check-Disabled.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:280-302 (UICheckButtonTemplate 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Check box check-disabled, 32x32. The check mark is a separate layer over the box."
+ },
+ {
+  "name": "checkbox-swordcheck",
+  "file": "assets/sprites/vcontrols/checkbox-swordcheck.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-Checkbox-SwordCheck.blp"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Alternative sword check mark (unused by 1.12 templates)."
+ },
+ {
+  "name": "radio-normal",
+  "file": "assets/sprites/vcontrols/radio-normal.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-RadioButton.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:411-432 (UIRadioButtonTemplate)",
+   "texcoords": [
+    0,
+    0.25,
+    0,
+    1
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Radio button normal, 16x16."
+ },
+ {
+  "name": "radio-checked",
+  "file": "assets/sprites/vcontrols/radio-checked.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-RadioButton.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:411-432 (UIRadioButtonTemplate)",
+   "texcoords": [
+    0.25,
+    0.5,
+    0,
+    1
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Radio button checked, 16x16."
+ },
+ {
+  "name": "radio-highlight",
+  "file": "assets/sprites/vcontrols/radio-highlight.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-RadioButton.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:411-432 (UIRadioButtonTemplate)",
+   "texcoords": [
+    0.5,
+    0.75,
+    0,
+    1
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Radio button highlight, 16x16."
+ },
+ {
+  "name": "radio-highlight-alpha",
+  "file": "assets/sprites/vcontrols/radio-highlight-alpha.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-RadioButton.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:411-432 (UIRadioButtonTemplate)",
+   "texcoords": [
+    0.5,
+    0.75,
+    0,
+    1
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "radio-highlight",
+  "notes": "Normal-blend twin of the additive radio-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "slider-thumb",
+  "file": "assets/sprites/vcontrols/slider-thumb.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-SliderBar-Button-Horizontal.blp",
+   "xml": "FrameXML/OptionsFrameTemplates.xml:67-110 (ThumbTexture 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Slider thumb, 32x32 as drawn."
+ },
+ {
+  "name": "slider-thumb-vertical",
+  "file": "assets/sprites/vcontrols/slider-thumb-vertical.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-SliderBar-Button-Vertical.blp",
+   "xml": "FrameXML/OptionsFrameTemplates.xml:67-110 (ThumbTexture 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Slider thumb, 32x32 as drawn."
+ },
+ {
+  "name": "scroll-up-up",
+  "file": "assets/sprites/vcontrols/scroll-up-up.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollUpButton-Up.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Scrollbar up button, up, 16x16 (the XML's TexCoords take the middle of the 32x32 file)."
+ },
+ {
+  "name": "scroll-up-down",
+  "file": "assets/sprites/vcontrols/scroll-up-down.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollUpButton-Down.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Scrollbar up button, down, 16x16 (the XML's TexCoords take the middle of the 32x32 file)."
+ },
+ {
+  "name": "scroll-up-disabled",
+  "file": "assets/sprites/vcontrols/scroll-up-disabled.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollUpButton-Disabled.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Scrollbar up button, disabled, 16x16 (the XML's TexCoords take the middle of the 32x32 file)."
+ },
+ {
+  "name": "scroll-up-highlight",
+  "file": "assets/sprites/vcontrols/scroll-up-highlight.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollUpButton-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Scrollbar up button, highlight, 16x16 (the XML's TexCoords take the middle of the 32x32 file)."
+ },
+ {
+  "name": "scroll-up-highlight-alpha",
+  "file": "assets/sprites/vcontrols/scroll-up-highlight-alpha.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollUpButton-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "scroll-up-highlight",
+  "notes": "Normal-blend twin of the additive scroll-up-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "scroll-down-up",
+  "file": "assets/sprites/vcontrols/scroll-down-up.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollDownButton-Up.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Scrollbar down button, up, 16x16 (the XML's TexCoords take the middle of the 32x32 file)."
+ },
+ {
+  "name": "scroll-down-down",
+  "file": "assets/sprites/vcontrols/scroll-down-down.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollDownButton-Down.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Scrollbar down button, down, 16x16 (the XML's TexCoords take the middle of the 32x32 file)."
+ },
+ {
+  "name": "scroll-down-disabled",
+  "file": "assets/sprites/vcontrols/scroll-down-disabled.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollDownButton-Disabled.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Scrollbar down button, disabled, 16x16 (the XML's TexCoords take the middle of the 32x32 file)."
+ },
+ {
+  "name": "scroll-down-highlight",
+  "file": "assets/sprites/vcontrols/scroll-down-highlight.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollDownButton-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Scrollbar down button, highlight, 16x16 (the XML's TexCoords take the middle of the 32x32 file)."
+ },
+ {
+  "name": "scroll-down-highlight-alpha",
+  "file": "assets/sprites/vcontrols/scroll-down-highlight-alpha.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-ScrollDownButton-Highlight.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:103-124 (UIPanelScrollBarButton, 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "scroll-down-highlight",
+  "notes": "Normal-blend twin of the additive scroll-down-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "scroll-knob",
+  "file": "assets/sprites/vcontrols/scroll-knob.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-ScrollBar-Knob.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:160 (ThumbTexture 16x16)",
+   "texcoords": [
+    0.25,
+    0.75,
+    0.25,
+    0.75
+   ]
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Scrollbar knob, 16x16. 1.12 draws no track behind it (the windows' scroll channels are painted into the frame art)."
+ },
+ {
+  "name": "plus-up",
+  "file": "assets/sprites/vcontrols/plus-up.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-PlusButton-Up.blp",
+   "xml": "FrameXML/QuestLogFrame.lua / QuestLogTitleButtonTemplate (SetNormalTexture)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Plus (expand / collapse) button, up, 16x16."
+ },
+ {
+  "name": "plus-down",
+  "file": "assets/sprites/vcontrols/plus-down.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-PlusButton-Down.blp",
+   "xml": "FrameXML/QuestLogFrame.lua / QuestLogTitleButtonTemplate (SetNormalTexture)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Plus (expand / collapse) button, down, 16x16."
+ },
+ {
+  "name": "plus-disabled",
+  "file": "assets/sprites/vcontrols/plus-disabled.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-PlusButton-Disabled.blp",
+   "xml": "FrameXML/QuestLogFrame.lua / QuestLogTitleButtonTemplate (SetNormalTexture)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Plus (expand / collapse) button, disabled, 16x16."
+ },
+ {
+  "name": "plus-highlight",
+  "file": "assets/sprites/vcontrols/plus-highlight.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-PlusButton-Hilight.blp",
+   "xml": "FrameXML/QuestLogFrame.lua / QuestLogTitleButtonTemplate (SetNormalTexture)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Plus (expand / collapse) button, hilight, 16x16. Used for the minus too."
+ },
+ {
+  "name": "plus-highlight-alpha",
+  "file": "assets/sprites/vcontrols/plus-highlight-alpha.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-PlusButton-Hilight.blp",
+   "xml": "FrameXML/QuestLogFrame.lua / QuestLogTitleButtonTemplate (SetNormalTexture)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "plus-highlight",
+  "notes": "Normal-blend twin of the additive plus-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "minus-up",
+  "file": "assets/sprites/vcontrols/minus-up.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-MinusButton-Up.blp",
+   "xml": "FrameXML/QuestLogFrame.lua / QuestLogTitleButtonTemplate (SetNormalTexture)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Minus (expand / collapse) button, up, 16x16."
+ },
+ {
+  "name": "minus-down",
+  "file": "assets/sprites/vcontrols/minus-down.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-MinusButton-Down.blp",
+   "xml": "FrameXML/QuestLogFrame.lua / QuestLogTitleButtonTemplate (SetNormalTexture)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Minus (expand / collapse) button, down, 16x16."
+ },
+ {
+  "name": "minus-disabled",
+  "file": "assets/sprites/vcontrols/minus-disabled.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-MinusButton-Disabled.blp",
+   "xml": "FrameXML/QuestLogFrame.lua / QuestLogTitleButtonTemplate (SetNormalTexture)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Minus (expand / collapse) button, disabled, 16x16."
+ },
+ {
+  "name": "page-prev-up",
+  "file": "assets/sprites/vcontrols/page-prev-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-SpellbookIcon-PrevPage-Up.blp",
+   "xml": "FrameXML/SpellBookFrame.xml (SpellBookPrevPageButton / NextPage, 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Page prev arrow, up, 32x32."
+ },
+ {
+  "name": "page-prev-down",
+  "file": "assets/sprites/vcontrols/page-prev-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-SpellbookIcon-PrevPage-Down.blp",
+   "xml": "FrameXML/SpellBookFrame.xml (SpellBookPrevPageButton / NextPage, 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Page prev arrow, down, 32x32."
+ },
+ {
+  "name": "page-prev-disabled",
+  "file": "assets/sprites/vcontrols/page-prev-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-SpellbookIcon-PrevPage-Disabled.blp",
+   "xml": "FrameXML/SpellBookFrame.xml (SpellBookPrevPageButton / NextPage, 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Page prev arrow, disabled, 32x32."
+ },
+ {
+  "name": "page-next-up",
+  "file": "assets/sprites/vcontrols/page-next-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-SpellbookIcon-NextPage-Up.blp",
+   "xml": "FrameXML/SpellBookFrame.xml (SpellBookPrevPageButton / NextPage, 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Page next arrow, up, 32x32."
+ },
+ {
+  "name": "page-next-down",
+  "file": "assets/sprites/vcontrols/page-next-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-SpellbookIcon-NextPage-Down.blp",
+   "xml": "FrameXML/SpellBookFrame.xml (SpellBookPrevPageButton / NextPage, 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Page next arrow, down, 32x32."
+ },
+ {
+  "name": "page-next-disabled",
+  "file": "assets/sprites/vcontrols/page-next-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-SpellbookIcon-NextPage-Disabled.blp",
+   "xml": "FrameXML/SpellBookFrame.xml (SpellBookPrevPageButton / NextPage, 32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Page next arrow, disabled, 32x32."
+ },
+ {
+  "name": "page-button-bg",
+  "file": "assets/sprites/vcontrols/page-button-bg.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-PageButton-Background.blp"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Round socket behind page buttons."
+ },
+ {
+  "name": "dropdown",
+  "file": "assets/sprites/vcontrols/dropdown.png",
+  "w": 128,
+  "h": 64,
+  "source": {
+   "path": "Interface/Glues/CharacterCreate/CharacterCreate-LabelFrame.blp",
+   "xml": "FrameXML/UIDropDownMenuTemplates.xml:253-290 (Left 0-0.1953125, Middle, Right 0.8046875-1; 64 tall at y +17)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 25,
+   "bottom": 0,
+   "left": 25
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Dropdown field (UIDropDownMenuTemplate draws CharacterCreate-LabelFrame). Art rows 13-51 of the 64; the game anchors it 17 px above the frame. The arrow button sits on the right cap. Three-slice: caps 25 and 25; middle 78 px, flat enough to stretch (flatness 2.02, wrap seam 2.24)."
+ },
+ {
+  "name": "dropdown-button-up",
+  "file": "assets/sprites/vcontrols/dropdown-button-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollDown-Up.blp",
+   "xml": "FrameXML/UIDropDownMenuTemplates.xml:300-355 (24x24, at TOPRIGHT -16,-18)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Dropdown arrow button, up. 32x32 file; the game draws it at 24x24 (shown here native)."
+ },
+ {
+  "name": "dropdown-button-down",
+  "file": "assets/sprites/vcontrols/dropdown-button-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollDown-Down.blp",
+   "xml": "FrameXML/UIDropDownMenuTemplates.xml:300-355 (24x24, at TOPRIGHT -16,-18)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Dropdown arrow button, down. 32x32 file; the game draws it at 24x24 (shown here native)."
+ },
+ {
+  "name": "dropdown-button-disabled",
+  "file": "assets/sprites/vcontrols/dropdown-button-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollDown-Disabled.blp",
+   "xml": "FrameXML/UIDropDownMenuTemplates.xml:300-355 (24x24, at TOPRIGHT -16,-18)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Dropdown arrow button, disabled. 32x32 file; the game draws it at 24x24 (shown here native)."
+ },
+ {
+  "name": "mouse-highlight",
+  "file": "assets/sprites/vcontrols/mouse-highlight.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-Common-MouseHilight.blp",
+   "xml": "FrameXML/UIDropDownMenuTemplates.xml:346 and others"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Round hover glow for small icon buttons (dropdown arrow, page arrows, chat icons). ADD."
+ },
+ {
+  "name": "mouse-highlight-alpha",
+  "file": "assets/sprites/vcontrols/mouse-highlight-alpha.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/UI-Common-MouseHilight.blp",
+   "xml": "FrameXML/UIDropDownMenuTemplates.xml:346 and others"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "mouse-highlight",
+  "notes": "Normal-blend twin of the additive mouse-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "input",
+  "file": "assets/sprites/vcontrols/input.png",
+  "w": 128,
+  "h": 20,
+  "source": {
+   "path": "Interface/Common/Common-Input-Border.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:226-276 (InputBoxTemplate: Left 0-0.0625, Middle, Right 0.9375-1; rows 0-0.625)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 8,
+   "bottom": 0,
+   "left": 8
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "notes": "Edit box (InputBoxTemplate), 20 tall. Text starts 5 px into the left cap's box in game. Three-slice: caps 8 and 8; middle 112 px, textured: repeat it (flatness 3.38, wrap seam 0.15)."
+ },
+ {
+  "name": "chat-input",
+  "file": "assets/sprites/vcontrols/chat-input.png",
+  "w": 272,
+  "h": 32,
+  "source": {
+   "path": [
+    "Interface/ChatFrame/UI-ChatInputBorder-Left.blp",
+    "Interface/ChatFrame/UI-ChatInputBorder-Right.blp"
+   ],
+   "xml": "FrameXML/ChatFrame.xml:24-50 (Left 256 wide, Right end TexCoords 0.9375-1, stretch from Right 0-0.9375)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 16,
+   "bottom": 0,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "repeat",
+  "notes": "Chat edit box: the 256 px left piece plus the 16 px right end, as the game joins them. Caps 16 (the left piece's end cap; the middle is the left piece's interior). Three-slice: caps 16 and 16; middle 240 px, textured: repeat it (flatness 2.66, wrap seam 1.08)."
+ },
+ {
+  "name": "chat-input-full",
+  "file": "assets/sprites/vcontrols/chat-input-full.png",
+  "w": 256,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatInputBorder-Left.blp"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "UI-ChatInputBorder-Left as stored."
+ },
+ {
+  "name": "chat-tab",
+  "file": "assets/sprites/vcontrols/chat-tab.png",
+  "w": 64,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/ChatFrameTab.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml:49-75 (ChatTabTemplate: 16 | 44 | 16)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 16,
+   "bottom": 0,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Chat frame tab. Three-slice: caps 16 and 16; middle 32 px, flat enough to stretch (flatness 0.13, wrap seam 6.2)."
+ },
+ {
+  "name": "char-tab-active",
+  "file": "assets/sprites/vcontrols/char-tab-active.png",
+  "w": 128,
+  "h": 32,
+  "source": {
+   "path": "Interface/PaperDollInfoFrame/UI-Character-ActiveTab.blp",
+   "xml": "FrameXML/CharacterFrameTemplates.xml:9-35 (20 | 88 | 20, drawn 5 px lower)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 20,
+   "bottom": 0,
+   "left": 20
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Character-frame bottom tab, selected. Three-slice: caps 20 and 20; middle 88 px, flat enough to stretch (flatness 1.16, wrap seam 2.49)."
+ },
+ {
+  "name": "char-tab-inactive",
+  "file": "assets/sprites/vcontrols/char-tab-inactive.png",
+  "w": 128,
+  "h": 32,
+  "source": {
+   "path": "Interface/PaperDollInfoFrame/UI-Character-InactiveTab.blp",
+   "xml": "FrameXML/CharacterFrameTemplates.xml:40-65"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 20,
+   "bottom": 0,
+   "left": 20
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Character-frame bottom tab, not selected. Three-slice: caps 20 and 20; middle 88 px, flat enough to stretch (flatness 0.35, wrap seam 3.36)."
+ },
+ {
+  "name": "options-tab-active",
+  "file": "assets/sprites/vcontrols/options-tab-active.png",
+  "w": 64,
+  "h": 32,
+  "source": {
+   "path": "Interface/OptionsFrame/OptionsFrameTab-Active.blp",
+   "xml": "FrameXML/UIOptionsFrame.xml:1304 (TabButtonTemplate's LeftDisabled/MiddleDisabled/RightDisabled)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 16,
+   "bottom": 0,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Options-frame top tab, selected. Three-slice: caps 16 and 16; middle 32 px, flat enough to stretch (flatness 1.45, wrap seam 1.93)."
+ },
+ {
+  "name": "tab-active",
+  "file": "assets/sprites/vcontrols/tab-active.png",
+  "w": 64,
+  "h": 32,
+  "source": {
+   "path": "Interface/HelpFrame/HelpFrameTab-Active.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:303-400 (TabButtonTemplate, 16 | 32 | 16)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 16,
+   "bottom": 0,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Generic top tab (TabButtonTemplate), selected. Three-slice: caps 16 and 16; middle 32 px, flat enough to stretch (flatness 0.22, wrap seam 2.7)."
+ },
+ {
+  "name": "tab-inactive",
+  "file": "assets/sprites/vcontrols/tab-inactive.png",
+  "w": 64,
+  "h": 32,
+  "source": {
+   "path": "Interface/HelpFrame/HelpFrameTab-Inactive.blp",
+   "xml": "FrameXML/UIPanelTemplates.xml:303-400"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 16,
+   "bottom": 0,
+   "left": 16
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Generic top tab (TabButtonTemplate; also the options frame's unselected tab), not selected. Three-slice: caps 16 and 16; middle 32 px, flat enough to stretch (flatness 0.49, wrap seam 2.14)."
+ },
+ {
+  "name": "tab-highlight",
+  "file": "assets/sprites/vcontrols/tab-highlight.png",
+  "w": 128,
+  "h": 32,
+  "source": {
+   "path": "Interface/PaperDollInfoFrame/UI-Character-Tab-Highlight.blp",
+   "xml": "FrameXML/CharacterFrameTemplates.xml:94 and all tab templates"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Tab hover glow (ADD), stretched across the tab in game."
+ },
+ {
+  "name": "tab-highlight-alpha",
+  "file": "assets/sprites/vcontrols/tab-highlight-alpha.png",
+  "w": 128,
+  "h": 32,
+  "source": {
+   "path": "Interface/PaperDollInfoFrame/UI-Character-Tab-Highlight.blp",
+   "xml": "FrameXML/CharacterFrameTemplates.xml:94 and all tab templates"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "tab-highlight",
+  "notes": "Normal-blend twin of the additive tab-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "questlog-tab",
+  "file": "assets/sprites/vcontrols/questlog-tab.png",
+  "w": 80,
+  "h": 32,
+  "source": {
+   "path": [
+    "Interface/QuestFrame/UI-QuestLogSortTab-Left.blp",
+    "-Middle.blp",
+    "-Right.blp"
+   ],
+   "xml": "FrameXML/QuestLogFrame.xml:272-305 (8 | 38 | 8)"
+  },
+  "kind": "threeslice",
+  "slice": {
+   "top": 0,
+   "right": 8,
+   "bottom": 0,
+   "left": 8
+  },
+  "scale": 1,
+  "repeat": "stretch",
+  "notes": "Quest log expand/collapse-all tab: the three files joined (middle 64 native; the game shows 38 of it). Three-slice: caps 8 and 8; middle 64 px, flat enough to stretch (flatness 1.21, wrap seam 3.08)."
+ },
+ {
+  "name": "spellbook-tab",
+  "file": "assets/sprites/vcontrols/spellbook-tab.png",
+  "w": 128,
+  "h": 64,
+  "source": {
+   "path": "Interface/Spellbook/UI-SpellBook-Tab-Unselected.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:1-80"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Spellbook bottom tab, not selected (128x64 as drawn)."
+ },
+ {
+  "name": "spellbook-tab1-selected",
+  "file": "assets/sprites/vcontrols/spellbook-tab1-selected.png",
+  "w": 128,
+  "h": 64,
+  "source": {
+   "path": "Interface/Spellbook/UI-SpellBook-Tab1-Selected.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:1-80"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Spellbook bottom tab, first tab selected."
+ },
+ {
+  "name": "spellbook-tab3-selected",
+  "file": "assets/sprites/vcontrols/spellbook-tab3-selected.png",
+  "w": 128,
+  "h": 64,
+  "source": {
+   "path": "Interface/Spellbook/UI-SpellBook-Tab3-Selected.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:1-80"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Spellbook bottom tab, a middle tab selected."
+ },
+ {
+  "name": "spellbook-tab-highlight",
+  "file": "assets/sprites/vcontrols/spellbook-tab-highlight.png",
+  "w": 128,
+  "h": 64,
+  "source": {
+   "path": "Interface/Spellbook/UI-SpellbookPanel-Tab-Highlight.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:1-80"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Spellbook tab hover (ADD)."
+ },
+ {
+  "name": "spellbook-tab-highlight-alpha",
+  "file": "assets/sprites/vcontrols/spellbook-tab-highlight-alpha.png",
+  "w": 128,
+  "h": 64,
+  "source": {
+   "path": "Interface/Spellbook/UI-SpellbookPanel-Tab-Highlight.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:1-80"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "spellbook-tab-highlight",
+  "notes": "Normal-blend twin of the additive spellbook-tab-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "spellbook-skillline-tab",
+  "file": "assets/sprites/vcontrols/spellbook-skillline-tab.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Spellbook/SpellBook-SkillLineTab.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:1-80"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Spellbook side tab (school icon goes inside), 64x64 drawn at -3,11."
+ },
+ {
+  "name": "quest-title-highlight",
+  "file": "assets/sprites/vcontrols/quest-title-highlight.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/QuestFrame/UI-QuestTitleHighlight.blp",
+   "xml": "FrameXML/FriendsFrame.xml:43 (and quest/gossip lists)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Gold list-row highlight (ADD). Stretch it over the row."
+ },
+ {
+  "name": "quest-title-highlight-alpha",
+  "file": "assets/sprites/vcontrols/quest-title-highlight-alpha.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/QuestFrame/UI-QuestTitleHighlight.blp",
+   "xml": "FrameXML/FriendsFrame.xml:43 (and quest/gossip lists)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "quest-title-highlight",
+  "notes": "Normal-blend twin of the additive quest-title-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "questlog-title-highlight",
+  "file": "assets/sprites/vcontrols/questlog-title-highlight.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/QuestFrame/UI-QuestLogTitleHighlight.blp",
+   "xml": "FrameXML/QuestLogFrame.xml:531"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Quest log row highlight (ADD), white: the game tints it with the quest's difficulty colour. Stretch it over the row."
+ },
+ {
+  "name": "questlog-title-highlight-alpha",
+  "file": "assets/sprites/vcontrols/questlog-title-highlight-alpha.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/QuestFrame/UI-QuestLogTitleHighlight.blp",
+   "xml": "FrameXML/QuestLogFrame.xml:531"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "questlog-title-highlight",
+  "notes": "Normal-blend twin of the additive questlog-title-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "listbox-highlight",
+  "file": "assets/sprites/vcontrols/listbox-highlight.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-Listbox-Highlight.blp",
+   "xml": "not referenced in 1.12 FrameXML (treated as ADD like its twin)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Gold listbox highlight. Stretch it over the row."
+ },
+ {
+  "name": "listbox-highlight-alpha",
+  "file": "assets/sprites/vcontrols/listbox-highlight-alpha.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-Listbox-Highlight.blp",
+   "xml": "not referenced in 1.12 FrameXML (treated as ADD like its twin)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "listbox-highlight",
+  "notes": "Normal-blend twin of the additive listbox-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "listbox-highlight2",
+  "file": "assets/sprites/vcontrols/listbox-highlight2.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-Listbox-Highlight2.blp",
+   "xml": "FrameXML/BattlefieldFrame.xml:38"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Silver listbox highlight (ADD). Stretch it over the row."
+ },
+ {
+  "name": "listbox-highlight2-alpha",
+  "file": "assets/sprites/vcontrols/listbox-highlight2-alpha.png",
+  "w": 128,
+  "h": 16,
+  "source": {
+   "path": "Interface/Buttons/UI-Listbox-Highlight2.blp",
+   "xml": "FrameXML/BattlefieldFrame.xml:38"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "listbox-highlight2",
+  "notes": "Normal-blend twin of the additive listbox-highlight2: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "quest-item-highlight",
+  "file": "assets/sprites/vcontrols/quest-item-highlight.png",
+  "w": 256,
+  "h": 64,
+  "source": {
+   "path": "Interface/QuestFrame/UI-QuestItemHighlight.blp",
+   "xml": "FrameXML/QuestFrame.xml:263"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Quest reward item highlight (ADD)."
+ },
+ {
+  "name": "quest-item-highlight-alpha",
+  "file": "assets/sprites/vcontrols/quest-item-highlight-alpha.png",
+  "w": 256,
+  "h": 64,
+  "source": {
+   "path": "Interface/QuestFrame/UI-QuestItemHighlight.blp",
+   "xml": "FrameXML/QuestFrame.xml:263"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "quest-item-highlight",
+  "notes": "Normal-blend twin of the additive quest-item-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "quest-item-name-frame",
+  "file": "assets/sprites/vcontrols/quest-item-name-frame.png",
+  "w": 128,
+  "h": 64,
+  "source": {
+   "path": "Interface/QuestFrame/UI-QuestItemNameFrame.blp",
+   "xml": "FrameXML/QuestFrameTemplates.xml:96 (128x64 beside the 39x39 icon, -10 px)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "The name plate beside a quest reward icon."
+ },
+ {
+  "name": "horizontal-break",
+  "file": "assets/sprites/vcontrols/horizontal-break.png",
+  "w": 256,
+  "h": 32,
+  "source": {
+   "path": "Interface/QuestFrame/UI-HorizontalBreak.blp",
+   "xml": "FrameXML/QuestFrame.xml:801 (256x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Ornamental scroll divider used on quest parchment (semi-transparent brown)."
+ },
+ {
+  "name": "dialog-divider",
+  "file": "assets/sprites/vcontrols/dialog-divider.png",
+  "w": 256,
+  "h": 32,
+  "source": {
+   "path": "Interface/DialogFrame/UI-DialogBox-Divider.blp",
+   "xml": "FrameXML/ReputationFrame.xml:705 (256x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Grey metal divider bar for dialog boxes (ends in a stud on the right, cut off on the left: the game lets the dialog border cover it)."
+ },
+ {
+  "name": "buttonhilight-square",
+  "file": "assets/sprites/vcontrols/buttonhilight-square.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Buttons/ButtonHilight-Square.blp",
+   "xml": "FrameXML/ItemButtonTemplate.xml:44"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Square hover glow for item and action buttons (ADD)."
+ },
+ {
+  "name": "buttonhilight-square-alpha",
+  "file": "assets/sprites/vcontrols/buttonhilight-square-alpha.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Buttons/ButtonHilight-Square.blp",
+   "xml": "FrameXML/ItemButtonTemplate.xml:44"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "buttonhilight-square",
+  "notes": "Normal-blend twin of the additive buttonhilight-square: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "checkbuttonhilight",
+  "file": "assets/sprites/vcontrols/checkbuttonhilight.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Buttons/CheckButtonHilight.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:38"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Square 'checked' glow (ADD)."
+ },
+ {
+  "name": "checkbuttonhilight-alpha",
+  "file": "assets/sprites/vcontrols/checkbuttonhilight-alpha.png",
+  "w": 64,
+  "h": 64,
+  "source": {
+   "path": "Interface/Buttons/CheckButtonHilight.blp",
+   "xml": "FrameXML/SpellBookFrame.xml:38"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "checkbuttonhilight",
+  "notes": "Normal-blend twin of the additive checkbuttonhilight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "buttonhilight-round",
+  "file": "assets/sprites/vcontrols/buttonhilight-round.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/ButtonHilight-Round.blp",
+   "xml": "client"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Round hover glow (ADD)."
+ },
+ {
+  "name": "buttonhilight-round-alpha",
+  "file": "assets/sprites/vcontrols/buttonhilight-round-alpha.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Buttons/ButtonHilight-Round.blp",
+   "xml": "client"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "buttonhilight-round",
+  "notes": "Normal-blend twin of the additive buttonhilight-round: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "chat-dock-highlight",
+  "file": "assets/sprites/vcontrols/chat-dock-highlight.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatFrame-DockHighlight.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml:18"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "blend": "add",
+  "notes": "Chat dock drop highlight (ADD)."
+ },
+ {
+  "name": "chat-dock-highlight-alpha",
+  "file": "assets/sprites/vcontrols/chat-dock-highlight-alpha.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatFrame-DockHighlight.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml:18"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "from": "chat-dock-highlight",
+  "notes": "Normal-blend twin of the additive chat-dock-highlight: alpha = brightest channel of the premultiplied colour, colour un-premultiplied. Pixel-identical to ADD on black."
+ },
+ {
+  "name": "color-swatch",
+  "file": "assets/sprites/vcontrols/color-swatch.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/ChatFrame/ChatFrameColorSwatch.blp",
+   "xml": "FrameXML/UIDropDownMenuTemplates.xml:82"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Colour swatch (white, the game sets SetVertexColor to the colour)."
+ },
+ {
+  "name": "lock-icon",
+  "file": "assets/sprites/vcontrols/lock-icon.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatFrame-LockIcon.blp",
+   "xml": "client (locked chat frame)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Lock icon."
+ },
+ {
+  "name": "expand-arrow",
+  "file": "assets/sprites/vcontrols/expand-arrow.png",
+  "w": 16,
+  "h": 16,
+  "source": {
+   "path": "Interface/ChatFrame/ChatFrameExpandArrow.blp",
+   "xml": "FrameXML/UIDropDownMenuTemplates.xml:107"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Dropdown submenu arrow."
+ },
+ {
+  "name": "sort-arrow",
+  "file": "assets/sprites/vcontrols/sort-arrow.png",
+  "w": 16,
+  "h": 8,
+  "source": {
+   "path": "Interface/Buttons/UI-SortArrow.blp",
+   "xml": "column headers"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Sort arrow (16x8 file, art in the left 9 px)."
+ },
+ {
+  "name": "chat-scrollup-up",
+  "file": "assets/sprites/vcontrols/chat-scrollup-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollUp-Up.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollUp, up."
+ },
+ {
+  "name": "chat-scrollup-down",
+  "file": "assets/sprites/vcontrols/chat-scrollup-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollUp-Down.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollUp, down."
+ },
+ {
+  "name": "chat-scrollup-disabled",
+  "file": "assets/sprites/vcontrols/chat-scrollup-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollUp-Disabled.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollUp, disabled."
+ },
+ {
+  "name": "chat-scrolldown-up",
+  "file": "assets/sprites/vcontrols/chat-scrolldown-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollDown-Up.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollDown, up."
+ },
+ {
+  "name": "chat-scrolldown-down",
+  "file": "assets/sprites/vcontrols/chat-scrolldown-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollDown-Down.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollDown, down."
+ },
+ {
+  "name": "chat-scrolldown-disabled",
+  "file": "assets/sprites/vcontrols/chat-scrolldown-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollDown-Disabled.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollDown, disabled."
+ },
+ {
+  "name": "chat-scrollend-up",
+  "file": "assets/sprites/vcontrols/chat-scrollend-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollEnd-Up.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollEnd, up."
+ },
+ {
+  "name": "chat-scrollend-down",
+  "file": "assets/sprites/vcontrols/chat-scrollend-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollEnd-Down.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollEnd, down."
+ },
+ {
+  "name": "chat-scrollend-disabled",
+  "file": "assets/sprites/vcontrols/chat-scrollend-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-ScrollEnd-Disabled.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button ScrollEnd, disabled."
+ },
+ {
+  "name": "chat-chat-up",
+  "file": "assets/sprites/vcontrols/chat-chat-up.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-Chat-Up.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button Chat, up."
+ },
+ {
+  "name": "chat-chat-down",
+  "file": "assets/sprites/vcontrols/chat-chat-down.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-Chat-Down.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button Chat, down."
+ },
+ {
+  "name": "chat-chat-disabled",
+  "file": "assets/sprites/vcontrols/chat-chat-disabled.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/ChatFrame/UI-ChatIcon-Chat-Disabled.blp",
+   "xml": "FrameXML/FloatingChatFrame.xml / ChatFrame.xml (32x32)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Chat frame button Chat, disabled."
+ },
+ {
+  "name": "cursor-point",
+  "file": "assets/sprites/vcontrols/cursor-point.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Point.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Point, 32x32. Hotspot top left (0,0) as in the client."
+ },
+ {
+  "name": "cursor-attack",
+  "file": "assets/sprites/vcontrols/cursor-attack.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Attack.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Attack, 32x32."
+ },
+ {
+  "name": "cursor-buy",
+  "file": "assets/sprites/vcontrols/cursor-buy.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Buy.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Buy, 32x32."
+ },
+ {
+  "name": "cursor-cast",
+  "file": "assets/sprites/vcontrols/cursor-cast.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Cast.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Cast, 32x32."
+ },
+ {
+  "name": "cursor-cursoriconsnew",
+  "file": "assets/sprites/vcontrols/cursor-cursoriconsnew.png",
+  "w": 128,
+  "h": 256,
+  "source": {
+   "path": "Interface/Cursor/CursorIconsNew.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor CursorIconsNew, 32x32."
+ },
+ {
+  "name": "cursor-gatherherbs",
+  "file": "assets/sprites/vcontrols/cursor-gatherherbs.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/GatherHerbs.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor GatherHerbs, 32x32."
+ },
+ {
+  "name": "cursor-inspect",
+  "file": "assets/sprites/vcontrols/cursor-inspect.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Inspect.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Inspect, 32x32."
+ },
+ {
+  "name": "cursor-interact",
+  "file": "assets/sprites/vcontrols/cursor-interact.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Interact.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Interact, 32x32."
+ },
+ {
+  "name": "cursor-item",
+  "file": "assets/sprites/vcontrols/cursor-item.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Item.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Item, 32x32."
+ },
+ {
+  "name": "cursor-lootall",
+  "file": "assets/sprites/vcontrols/cursor-lootall.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/LootAll.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor LootAll, 32x32."
+ },
+ {
+  "name": "cursor-mail",
+  "file": "assets/sprites/vcontrols/cursor-mail.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Mail.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Mail, 32x32."
+ },
+ {
+  "name": "cursor-mine",
+  "file": "assets/sprites/vcontrols/cursor-mine.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Mine.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Mine, 32x32."
+ },
+ {
+  "name": "cursor-pvp",
+  "file": "assets/sprites/vcontrols/cursor-pvp.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/PVP.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor PVP, 32x32."
+ },
+ {
+  "name": "cursor-picklock",
+  "file": "assets/sprites/vcontrols/cursor-picklock.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/PickLock.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor PickLock, 32x32."
+ },
+ {
+  "name": "cursor-pickup",
+  "file": "assets/sprites/vcontrols/cursor-pickup.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Pickup.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Pickup, 32x32."
+ },
+ {
+  "name": "cursor-repair",
+  "file": "assets/sprites/vcontrols/cursor-repair.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Repair.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Repair, 32x32."
+ },
+ {
+  "name": "cursor-skin",
+  "file": "assets/sprites/vcontrols/cursor-skin.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Skin.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Skin, 32x32."
+ },
+ {
+  "name": "cursor-skinalliance",
+  "file": "assets/sprites/vcontrols/cursor-skinalliance.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/SkinAlliance.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor SkinAlliance, 32x32."
+ },
+ {
+  "name": "cursor-skinhorde",
+  "file": "assets/sprites/vcontrols/cursor-skinhorde.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/SkinHorde.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor SkinHorde, 32x32."
+ },
+ {
+  "name": "cursor-speak",
+  "file": "assets/sprites/vcontrols/cursor-speak.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Speak.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Speak, 32x32."
+ },
+ {
+  "name": "cursor-taxi",
+  "file": "assets/sprites/vcontrols/cursor-taxi.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Taxi.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Taxi, 32x32."
+ },
+ {
+  "name": "cursor-trainer",
+  "file": "assets/sprites/vcontrols/cursor-trainer.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/Trainer.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor Trainer, 32x32."
+ },
+ {
+  "name": "cursor-unableattack",
+  "file": "assets/sprites/vcontrols/cursor-unableattack.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableAttack.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableAttack, 32x32."
+ },
+ {
+  "name": "cursor-unablebuy",
+  "file": "assets/sprites/vcontrols/cursor-unablebuy.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableBuy.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableBuy, 32x32."
+ },
+ {
+  "name": "cursor-unablecast",
+  "file": "assets/sprites/vcontrols/cursor-unablecast.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableCast.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableCast, 32x32."
+ },
+ {
+  "name": "cursor-unablegatherherbs",
+  "file": "assets/sprites/vcontrols/cursor-unablegatherherbs.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableGatherHerbs.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableGatherHerbs, 32x32."
+ },
+ {
+  "name": "cursor-unableinspect",
+  "file": "assets/sprites/vcontrols/cursor-unableinspect.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableInspect.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableInspect, 32x32."
+ },
+ {
+  "name": "cursor-unableinteract",
+  "file": "assets/sprites/vcontrols/cursor-unableinteract.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableInteract.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableInteract, 32x32."
+ },
+ {
+  "name": "cursor-unableitem",
+  "file": "assets/sprites/vcontrols/cursor-unableitem.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableItem.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableItem, 32x32."
+ },
+ {
+  "name": "cursor-unablelootall",
+  "file": "assets/sprites/vcontrols/cursor-unablelootall.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableLootAll.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableLootAll, 32x32."
+ },
+ {
+  "name": "cursor-unablemail",
+  "file": "assets/sprites/vcontrols/cursor-unablemail.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableMail.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableMail, 32x32."
+ },
+ {
+  "name": "cursor-unablemine",
+  "file": "assets/sprites/vcontrols/cursor-unablemine.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableMine.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableMine, 32x32."
+ },
+ {
+  "name": "cursor-unablepvp",
+  "file": "assets/sprites/vcontrols/cursor-unablepvp.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnablePVP.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnablePVP, 32x32."
+ },
+ {
+  "name": "cursor-unablepicklock",
+  "file": "assets/sprites/vcontrols/cursor-unablepicklock.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnablePickLock.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnablePickLock, 32x32."
+ },
+ {
+  "name": "cursor-unablepickup",
+  "file": "assets/sprites/vcontrols/cursor-unablepickup.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnablePickup.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnablePickup, 32x32."
+ },
+ {
+  "name": "cursor-unablepoint",
+  "file": "assets/sprites/vcontrols/cursor-unablepoint.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnablePoint.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnablePoint, 32x32."
+ },
+ {
+  "name": "cursor-unablerepair",
+  "file": "assets/sprites/vcontrols/cursor-unablerepair.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableRepair.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableRepair, 32x32."
+ },
+ {
+  "name": "cursor-unableskin",
+  "file": "assets/sprites/vcontrols/cursor-unableskin.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableSkin.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableSkin, 32x32."
+ },
+ {
+  "name": "cursor-unableskinalliance",
+  "file": "assets/sprites/vcontrols/cursor-unableskinalliance.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableSkinAlliance.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableSkinAlliance, 32x32."
+ },
+ {
+  "name": "cursor-unableskinhorde",
+  "file": "assets/sprites/vcontrols/cursor-unableskinhorde.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableSkinHorde.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableSkinHorde, 32x32."
+ },
+ {
+  "name": "cursor-unablespeak",
+  "file": "assets/sprites/vcontrols/cursor-unablespeak.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableSpeak.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableSpeak, 32x32."
+ },
+ {
+  "name": "cursor-unabletaxi",
+  "file": "assets/sprites/vcontrols/cursor-unabletaxi.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableTaxi.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableTaxi, 32x32."
+ },
+ {
+  "name": "cursor-unabletrainer",
+  "file": "assets/sprites/vcontrols/cursor-unabletrainer.png",
+  "w": 32,
+  "h": 32,
+  "source": {
+   "path": "Interface/Cursor/UnableTrainer.blp",
+   "decoded": "BLP2 palette with 1-bit alpha, read from the .blp (the PNG conversion lost the alpha)"
+  },
+  "kind": "sprite",
+  "scale": 1,
+  "notes": "Cursor UnableTrainer, 32x32."
+ }
+]
