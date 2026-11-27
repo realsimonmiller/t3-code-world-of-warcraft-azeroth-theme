@@ -20,7 +20,8 @@
 .messages-timeline-scroll>div::before{
   content:"Quest Complete";top:calc(22vh - 40px);height:80px;margin-bottom:-80px;
   font:52px/80px var(--f);text-align:center;color:#ffedc2;
-  -webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000;
+  /* the soft black halo lifts the lettering off whatever row it crosses (a bubble's rim, parchment, the work log) */
+  -webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000,0 0 10px #000,0 0 10px #000;
   transition:filter .5s .3s,opacity 2s 1.8s
 }
 .messages-timeline-scroll:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])){
