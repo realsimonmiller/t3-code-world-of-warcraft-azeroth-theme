@@ -52,7 +52,7 @@ sprite may be defined in one file only.
 
 ### Drawing 1.12 art: native size, whole pixels
 
-The `v*` groups (`vframes`, `vcontrols`, `vhud`, `vquest`, `vfx`, `vicons`) are 1x pixel art.
+The `v*` groups (`vframes`, `vcontrols`, `vhud`, `vquest`, `vfx`, `vicons`) are 1x pixel art. The `made` group holds what is not game art: `made/questlog-stone`, the Quest Log's list background, painted by an image model from the game's list pane and prepared by `tools/make-questlog-stone.mjs` (it is drawn with `%lft`, as tall as the pane, with `image-rendering:auto`).
 
 - **Draw it at k = 1** (one texture pixel to one CSS pixel), which is the macros' default for
   these groups. Never a fraction, never `h=`/`w=` that is not the native size.

@@ -1,0 +1,16 @@
+[
+  {
+    "name": "questlog-stone",
+    "file": "assets/sprites/made/questlog-stone.png",
+    "w": 480,
+    "h": 853,
+    "source": {
+      "from": "vframes/questlog-list",
+      "made": "tools/make-questlog-stone.mjs",
+      "model": "Seedream 4.7, given the 1.12 list pane (levels opened up, enlarged four times) and asked to continue it as one tall texture in the same style"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Not game art: the Quest Log's list background as one large picture, painted by an image model from the game's 304x98 list pane, then made greyscale, evened out and darkened to the pane's own levels. The right 48 px fade to the flat colour rgb(11,11,11)."
+  }
+]

@@ -3,13 +3,13 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8118  of   9000  (882 left)
-  20-sidebar.css                                              9136  of  10000  (864 left)
-  30-chat.css                                                 7811  of  11000  (3189 left)
-  40-composer.css                                             9277  of  10000  (723 left)
-  50-panels.css                                               6266  of   8000  (1734 left)
-  60-overlays.css                                             7905  of   9000  (1095 left)
-  70-fx.css                                                   2790  of   4000  (1210 left)
+  00-base.css                                                 8164  of   9000  (836 left)
+  20-sidebar.css                                              9220  of  10000  (780 left)
+  30-chat.css                                                 7834  of  11000  (3166 left)
+  40-composer.css                                             9351  of  10000  (649 left)
+  50-panels.css                                               6321  of   8000  (1679 left)
+  60-overlays.css                                             7916  of   9000  (1084 left)
+  70-fx.css                                                   2808  of   4000  (1192 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
@@ -30,31 +30,30 @@ Data URIs
   --ud sb/rrt (31x20, webp lossless)                           522
   --ue sb/rr (31x206, webp lossless)                          2078
   --uf sb/rl (11x206, webp lossless)                           770
-  --ug sb/list (64x62, webp lossless)                         1970
-  --uh chat/rim (32x32, webp lossless)                         314
-  --ui chat/fill (128x128, webp q80)                          3870
-  --uj chat/log (48x93, webp lossless)                         370
-  --uk vcontrols/chat-input (272x32, webp lossless)           2214
-  --ul cmp/xp-cell (51x10, webp lossless)                      362
-  --um cmp/rec-m (40x43, webp lossless)                       1306
-  --un panels/tmid (64x25, webp lossless)                     1370
-  --uo panels/band (128x42, webp q80)                          778
-  --up ov/box (48x48, webp lossless)                           378
-  --uq fx/rim (46x46, webp lossless)                           346
+  --ug chat/rim (32x32, webp lossless)                         314
+  --uh chat/fill (128x128, webp q80)                          3870
+  --ui chat/log (48x93, webp lossless)                         370
+  --uj vcontrols/chat-input (272x32, webp lossless)           2214
+  --uk cmp/xp-cell (51x10, webp lossless)                      362
+  --ul cmp/rec-m (40x43, webp lossless)                       1306
+  --um panels/tmid (64x25, webp lossless)                     1370
+  --un panels/band (128x42, webp q80)                          778
+  --uo ov/box (48x48, webp lossless)                           378
+  --up fx/rim (46x46, webp lossless)                           346
   inline assets/fonts/azeroth-ui.woff2                       10088
-  data URIs in total                                         35143  of  38000  (2857 left)
+  data URIs in total                                         33173  of  38000  (4827 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        86446  of 100000  (13554 left)
+  css                                                        84787  of 100000  (15213 left)
   budgets add up to 100000 (files 61000, data 38000, spare 1000)
   overruns taken from the spare: 0 of 1000
 
 Atlas
 ------------------------------------------------------------------------------------------
-  theme/wow-azeroth.webp   3584x2176 px, 1133 KB (1.11 MB), quality 96
-  decoded in memory: 29.8 MB (RGBA)
-  sprites: 122 (44 on the rim for T7), gutter 16 px
+  theme/wow-azeroth.webp   3804x2188 px, 1198 KB (1.17 MB), quality 96
+  decoded in memory: 31.8 MB (RGBA)
+  sprites: 123 (45 on the rim for T7), gutter 16 px
   wallpaper: 3200x1800 at 105,0 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
 
 Warnings

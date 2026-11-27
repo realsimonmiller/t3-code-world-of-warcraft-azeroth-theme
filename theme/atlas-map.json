@@ -1,8 +1,8 @@
 {
  "atlas": {
-  "width": 3584,
-  "height": 2176,
-  "bytes": 1160418,
+  "width": 3804,
+  "height": 2188,
+  "bytes": 1226362,
   "gutter": 16
  },
  "wallpaper": {
@@ -22,7 +22,7 @@
    "density": 1
   },
   "base/drop#l@L": {
-   "x": 3571,
+   "x": 3791,
    "y": 0,
    "w": 13,
    "h": 28,
@@ -46,7 +46,7 @@
    "density": 1
   },
   "chat/name#l@L": {
-   "x": 3570,
+   "x": 3790,
    "y": 44,
    "w": 14,
    "h": 42,
@@ -70,7 +70,7 @@
    "density": 1
   },
   "cmp/rec-l@L": {
-   "x": 3496,
+   "x": 3716,
    "y": 102,
    "w": 88,
    "h": 43,
@@ -85,8 +85,16 @@
    "edge": "left",
    "density": 1
   },
+  "made/questlog-stone@L": {
+   "x": 3324,
+   "y": 161,
+   "w": 480,
+   "h": 853,
+   "edge": "right",
+   "density": 1
+  },
   "panels/foot#c": {
-   "x": 201,
+   "x": 169,
    "y": 2144,
    "w": 316,
    "h": 14,
@@ -94,8 +102,8 @@
    "density": 1
   },
   "panels/foot#l@L": {
-   "x": 3572,
-   "y": 161,
+   "x": 3792,
+   "y": 1030,
    "w": 12,
    "h": 14,
    "edge": "right",
@@ -110,8 +118,8 @@
    "density": 1
   },
   "panels/rail-l@L": {
-   "x": 3576,
-   "y": 191,
+   "x": 3796,
+   "y": 1060,
    "w": 8,
    "h": 240,
    "edge": "right",
@@ -126,8 +134,8 @@
    "density": 1
   },
   "panels/title#l@L": {
-   "x": 3578,
-   "y": 447,
+   "x": 3798,
+   "y": 1316,
    "w": 6,
    "h": 25,
    "edge": "right",
@@ -142,16 +150,16 @@
    "density": 1
   },
   "sb/fbl@L": {
-   "x": 3322,
-   "y": 488,
+   "x": 3542,
+   "y": 1357,
    "w": 262,
    "h": 63,
    "edge": "right",
    "density": 1
   },
   "sb/fbm@L": {
-   "x": 3460,
-   "y": 567,
+   "x": 3680,
+   "y": 1436,
    "w": 124,
    "h": 63,
    "edge": "right",
@@ -166,16 +174,16 @@
    "density": 1
   },
   "sb/ftl@L": {
-   "x": 3322,
-   "y": 646,
+   "x": 3542,
+   "y": 1515,
    "w": 262,
    "h": 72,
    "edge": "right",
    "density": 1
   },
   "sb/ftm@L": {
-   "x": 3460,
-   "y": 734,
+   "x": 3680,
+   "y": 1603,
    "w": 124,
    "h": 72,
    "edge": "right",
@@ -230,8 +238,8 @@
    "density": 1
   },
   "vcontrols/chat-tab#l@L": {
-   "x": 3568,
-   "y": 822,
+   "x": 3788,
+   "y": 1691,
    "w": 16,
    "h": 32,
    "edge": "right",
@@ -302,8 +310,8 @@
    "density": 1
   },
   "vcontrols/dialog-button-disabled#l@L": {
-   "x": 3572,
-   "y": 870,
+   "x": 3792,
+   "y": 1739,
    "w": 12,
    "h": 23,
    "edge": "right",
@@ -326,8 +334,8 @@
    "density": 1
   },
   "vcontrols/dialog-button-down#l@L": {
-   "x": 3572,
-   "y": 909,
+   "x": 3792,
+   "y": 1778,
    "w": 12,
    "h": 23,
    "edge": "right",
@@ -358,8 +366,8 @@
    "density": 1
   },
   "vcontrols/dialog-button-up#l@L": {
-   "x": 3572,
-   "y": 948,
+   "x": 3792,
+   "y": 1817,
    "w": 12,
    "h": 23,
    "edge": "right",
@@ -478,8 +486,8 @@
    "density": 1
   },
   "vcontrols/red-button-disabled#l@L": {
-   "x": 3572,
-   "y": 987,
+   "x": 3792,
+   "y": 1856,
    "w": 12,
    "h": 22,
    "edge": "right",
@@ -502,8 +510,8 @@
    "density": 1
   },
   "vcontrols/red-button-down#l@L": {
-   "x": 3572,
-   "y": 1025,
+   "x": 3792,
+   "y": 1894,
    "w": 12,
    "h": 22,
    "edge": "right",
@@ -526,8 +534,8 @@
    "density": 1
   },
   "vcontrols/red-button-highlight-alpha#l@L": {
-   "x": 3572,
-   "y": 1063,
+   "x": 3792,
+   "y": 1932,
    "w": 12,
    "h": 22,
    "edge": "right",
@@ -550,8 +558,8 @@
    "density": 1
   },
   "vcontrols/red-button-up#l@L": {
-   "x": 3572,
-   "y": 1101,
+   "x": 3792,
+   "y": 1970,
    "w": 12,
    "h": 22,
    "edge": "right",
@@ -614,8 +622,8 @@
    "density": 1
   },
   "vcontrols/tab-active#l@L": {
-   "x": 3568,
-   "y": 1139,
+   "x": 3788,
+   "y": 2008,
    "w": 16,
    "h": 32,
    "edge": "right",
@@ -646,8 +654,8 @@
    "density": 1
   },
   "vcontrols/tab-inactive#l@L": {
-   "x": 3568,
-   "y": 1187,
+   "x": 3788,
+   "y": 2056,
    "w": 16,
    "h": 32,
    "edge": "right",
@@ -694,8 +702,8 @@
    "density": 1
   },
   "vframes/dialog-header-3#l@L": {
-   "x": 3560,
-   "y": 1235,
+   "x": 3780,
+   "y": 2104,
    "w": 24,
    "h": 40,
    "edge": "right",
@@ -790,7 +798,7 @@
    "density": 1
   },
   "vhud/castbar-fill": {
-   "x": 533,
+   "x": 501,
    "y": 2144,
    "w": 64,
    "h": 8,
@@ -798,7 +806,7 @@
    "density": 1
   },
   "vhud/castbar-fill-success": {
-   "x": 613,
+   "x": 581,
    "y": 2144,
    "w": 64,
    "h": 8,
@@ -846,7 +854,7 @@
    "density": 1
   },
   "vhud/xpbar-fill": {
-   "x": 693,
+   "x": 661,
    "y": 2144,
    "w": 64,
    "h": 8,
@@ -854,8 +862,8 @@
    "density": 1
   },
   "vhud/xpbar-frame-tile#l@L": {
-   "x": 3578,
-   "y": 1291,
+   "x": 3798,
+   "y": 2160,
    "w": 6,
    "h": 10,
    "edge": "right",
@@ -942,6 +950,14 @@
    "density": 1
   },
   "vquest/gossip-chat": {
+   "x": 3291,
+   "y": 2088,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/quest-active": {
    "x": 105,
    "y": 2144,
    "w": 16,
@@ -949,16 +965,8 @@
    "edge": null,
    "density": 1
   },
-  "vquest/quest-active": {
-   "x": 137,
-   "y": 2144,
-   "w": 16,
-   "h": 16,
-   "edge": null,
-   "density": 1
-  },
   "vquest/quest-available": {
-   "x": 169,
+   "x": 137,
    "y": 2144,
    "w": 16,
    "h": 16,
@@ -1071,58 +1079,53 @@
    "bytes": 552,
    "chars": 764
   },
-  "sb/list": {
-   "var": "--ug",
-   "bytes": 1450,
-   "chars": 1964
-  },
   "chat/rim": {
-   "var": "--uh",
+   "var": "--ug",
    "bytes": 210,
    "chars": 308
   },
   "chat/fill": {
-   "var": "--ui",
+   "var": "--uh",
    "bytes": 2876,
    "chars": 3864
   },
   "chat/log": {
-   "var": "--uj",
+   "var": "--ui",
    "bytes": 250,
    "chars": 364
   },
   "vcontrols/chat-input": {
-   "var": "--uk",
+   "var": "--uj",
    "bytes": 1634,
    "chars": 2208
   },
   "cmp/xp-cell": {
-   "var": "--ul",
+   "var": "--uk",
    "bytes": 244,
    "chars": 356
   },
   "cmp/rec-m": {
-   "var": "--um",
+   "var": "--ul",
    "bytes": 954,
    "chars": 1300
   },
   "panels/tmid": {
-   "var": "--un",
+   "var": "--um",
    "bytes": 1002,
    "chars": 1364
   },
   "panels/band": {
-   "var": "--uo",
+   "var": "--un",
    "bytes": 556,
    "chars": 772
   },
   "ov/box": {
-   "var": "--up",
+   "var": "--uo",
    "bytes": 256,
    "chars": 372
   },
   "fx/rim": {
-   "var": "--uq",
+   "var": "--up",
    "bytes": 234,
    "chars": 340
   }
