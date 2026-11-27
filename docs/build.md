@@ -38,6 +38,12 @@ sprite may be defined in one file only.
   sidebar window starts at y 52 and the header strip moves right when the sidebar is collapsed.
 - Scrollbars are the game's: **16 px wide**, a 16 px knob, 16 px up and down buttons at the ends.
   They must not cut a frame: give a framed scroller padding or put the frame on a parent.
+  A scroll bar with nothing to scroll (`overflow:scroll`) shows the game's greyed arrows. A short
+  scroller can add `animation:sbk linear both;animation-timeline:scroll(self)` (base): the knob
+  then travels from one arrow to the other and the arrow at the end it has reached is greyed.
+  Every scroll step restyles that scroller's children, so not for the conversation.
+- Custom properties named `--u` plus one or two characters (`--u0` … `--ua` …) are the build's
+  data URIs. Do not name your own that way.
 - `00-base` sets two global rules: `*{border-radius:0!important;box-shadow:none!important}`. The
   game has no rounded cards and no soft shadows. When you do want a radius or a glow, write it
   with `!important`; any selector of yours outranks `*`.
