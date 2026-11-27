@@ -1,1 +1,106 @@
 /* 20-sidebar: the quest log: project headers, thread rows and their states, search, footer. */
+
+/* brand row above the window */
+a[aria-label="T3 Code home"] *{color:var(--g)!important}
+
+/* the window: title on the strip */
+[data-slot=sidebar-inner]>div{
+  position:relative;
+  &::after{content:"Quest Log";position:absolute;inset:52px 3px auto 8px;height:22px;line-height:23px;text-align:center;color:var(--g);font-size:13px;pointer-events:none}
+}
+
+/* search and tools, closed by the quest log's top ornament */
+[data-slot=sidebar-group]:not([role]){
+  position:relative;padding-bottom:8px!important;
+  &::after,&::before{content:"";position:absolute;bottom:-18px;pointer-events:none}
+  &::after{left:0;right:0;height:24px;background:%lft(sb/tl#l),%rgt(sb/tr#r),%fit(sb/tl#c)}
+  &::before{left:calc(50% - 30px);z-index:1;%spr(sb/tc)}
+  & div:has(>[data-slot=input-control]){
+    height:26px;border:solid #0000;border-width:0 6px;background:var(--edit);padding-left:1px;
+    &>svg{color:#0000;%spr(controls/search-icon .5)}
+  }
+  & [data-slot=input-control]{background:none!important;border-width:0!important}
+  & input::placeholder{color:#8c8c8c}
+  & [data-sidebar=menu-button]{
+    width:26px!important;height:26px!important;margin-left:2px;background:%fit(controls/recipe-header)!important;
+    &:hover{filter:brightness(1.4)}
+    &:active,&[data-popup-open]{filter:brightness(.75)}
+    &:active svg{translate:1px 1px}
+  }
+}
+
+/* the list sits on the quest log's own dark book page */
+[data-slot=sidebar-inner]>div>div:has(>[data-slot=scroll-area-viewport]){background:%fit(frames/questlog-background)}
+
+/* zone headers (folder mode): grey Friz with the red collapse box */
+[data-testid=sidebar-project-folder]>button{
+  color:#808080!important;font-size:15px;
+  &:hover{color:#fff!important}
+  & span{color:inherit!important}
+  &>svg{display:none}
+  & [data-slot=project-monogram]{width:18px;height:18px;background:%fit(quest/campaign-headericon-open)}
+  &[aria-expanded=false] [data-slot=project-monogram]{background:%fit(quest/campaign-headericon-closed)}
+  & [data-slot=project-monogram] svg{opacity:0}
+}
+
+/* quests */
+[data-thread-item]>div{
+  --tc:var(--g);color:var(--gy)!important;font-size:12px;
+  &:is(:hover,[aria-current=page]){--tc:#fff}
+  & :is(div,span){color:inherit!important}
+  &::before{content:"";position:absolute;left:18px;top:7px;translate:-50%;pointer-events:none}
+  &:is([aria-label*=", Working,"],[aria-label*=", Connecting,"])::before{%spr(sb/qprog h=18)}
+  &:is([aria-label*=", Approval,"],[aria-label*=", Input,"],[aria-label*=", Request,"],[aria-label*=", Waiting,"]){--qc:var(--g);&::before{%spr(sb/bang h=18)}}
+  &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"]){--qc:var(--g);&::before{%spr(sb/turn h=18)}&::after{content:"";position:absolute;inset:0;background:%fit(quest/questlog-quest-glow-yellow),var(--sel);mix-blend-mode:plus-lighter;opacity:0;pointer-events:none}}
+  &:is([aria-label*=", Failed,"],[aria-label*=", Limited,"]){--qc:#ff3b2b;&::before{%spr(fx/classic-targeting-skull h=18)}}
+  & span:has(>svg.lucide){
+    font-size:11px;gap:3px;color:var(--qc,#ccc)!important;
+    &>svg{display:none}
+    &::before{content:"(";margin-right:-3px}
+    &::after{content:")";margin-left:-3px}
+  }
+  & button[aria-label="Settle thread"]{color:var(--g)!important;&:hover{color:#fff!important}}
+}
+/* card rows: title first, project and branch as the quest's objectives */
+[data-testid=sidebar-row-card]>div{
+  height:auto!important;display:flex;flex-direction:column;padding:6px 8px 7px 33px!important;
+  &>div{margin:0!important;height:17px}
+  &>div:nth-child(2){order:-1;height:20px;font-size:13px;color:var(--tc)!important}
+}
+[data-testid=sidebar-row-folder]{
+  &::before{left:24px;top:9px}
+  &>div:first-child>span:first-child{font-size:13px;color:var(--tc)!important}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  [data-thread-item]>div{
+    &:is([aria-label*=", Working,"],[aria-label*=", Connecting,"])::before{animation:sbp 1.4s ease-in-out infinite alternate}
+    &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"])::after{animation:sbf 2s ease-out}
+  }
+}
+@keyframes sbp{to{opacity:.35}}
+@keyframes sbf{15%,30%{opacity:1}}
+
+/* shelf headers: pinned, working, settled */
+li[data-testid$=-header]>button{
+  color:#808080!important;font-size:13px;gap:6px;
+  &:hover{color:#fff!important}
+  & span{color:inherit!important}
+  & span[aria-hidden]{background:#80808040}
+  &>svg{display:none}
+  &::before{content:"";flex:none;width:18px;height:18px;background:%fit(quest/campaign-headericon-open)}
+  &[aria-expanded=false]::before{background:%fit(quest/campaign-headericon-closed)}
+}
+
+/* footer: the micro menu */
+[data-slot=sidebar-footer]{
+  position:relative;padding-top:8px!important;
+  &::before{content:"";position:absolute;left:0;right:0;top:-16px;height:18px;background:%lft(sb/bd#l),%rgt(sb/bd#r),%fit(sb/bd#c);pointer-events:none}
+  & li{width:30px;height:39px}
+  & [data-sidebar=menu-button]{
+    width:30px!important;height:39px!important;padding:0 0 2px!important;justify-content:center;background:%fit(hud/micromenu-buttonbg-up)!important;
+    &:hover{filter:brightness(1.4)}
+    &:active{background:%fit(hud/micromenu-buttonbg-down)!important}
+    &:active svg{translate:1px 1px}
+  }
+}

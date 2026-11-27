@@ -55,7 +55,7 @@
   "sidebarRowSelected": "#3a2e0c",
   "sidebarBorder": "#000000",
   "terminalBackground": "#0b0a09",
-  "terminalForeground": "#e6e6e6",
+  "terminalForeground": "#f2f2f2",
   "terminalCursor": "#ffd100",
   "terminalSelection": "#4c3c10",
   "terminalScrollbar": "#4a4338",

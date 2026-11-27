@@ -1,1 +1,126 @@
 /* 30-chat: header breadcrumb, messages, work log, code blocks, changed files, approval requests. */
+
+:root{
+  /* quest-tan parchment: tinted edges from the atlas, the shared fill multiplied to tan */
+  --cp:%top(chat/parch#t) border-box,%bot(chat/parch#b) border-box,%lft(chat/parch#ml) padding-box,%rgt(chat/parch#mr) padding-box,%tile(my/parch-fill) padding-box content-box #ffe1ce;
+  --nar:"Arial Narrow","Nimbus Sans Narrow","Liberation Sans Narrow","Roboto Condensed",sans-serif;
+  --ol:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000;
+  --qt:1px 1px 0 #7d590d;
+}
+
+/* header: a window title bar */
+[data-chat-header]{
+  & ol{font-size:13px;gap:8px}
+  & li{color:#b3b3b3}
+  & li button{color:inherit;&:hover{color:#fff}}
+  & li:nth-child(2){color:#7d6a3a}
+  & li[aria-current],& h2{color:var(--g)}
+  & [data-thread-title-chevron]{color:var(--g);opacity:.8}
+}
+
+/* assistant message: quest text on parchment */
+[data-message-role=assistant] .chat-markdown{
+  background:var(--cp);background-blend-mode:normal,normal,normal,normal,multiply;
+  border-width:10px 0;padding:16px 28px 14px;color:var(--ink);font-size:15px;line-height:1.6;
+  & :is(h1,h2,h3,h4){color:#000!important;text-shadow:var(--qt);font-weight:400;line-height:1.25;margin:.9em 0 .35em;font-variant:small-caps}
+  & h1{font-size:24px}
+  & h2{font-size:21px}
+  & h3{font-size:18px}
+  & h4{font-size:16px}
+  & >:first-child{margin-top:0}
+  & strong{color:#000!important;font-weight:700}
+  & li::marker{color:#7d590d}
+  & a{color:#8a1500;text-decoration:underline 1px #8a150088;text-underline-offset:3px;&:hover{color:#c02000;text-decoration-color:currentColor}}
+  & [data-inline-code]{background:#9c6a3047!important;color:#3a2108;border:1px solid #7d590d40;padding:0 4px;font-size:.84em}
+  & blockquote{border-left:3px solid #7d590d99;padding-left:14px;color:#4c2e00;font-style:italic}
+  & hr{height:18px;border:0;margin:14px auto;width:78%;background:%h3(chat/hr h=18)}
+  & table{border-collapse:collapse;width:100%}
+  & :is(th,td){border:0;border-bottom:1px solid #2e1f0f40;padding:5px 10px 5px 0;text-align:left}
+  & th{color:#000!important;text-shadow:var(--qt);font-weight:400;font-size:16px;border-bottom:2px solid #5a3a14;background:#8c5a2a24}
+  & th,& td:first-child{padding-left:8px}
+}
+
+/* code block: an item tooltip */
+.chat-markdown .chat-markdown-codeblock{
+  position:relative;background:var(--nv)!important;border:5px solid #0000!important;border-image:var(--tip)!important;border-radius:5px!important;color:#fff;margin:12px 0;
+  &::before{content:attr(data-language);position:absolute;left:34px;top:7px;color:#1eff00;font:14px var(--f);text-transform:capitalize}
+  & pre{background:none!important;padding:6px 12px 12px!important;font-size:13px}
+  & button{background:none!important;color:#bf9c00}
+}
+.chat-markdown-codeblock-header{padding:6px 6px 0 12px!important}
+:is([data-language=ts],[data-language=typescript])::before{content:"TypeScript"!important}
+:is([data-language=js],[data-language=javascript])::before{content:"JavaScript"!important}
+:is([data-language=sh],[data-language=bash],[data-language=shell])::before{content:"Shell"!important}
+
+/* user message: a say bubble with the tail */
+[data-user-message-bubble]{
+  color:#fff;font-size:14px;line-height:1.55;overflow:visible!important;
+  &::after{content:"";position:absolute;right:30px;bottom:-35px;%spr(frames/chat-bubble-tail 0.375);pointer-events:none}
+}
+[data-user-message-attribution] [data-user-message-bubble]{
+  & span{color:#fff}
+  & span:first-of-type{color:var(--g)}
+}
+
+/* work log: combat-log lines on a chat-frame wash */
+[data-timeline-row-kind]:not([data-timeline-row-kind=message]){
+  background:#000000b8;padding:2px 8px;margin-inline:4px;font-family:var(--nar);font-size:14px;color:#fff;
+  & .text-secondary-label,& .text-muted-foreground{color:inherit}
+  & .text-sm{font-size:14px}
+  & button{color:var(--g)}
+  & [data-slot=tooltip-trigger].tabular-nums{color:#999;font:12px var(--nar)}
+}
+[data-v2-item-type=reasoning]{color:#bfbfbf}
+[data-v2-item-type=command_execution]{color:#57a3ff}
+[data-v2-item-type=system_notice]{color:#ffff00}
+[data-timeline-row-kind=work-toggle]{color:#4dff4d}
+[data-v2-item-type=error]{
+  color:#ff2020;
+  & .text-destructive{color:#ff2020;font-size:15px}
+  & p{color:#e5e5e5}
+  & span.w-6{background:%fit(quest/questlog-questtypeicon-questfailed);& svg{visibility:hidden}}
+}
+
+/* approval request: a quest accept dialog */
+[data-timeline-row-kind]:has([data-v2-item-type=approval_request]){background:none;padding:0}
+[data-v2-item-type=approval_request]{
+  border:12px solid #0000;border-image:var(--dlg);background:%tile(my/parch-fill) padding-box #ffe1ce;background-blend-mode:multiply;padding:10px 16px;color:var(--ink);text-shadow:none;font:15px var(--f);
+  & code{color:var(--ink);font-size:13px}
+  & .text-warning{color:#ac0303}
+  & [data-slot=inline-button]{height:22px;padding:0 14px;min-width:96px;justify-content:center;font:12px var(--f)}
+  & [data-slot=menu-trigger]{color:#4c2e00}
+  &::before{content:attr(aria-label);display:block;color:#000;text-shadow:var(--qt);font-size:18px;margin-bottom:6px}
+}
+
+/* error alert: the game's red error text */
+[data-slot=alert][data-variant=error]{
+  background:#000d!important;border:5px solid #0000!important;border-image:var(--tip)!important;
+  & [data-slot=alert-description],& svg{color:#ff2020!important;font-size:15px}
+}
+
+/* changed files: quest rewards */
+[data-changed-files-state]{
+  background:%fit(quest/questdetails-rewardsoverlay),#2b1205!important;
+  & [data-changed-files-header]{background:%h3(chat/band h=44),#2b1205!important;min-height:44px;padding:0 20px}
+  & [data-changed-files-header] span:first-child{color:var(--g);font:16px var(--f);text-shadow:var(--sh)}
+  & [role=group] span{font:bold 14px var(--nar);text-shadow:var(--ol)}
+  & [aria-label="Open diff"]{background:var(--btn)!important;border:solid #0000!important;border-width:0 6px!important;color:var(--g)!important;height:22px;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
+}
+[data-changed-file-row]>button{
+  height:32px;background:%h3(chat/plate h=32);color:#fff;
+  &:hover{background:var(--hov),%h3(chat/plate h=32)}
+  & .truncate{font:13px var(--f);color:#fff}
+  &>svg:last-of-type{width:26px!important;height:26px!important;padding:6px;background:%fit(quest/bags-item-slot64)}
+}
+
+/* timeline odds and ends */
+[data-v2-item-type][role=button]:hover{background:var(--hov)}
+[data-scroll-to-end]{background:var(--btn)!important;border:solid #0000!important;border-width:0 6px!important;color:var(--g)!important;backdrop-filter:none!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
+[data-assistant-citation-chip]{background:#9c6a3047!important;color:var(--ink)!important;border:1px solid #7d590d66!important}
+:is(.chat-markdown,[data-user-message-bubble]) img{border:4px solid #0000;border-image:var(--inset)}
+[data-inline=true]{
+  & h1{color:var(--g);font-size:30px;text-shadow:2px 2px 0 #000}
+  & [data-draft-project-trigger]{color:#fff;text-decoration:underline dotted 1px #ffd10099}
+  &+p button{color:#bf9c00;&:hover{color:#fff}}
+}
+[data-minimap-strip]{background:#bf9c00!important}

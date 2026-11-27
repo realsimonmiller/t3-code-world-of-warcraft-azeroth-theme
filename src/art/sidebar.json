@@ -1,0 +1,9 @@
+{
+  "sb/tl": {"from": "quest/questlog-topdetail", "crop": [0, 0, 100, 24], "slice": {"top": 0, "right": 4, "bottom": 0, "left": 28}},
+  "sb/tr": {"from": "quest/questlog-topdetail", "crop": [160, 0, 100, 24], "slice": {"top": 0, "right": 28, "bottom": 0, "left": 4}},
+  "sb/tc": {"from": "quest/questlog-topdetail", "crop": [100, 0, 60, 24]},
+  "sb/bd": {"from": "quest/questlog-bottomdetail", "slice": {"top": 0, "right": 28, "bottom": 0, "left": 28}},
+  "sb/qprog": {"from": "quest/questturnin", "crop": [9, 2, 17, 28], "saturate": 0, "darken": 1.1},
+  "sb/turn": {"from": "quest/questturnin", "crop": [9, 2, 17, 28]},
+  "sb/bang": {"from": "quest/questnormal", "crop": [20, 3, 26, 60]}
+}

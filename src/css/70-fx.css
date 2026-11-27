@@ -1,1 +1,47 @@
-/* 70-fx: state effects: cast bar, quest complete banner, proc glow, low-health vignette. */
+/* 70-fx: page-wide state effects and motion: Quest Complete banner, low-health vignette, needs-you glow, drifting clouds, window entrance. */
+
+/* 1. Quest Complete. A one-shot transition armed while the open thread works (working row present in this
+   scroller) and released when it goes. Transitions never run on first render, and the scroller remounts on a
+   thread switch, so opening or switching threads shows nothing. filter:opacity fades in, opacity fades out. */
+.messages-timeline-scroll::before{
+  content:"Quest Complete";display:flex;align-items:center;justify-content:center;
+  position:sticky;top:24vh;z-index:20;width:440px;height:112px;margin:0 auto -112px;pointer-events:none;
+  font:32px/1 var(--f);color:var(--g);text-shadow:2px 2px 0 #000;
+  background:%top(fx/levelup-bar-gold),%bot(fx/levelup-bar-gold),%fit(fx/bossbanner-bgbanner-mid);
+  opacity:0;filter:opacity(1);scale:1;
+  transition:filter .4s,scale .4s cubic-bezier(.2,1.4,.4,1),opacity 1s linear 2.3s
+}
+.messages-timeline-scroll:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live]))::before{opacity:1;filter:opacity(0);scale:.6 .2;transition:none}
+:root:has([data-slot=alert][data-variant=error],[data-sidebar-row][aria-current=page]:is([aria-label*=", Failed"],[aria-label*=", Limited"])){
+  & .messages-timeline-scroll::before{transition:none}
+  /* 2. Low health: the real full-screen texture, additive (screen), over the windows, under popups */
+  & [data-slot=sidebar-wrapper]::after{
+    content:"";position:fixed;inset:0;z-index:40;pointer-events:none;
+    background:%fit(fx/low-health);mix-blend-mode:screen;opacity:.35
+  }
+}
+
+/* 3. Needs you: a glow behind the approval dialog; the proc glow on the Send slot while a question waits */
+[data-v2-item-type=approval_request]{position:relative}
+[data-v2-item-type=approval_request]::after,form:has([data-slot=composer-banner]) [data-chat-composer-footer] button[type=submit]::after{
+  content:"";position:absolute;inset:-24px -30px;z-index:-1;pointer-events:none;background:%fit(fx/loottoast-glow)
+}
+form:has([data-slot=composer-banner]) [data-chat-composer-footer] button[type=submit]::after{inset:-10px;z-index:1;background:%fit(fx/classic-icon-alert-glow)}
+
+/* 4. The world breathes: one fixed layer of real clouds behind every window */
+body::before{
+  content:"";position:fixed;top:-10vh;left:0;width:130vw;height:70vh;z-index:-1;pointer-events:none;
+  background:%fit(fx/clouds);opacity:.12
+}
+
+@media (prefers-reduced-motion:no-preference){
+  [data-slot=sidebar-wrapper]::after{animation:fxlh .52s ease-in-out 6 alternate}
+  [data-v2-item-type=approval_request]::after,form:has([data-slot=composer-banner]) [data-chat-composer-footer] button[type=submit]::after{animation:fxpg 1s ease-in-out infinite alternate}
+  body::before{will-change:transform;animation:fxcl 120s ease-in-out infinite alternate}
+  /* 5. Windows open as the game's frames do: a fast fade */
+  :is([data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup],[data-slot=dialog-popup],[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup])[data-open]{animation:fxin .15s ease-out}
+}
+@keyframes fxlh{from{opacity:1}to{opacity:.15}}
+@keyframes fxpg{from{opacity:1}to{opacity:.45}}
+@keyframes fxcl{to{transform:translateX(-30vw)}}
+@keyframes fxin{from{opacity:0}}

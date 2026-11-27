@@ -1,1 +1,92 @@
 /* 50-panels: right panel (tabs, file and diff surfaces), terminal drawer, thread details card. */
+
+:root{
+  /* small square game button: action slot rim on its dark fill, its hover light, its pressed glow */
+  --sq:%fit(hud/actionbar-iconframe),%fit(hud/actionbar-iconframe-background);
+  --sqh:%fit(hud/actionbar-iconframe-mouseover);
+  --sqp:%fit(hud/actionbar-iconframe-down);
+  /* chat tab, selected: the additive glow over the tab */
+  --cts:%h3(controls/chat-tab-selected h=24),%h3(controls/chat-tab h=24);
+}
+
+/* ---- thread details card: the objective tracker, no box ---- */
+[data-thread-details-card]{
+  border:0!important;border-image:none!important;border-radius:0!important;
+  background:linear-gradient(90deg,#0000,#0009 22%)!important;
+  font-size:13px;
+  & section{
+    border:0!important;padding:0 0 6px!important;
+    /* section header: gold name over the real header line art */
+    &::before{content:attr(aria-label);display:block;height:36px;padding:11px 0 0 14px;margin-bottom:2px;background:%fit(quest/questtracker-primary-objective-header);color:var(--g);font-size:14px}
+    & :is(button,[data-composer-context-control],[role=group]){height:24px!important;background:none!important;border:0!important}
+    & [data-composer-context-control]{padding-left:20px}
+  }
+  & button{
+    padding-left:20px;color:var(--g)!important;
+    &:hover{color:#fff!important}
+    &:disabled{filter:none;color:#808080!important;& svg{color:#808080}}
+    &[aria-haspopup=menu]{padding:0;width:28px}
+  }
+  & svg{color:#bf9c00}
+  /* values are white objective lines behind the tracker nub */
+  & [data-composer-label]{color:#fff;display:flex;align-items:center;gap:4px;&::before{content:"";flex:none;%spr(quest/objective-nub)}}
+  & [data-slot=select-label]{padding-left:20px;background:none!important}
+  & [data-slot=tooltip-trigger][class~=truncate]{color:#ccc}
+  & [aria-hidden][class~=w-px]{display:none}
+}
+
+/* ---- square game buttons: window toggles, panel toolbar, terminal tools ---- */
+:is([data-panel-layout-controls],[data-workspace-titlebar-controls]>span,[data-surface-subheader]) button:is([data-slot=toggle],[aria-pressed]),[data-thread-terminal-drawer] [data-slot=popover-trigger]{
+  width:24px!important;height:24px!important;padding:5px!important;background:var(--sq)!important;border:0!important;
+  & svg{width:14px;height:14px}
+  &:hover{background:var(--sqh),var(--sq)!important}
+  &[aria-pressed=true]{background:var(--sqp),var(--sq)!important}
+  &:active{translate:1px 1px}
+}
+
+/* ---- right panel: a second game window ---- */
+[data-workspace-area=panel]{
+  --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
+  /* the frame lies behind the content: nothing is covered; the code inset stops short of the rim */
+  &::after{z-index:-1!important}
+  & :is(.diff-render-surface,.file-preview-virtualizer){--code-background:#0000;background:linear-gradient(var(--nv),var(--nv)) 0 0/calc(100% - 6px) calc(100% - 6px) no-repeat}
+  & aside{border-color:#0000!important;background:#0006!important}
+}
+[data-right-panel-tabbar]{padding-left:10px!important}
+[data-right-panel-tab-list] [class~=items-center]{align-items:flex-end}
+/* tabs: the game's frame tabs hanging from the title strip */
+[data-active-tab]{
+  position:relative;isolation:isolate;height:26px;padding:0 12px 0 8px;background:none!important;border:0!important;color:var(--g)!important;font-size:12px;
+  &::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:%h3(controls/tab h=26);scale:1 -1}
+  &:hover{color:#fff!important;&::before{filter:brightness(1.4)}}
+}
+[data-active-tab=true]{height:30px;color:#fff!important;&::before{background:%h3(controls/tab-active h=30)}}
+[aria-label="Add panel surface"]{
+  & svg{opacity:0}
+  &::after{content:"";position:absolute;left:3px;top:3px;%spr(controls/expand)}
+  &:hover{filter:brightness(1.4)}
+}
+/* breadcrumb and toolbar row */
+[data-surface-subheader]{
+  border:0!important;background:var(--div)!important;
+  & nav *{color:var(--g)}
+  & li:last-child *{color:#fff}
+  & [data-slot=toggle-group],& [data-slot=separator]{background:none!important}
+}
+
+/* ---- terminal drawer: the chat frame showing the combat log ---- */
+aside[data-thread-terminal-drawer]{
+  border:0!important;
+  &::before{border:0!important;border-image:none!important;background:#0b0a09!important;inset:24px 8px 8px 4px;outline:3px solid #0b0a0966}
+  /* the chat tab, named after the drawer */
+  &::after{content:attr(aria-label);position:absolute;top:0;left:14px;height:24px;padding:8px 18px 0;font-size:11px;color:var(--g);pointer-events:none;background:var(--cts)}
+  &>div:first-child:hover{background:var(--div)!important}
+  &>div:last-child{padding:27px 11px 11px 7px}
+  & [data-slot=popover-trigger]{width:21px!important;height:21px!important;padding:4px!important;margin-left:2px;&+div{display:none}}
+  & :is([class~=border],[class*=border-b]):not(button){border-color:#0000!important;background:none!important}
+  & [class*="group/tab"]{
+    position:relative;isolation:isolate;color:var(--g)!important;
+    &::before{content:"";position:absolute;inset:-6px 0 6px;z-index:-1;opacity:.5;background:%h3(controls/chat-tab h=24)}
+    &[class~=bg-accent]{background:none!important;color:#fff!important;&::before{opacity:1;background:var(--cts)}}
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "controls/chat-edit-box": {
+    "slice": { "top": 12, "right": 12, "bottom": 12, "left": 12 },
+    "uri": { "format": "webp", "quality": 65 }
+  },
+  "hud/actionbar-background-nineslice": {
+    "uri": { "format": "webp", "lossless": true }
+  }
+}

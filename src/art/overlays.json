@@ -1,0 +1,9 @@
+{
+  "ov/tip": {"from": "frames/tooltip", "resize": 2, "kernel": "nearest", "uri": {"format": "webp", "lossless": true}},
+  "ov/menu": {"from": "controls/dropdown-menu-bg", "opacity": 0.93, "slice": {"top": 40, "right": 40, "bottom": 40, "left": 40}, "uri": {"format": "avif", "quality": 50}},
+  "controls/gold-button": {"resize": {"h": 64}, "slice": {"left": 36, "right": 36}},
+  "controls/gold-button-highlight": {"resize": {"h": 64}},
+  "controls/red-button-disabled": {"resize": {"h": 64}, "slice": {"left": 36, "right": 36}},
+  "controls/dropdown-hover": {"slice": {"left": 24, "right": 56}},
+  "controls/slider-minimal-track": {"slice": {"left": 11, "right": 11}}
+}

@@ -1,0 +1,42 @@
+{
+  "chat/parch": {
+    "from": "frames/parchment-panel",
+    "squeeze": {
+      "from": {
+        "top": 96,
+        "right": 88,
+        "bottom": 96,
+        "left": 88
+      },
+      "to": {
+        "top": 40,
+        "right": 30,
+        "bottom": 40,
+        "left": 30
+      }
+    },
+    "tint": "#ffe1ce",
+    "saturate": 0.75
+  },
+  "chat/hr": {
+    "from": "quest/classic-horizontal-break",
+    "slice": {
+      "left": 64,
+      "right": 64
+    }
+  },
+  "chat/plate": {
+    "from": "quest/questitemborder",
+    "slice": {
+      "left": 12,
+      "right": 12
+    }
+  },
+  "chat/band": {
+    "from": "quest/questlog-reward-header-top",
+    "slice": {
+      "left": 180,
+      "right": 180
+    }
+  }
+}

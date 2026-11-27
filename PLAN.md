@@ -17,9 +17,12 @@ buttons, tooltip borders, chat bubbles, the action bar and its gryphons, quest `
 the cast bar, and a real Azeroth vista behind it all.
 
 - Theme id: `wow-azeroth`. Name: `Azeroth`. Appearance: dark.
-- Art era: the modern high-resolution interface (Dragonflight and later). Classic-era textures are
-  64 to 256 px and go soft on a retina screen; the modern sheets are drawn at 2x. Where an iconic
-  piece exists only in classic art, we use the classic one.
+- Art era: **the original 1.12 interface.** Simon supplied the game's own 1.12 interface files on
+  27 Nov 2026 (every texture, 2,684 icons, and the game's layout code) and wants them used
+  wherever possible. They are the first choice for every piece. The art is drawn for 1x, so it is
+  shown at its native size and is softer on a 2x screen than modern art would be; that is the
+  authentic look and we do not upscale or repaint it. Modern-era art (cut during the groundwork)
+  fills a gap only where 1.12 has nothing, and each such gap is listed in the README.
 
 ## 2. What T3 allows, and how we get real art past it
 
@@ -54,9 +57,10 @@ Budget: about 50,000 characters for rules and about 45,000 for data URIs. Atlas 
 
 ## 3. Where the art comes from
 
-- **Interface textures:** Blizzard's `Interface/` art, read from public mirrors used by addon
-  authors ([Gethe/wow-ui-textures](https://github.com/Gethe/wow-ui-textures), wago.tools). Atlas
-  coordinates come from the game's `UiTextureAtlasMember` table.
+- **Interface textures:** the 1.12 `Interface/` folder Simon supplied (`assets/raw/vanilla`, not in
+  git), cut with the texture coordinates from the game's own FrameXML layout code into the
+  `v*` sprite groups. The groundwork's modern-era cuts (from wago.tools, groups without the `v`)
+  remain as gap fillers.
 - **Layout facts** (sizes, colours, which font where): Blizzard's interface code,
   [Gethe/wow-ui-source](https://github.com/Gethe/wow-ui-source). We calibrate from the source,
   not from memory.
@@ -180,8 +184,9 @@ Sub-agents run in parallel within a phase. Each owns its own files.
 - [x] Reference theme studied, T3 limits read from the app itself
 - [x] Atlas technique confirmed in T3's client code (`--theme-background-image` is a plain `url()` variable on `<html>`)
 - [x] Phase 1: groundwork (harness, 508 sprites cut from current game files, wallpaper chosen: the Hallowfall concept painting, interface reference notes)
-- [ ] Phase 2: foundation
-- [ ] Phase 3: parts
-- [ ] Phase 4: state effects
+- [x] Phase 2: foundation (build tool, atlas, fonts, wallpaper, shared frames and controls)
+- [x] Phase 3, round 1: structure of every part, built on modern-era art
+- [ ] Phase 3, round 2: re-skin every part with the 1.12 art (pieces being cut now)
+- [ ] Phase 4: state effects (mechanics in progress)
 - [ ] Phase 5: review and polish
 - [ ] Phase 6: ship
