@@ -18,23 +18,23 @@
   /* ring, title bar with its close socket, stone strip: the top 72 rows, left and right halves */
   &::after{content:"Quest Log";position:absolute;top:40px;left:0;right:0;height:72px;padding:15px 30px 0 70px;line-height:14px;text-align:center;font-size:12px;color:#fff;z-index:-1;background:%rgt(sb/ftr),%lft(sb/ftl);pointer-events:none}
   &>div{
-    padding-bottom:11px;
+    padding-bottom:7px;
     /* side rails and the scroll channel, repeated at native size */
     &::before,&::after{content:"";position:absolute;pointer-events:none}
-    &::before{inset:112px 0 4px;z-index:-1;background:%img(sb/rrt) 100% 0 no-repeat,%img(sb/rr) 100% 20px repeat-y,%img(sb/rl) 7px 0 repeat-y}
-    /* the list pane's dark stone */
-    &::after{inset:112px 31px 35px 18px;z-index:-2;background:%tile(vframes/dark-tile)}
+    &::before{inset:112px 0 63px;z-index:-1;background:%img(sb/rrt) 100% 0 no-repeat,%img(sb/rr) 100% 20px repeat-y,%img(sb/rl) 7px 0 repeat-y}
+    /* the list pane: the flat dark of the game's list area (its mean colour) */
+    &::after{inset:112px 31px 30px 18px;z-index:-2;background:#0c0c0c}
     &>:nth-child(2){margin:26px 12px 0 70px;width:auto!important}
-    &>:nth-child(3){margin:20px 15px 15px 18px;width:auto!important}
+    &>:nth-child(3){margin:9px 9px 3px 18px;width:auto!important}
   }
 }
 & [data-slot=sidebar-rail]::after{opacity:0}
 /* wider than the art (351 px): native copies of the frame's middle (124 px), never stretched.
    Each box holds three, one per background box (border, padding, content), sized from --sidebar-width so nothing spills. */
 & [data-slot=sidebar-group]:not([role]){--fm:%lft(sb/ftm);--fl:192px}
-& [data-slot=sidebar-footer]{--fm:%lft(sb/fbm);--fl:262px;& li:first-child{--fl:260px;--fb:-18px}}
+& [data-slot=sidebar-footer]{--fm:%lft(sb/fbm);--fl:262px;& li:first-child{--fl:244px;--fb:-7px}}
 & [data-slot=sidebar-group]:not([role]),& [data-slot=sidebar-group]:not([role])>div,& [data-slot=sidebar-footer] :is(ul,li:first-child){&::before,&::after{content:"";position:absolute;top:-38px;height:72px;--fw:calc(var(--sidebar-width) - 352px - var(--fo));left:calc(var(--fl) + var(--fo));width:clamp(0px,var(--fw),372px);border-left:clamp(0px,var(--fw),124px) solid #0000;padding-left:clamp(0px,var(--fw) - 124px,124px);z-index:-1;background:var(--fm) border-box,var(--fm) padding-box,var(--fm) content-box;pointer-events:none}}
-& [data-slot=sidebar-footer] :is(ul,li:first-child){&::before,&::after{top:auto;bottom:var(--fb,-7px);height:63px}}
+& [data-slot=sidebar-footer] :is(ul,li:first-child){&::before,&::after{top:auto;bottom:var(--fb,0px);height:63px}}
 & [data-slot=sidebar-group]:not([role]){&::before{--fo:0px}&::after{--fo:372px}&>div::before{--fo:744px}&>div::after{--fo:1116px}}
 & [data-slot=sidebar-footer]{& ul::before{--fo:0px}& ul::after{--fo:372px}& li:first-child::before{--fo:744px}& li:first-child::after{--fo:1116px}}
 /* ---- end of window structure ---- */
@@ -55,8 +55,11 @@
     &:active svg{translate:1px 1px}
   }
 }
-/* the list; "No threads found" in white GameFontHighlight like "No Active Quests" */
-& [data-slot=sidebar-group][role]{padding-right:8px!important;&>p{color:#fff}}
+/* the list scrolls with the real scrollbar, standing in the frame's channel: the up button in the top socket, the down
+   button in the bottom one, the knob between (base draws them); it shows only when the list overflows */
+& [data-slot=scroll-area-viewport]{overflow:hidden auto!important;scrollbar-width:auto!important;scrollbar-gutter:stable;mask-image:none!important;--track:none;&::-webkit-scrollbar{display:block!important}}
+/* "No threads found" in white GameFontHighlight like "No Active Quests" */
+& [data-slot=sidebar-group][role]{padding:11px 0 0 8px!important;&>p{color:#fff}}
 
 /* zone headers (folder mode, shelves): grey GameFontNormal with the real plus and minus buttons */
 & [data-testid=sidebar-project-folder]>button,& li[data-testid$=-header]>button{
@@ -75,12 +78,13 @@
 /* quests (and search hits): gold GameFontNormal titles, white when hovered or selected, the real title highlight */
 & :is([data-sidebar-row],[role=option])[aria-label]{
   --tc:var(--g);--bt:8px;color:var(--gy)!important;font-size:11px;background:none!important;
-  &:hover{--tc:#fff;--band:%fit(vcontrols/quest-title-highlight-alpha)}
-  &[aria-current=page]{--tc:#fff;--band:%fit(sb/sel)}
+  /* hover is the faint highlight, selection the strong one */
+  &:hover{--tc:#fff;--bo:.3;--band:%fit(vcontrols/quest-title-highlight-alpha)}
+  &[aria-current=page]{--tc:#fff;--bo:1;--band:%fit(sb/sel)}
   & :is(div,span){color:inherit!important}
   /* the quest mark: gossip ! and ?, a grey ? for unfinished, the skull for failed */
   &::before{content:"";position:absolute;left:10px;top:var(--bt);width:16px;height:16px;background:var(--qm,none);pointer-events:none}
-  &::after{content:"";position:absolute;left:0;right:0;top:var(--bt);height:16px;background:var(--band,none);image-rendering:auto;pointer-events:none}
+  &::after{content:"";position:absolute;left:0;right:0;top:var(--bt);height:16px;background:var(--band,none);opacity:var(--bo,1);image-rendering:auto;pointer-events:none}
   &:is([aria-label*=", Working,"],[aria-label*=", Connecting,"]){--qm:%at(vquest/quest-active);&::before{filter:grayscale(1) brightness(1.15)}}
   &:is([aria-label*=", Approval,"],[aria-label*=", Input,"],[aria-label*=", Request,"],[aria-label*=", Waiting,"]){--qm:%at(vquest/quest-available)}
   &:is([aria-label*=", Done,"],[aria-label*=", Completed,"],[aria-label*=", Woke,"]){--qm:%at(vquest/quest-active);&:not(:hover,[aria-current=page]){--band:%fit(sb/sel);&::after{opacity:0}}}
@@ -98,7 +102,7 @@
 & [role=option][aria-label]{
   position:relative;--bt:10px;
   &:has(>span>span+span){--bt:6px}
-  &[aria-selected=true]:not([aria-current]){--tc:#fff;--band:%fit(vcontrols/quest-title-highlight-alpha)}
+  &[aria-selected=true]:not([aria-current]){--tc:#fff;--bo:.3;--band:%fit(vcontrols/quest-title-highlight-alpha)}
   & .font-medium{font-size:12px;color:var(--tc)!important}
 }
 /* card rows: title first, project and branch under it like objectives */
@@ -117,19 +121,18 @@
   &>div:first-child>span:first-child{font-size:12px;color:var(--tc)!important}
 }
 
-/* footer: blank micro buttons in the bottom bar's sockets, T3's icons on them */
+/* footer: the whole bottom bar inside the window; T3's buttons are red panel buttons (22 px, native) in its first socket,
+   where the game has Abandon Quest */
 & [data-slot=sidebar-footer]{
-  padding:0 0 0 2px!important;
-  /* the bottom bar with the channel's lower socket */
-  &::before{content:"";position:absolute;left:0;right:0;bottom:-7px;height:63px;z-index:-1;background:%rgt(sb/fbr),%lft(sb/fbl);pointer-events:none}
-  & ul{gap:1px}
-  & li{width:32px;height:41px}
+  padding:0 0 0 18px!important;
+  &::before{content:"";position:absolute;left:0;right:0;bottom:0;height:63px;z-index:-1;background:%rgt(sb/fbr),%lft(sb/fbl);pointer-events:none}
+  & ul{gap:0}
+  & li{width:25px;height:22px}
   & [data-sidebar=menu-button]{
-    --mf:%at(sb/mup);
-    width:32px!important;height:41px!important;padding:0 0 4px!important;justify-content:center;
-    background:linear-gradient(#141414,#141414) 6px 7px/20px 27px no-repeat,var(--mf)!important;
-    &:hover{background:%at(sb/mhl),linear-gradient(#141414,#141414) 6px 7px/20px 27px no-repeat,var(--mf)!important;background-blend-mode:screen,normal,normal}
-    &:active{--mf:%at(sb/mdn);& svg{translate:1px 1px}}
+    --mf:%h3(vcontrols/red-button-up);
+    width:25px!important;height:22px!important;padding:0!important;justify-content:center;background:var(--mf)!important;
+    &:hover{background:%h3(vcontrols/red-button-highlight-alpha),var(--mf)!important}
+    &:active{--mf:%h3(vcontrols/red-button-down);& svg{translate:1px 1px}}
   }
 }
 }
