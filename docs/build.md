@@ -72,6 +72,10 @@ The `v*` groups (`vframes`, `vcontrols`, `vhud`, `vquest`, `vfx`, `vicons`) are 
 - **Nine-slices: `repeat` or `stretch`, never `round`** (uneven pixels). `%9()` picks for you on
   1.12 art: `stretch` when the manifest's notes say the edge is flat, `repeat` otherwise, and the
   build warns on `round`.
+- **A three-slice's middle lies behind its caps**, across the whole padding box, and shows through
+  whatever is clear in them. The red panel button's caps have a clear 2 px margin and round
+  corners: give it transparent side borders of 4 px (`border:solid #0000;border-width:0 4px`), or
+  the red middle shows outside its outline and squares its corners.
 - **Atlas three-slices stretch their caps to the box's height** (`%h3`) or width (`%v3`): give
   the element the art's native height (a panel button is 22 px). For a strip that must repeat
   its middle, or keep its height in a taller box, use `%x3`/`%y3` (data URIs).
@@ -205,7 +209,7 @@ One of each kind:
 ```css
 .a::before{content:"";position:absolute;%spr(vquest/quest-available)}            /* fixed sprite */
 .b{background:%fit(vcontrols/listbox-highlight-alpha),#000}                      /* stretched, composed */
-.c{height:22px;background:%h3(vcontrols/red-button-up),#620201;border:solid #0000;border-width:0 1px}
+.c{height:22px;background:%h3(vcontrols/red-button-up);border:solid #0000;border-width:0 4px}   /* see below */
 .d{border:5px solid #0000;border-image:%9(vframes/tooltip-filled fill)}          /* nine-slice from a data URI */
 .e{background:%tile(vframes/dialog-bg)}                                          /* tile from a data URI */
 .f{height:calc(%h(vcontrols/dialog-divider)*1px)}                                /* a number */

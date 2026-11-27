@@ -24,7 +24,7 @@ Close up, at the size a 2x screen shows it:
 
 | T3 Code | In the theme |
 | --- | --- |
-| Sidebar | The Quest Log window: the book in the portrait ring, the title bar, the red close button in its socket, the list on one large dark stone picture, the footer as panel buttons in the window's bottom bar. It is at least 300 px wide and can be dragged wider |
+| Sidebar | The Quest Log window: the book in the portrait ring, the title bar, the red close button in its socket, the list on one large dark stone picture with the game's scroll bar in its channel (arrows in their sockets, grey when there is nothing to scroll), the footer as a row of joined red panel buttons where the game has Abandon Quest. It is at least 300 px wide and can be dragged wider |
 | Threads | Quests, with the game's marks for their state (see below) |
 | Replies | Quest text on parchment in the tooltip border, headings in the quest title face |
 | Your messages | Say bubbles |

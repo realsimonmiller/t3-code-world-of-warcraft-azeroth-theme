@@ -101,7 +101,7 @@
     & li{color:#808080;font-size:12px}
     & li[aria-current]{color:var(--g);font-size:16px}
     /* "Restore defaults" is the options frame's Defaults button: a panel button */
-    & [data-slot=button]:not([aria-label]){height:22px;padding:0 12px;background:var(--btn)!important;color:var(--g)!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
+    & [data-slot=button]:not([aria-label]){height:22px;padding:0 8px;border:solid #0000;border-width:0 4px;background:var(--btn)!important;color:var(--g)!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
   }
   & nav[data-workspace-area]{margin:4px}
   & nav [data-sidebar=menu-button]{color:var(--g)!important;background:none!important;&:hover{background:var(--mhl)!important;color:#fff!important}&[data-active=true]{background:var(--sel)!important;color:#fff!important}}

@@ -111,7 +111,7 @@
   & [data-changed-files-header]{position:static!important;background:none!important;padding:0 0 4px}
   & [data-changed-files-header]>div>span:first-child{font:18px var(--fq);color:#000;font-variant:small-caps}
   & [data-changed-files-header] button:not([aria-label="Open diff"]) svg{color:#4c2e00}
-  & [aria-label="Open diff"]{height:22px;padding:0 12px;background:var(--btn)!important;border:solid #0000!important;border-width:0 1px!important;color:var(--g)!important;font:12px var(--f);&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
+  & [aria-label="Open diff"]{height:22px;padding:0 9px;background:var(--btn)!important;border:solid #0000!important;border-width:0 4px!important;color:var(--g)!important;font:12px var(--f);&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
   & [role=group] span{font:14px var(--fc);text-shadow:var(--ol)}
   & .text-diff-addition-foreground{color:#1aff1a}
   & .text-diff-deletion-foreground{color:#ff1a1a}
@@ -128,7 +128,7 @@
 }
 
 /* timeline odds and ends */
-[data-scroll-to-end]{height:22px;background:var(--btn)!important;border:solid #0000!important;border-width:0 1px!important;color:var(--g)!important;font:12px var(--f);backdrop-filter:none!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
+[data-scroll-to-end]{height:22px;background:var(--btn)!important;border:solid #0000!important;border-width:0 4px!important;color:var(--g)!important;font:12px var(--f);backdrop-filter:none!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
 [data-assistant-citation-chip]{background:#7d590d3d!important;color:var(--ink)!important}
 [data-inline=true]{
   & h1{font-family:var(--fq);color:var(--g);text-shadow:var(--sh)}
