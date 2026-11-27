@@ -36,11 +36,43 @@ List every one that stays in your report, with the reason.
 - It is 1x art. Draw it at its native size: one texture pixel to one CSS pixel. Never scale it by
   a fraction, never upscale it for effect. The layout adapts to the art (a 36 px action slot, a
   22 px button, a 16 px tooltip border), not the other way round.
-- It will be softer on a 2x screen than the modern art was. That is the authentic look; do not
-  fight it with filters. `docs/build.md` says how the base renders 1x art; follow it.
+- On a screen with a whole-number density (2x, 3x) the base draws it pixel-exact
+  (`image-rendering:pixelated` on everything inside `body`): each game pixel becomes a clean
+  2 by 2 block, as on a monitor of its day. On other densities the browser smooths it. So:
+  never use `round` or a fractional size on a classic nine-slice (uneven pixels); use `repeat`
+  for textured edges and `stretch` only for flat ones. Anything that must scale freely (a
+  full-window effect, a soft glow, a gradient band) sets `image-rendering:auto` on its own
+  element. Pictures in the conversation are already protected by the base.
 - The classic windows are fixed-size pictures, cut here into nine-slices so they can grow. Check
   yours at the sizes T3 really uses (a 256 px sidebar that is 900 px tall, a 700 px wide panel)
   for stretched ornaments and seams.
+
+## The game's type, from `Fonts.xml`
+
+The game's shadow is one pixel right and down, black (`--sh`). Friz Quadrata is `--f`; the
+quest title face (Morpheus) and the chat face (Arial Narrow) are named below.
+
+| Use | 1.12 style | Size | Colour | Shadow |
+| --- | --- | --- | --- | --- |
+| Names, labels, buttons | GameFontNormal | 12 | `#ffd100` | yes |
+| Content on dark | GameFontHighlight | 12 | `#fff` | yes |
+| Small labels, tags | GameFontNormalSmall / HighlightSmall | 10 | `#ffd100` / `#fff` | yes |
+| Disabled | GameFontDisable | 12 | `#808080` | yes |
+| Window titles, big headings | GameFontNormalLarge | 16 | `#ffd100` | yes |
+| Quest title on parchment | QuestTitleFont (Morpheus) | 18 | `#000` | none on parchment |
+| Quest text on parchment | QuestFont | 13 | `#000` | none |
+| Small text on parchment | QuestFontNormalSmall | 12 | `#4c2e00` | none |
+| Letters, books | ItemTextFontNormal (Morpheus) | 15 | `#2e1f0f` | none |
+| Chat and combat log | ChatFontNormal (Arial Narrow) | 14 | `#fff` | yes |
+| Numbers (counts, timers) | NumberFontNormal (Arial Narrow, outlined) | 14 | `#fff` | outline |
+| Tooltip heading / text / small | GameTooltipHeaderText / GameFontNormal / GameTooltipTextSmall | 14 / 12 / 10 | `#fff` | yes |
+| Pop-up buttons | DialogButtonNormalText | 16 | `#ffd100` | yes |
+| Zone text ("Quest Complete") | ZoneTextFont, thick outline | large | `#ffedc2` | outline |
+| Green / red | GameFontGreen / GameFontRed | 12 | `#1aff1a` / `#ff1a1a` | yes |
+
+These are the game's sizes at 1x. Keep them for chrome (titles, labels, tags, buttons). For
+reading text (replies, the composer, code) do not go below T3's own size: the person reads
+here all day.
 
 ## What each part becomes in 1.12
 
