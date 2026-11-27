@@ -13,7 +13,12 @@
   &::after{%spr(vhud/gryphon-right);right:-96px}
 }
 @container cl (width<940px){[data-chat-composer-surface]::before,[data-chat-composer-surface]::after{display:none}}
-[data-chat-composer-form]{margin-bottom:8px}
+/* the bar stands on the bottom edge (MainMenuBar is anchored BOTTOM, y 0): no safe-area spacer, no gap; the new-thread screen too */
+[data-chat-composer-overlay]{align-items:flex-end!important}
+[data-chat-composer-stack] [class*=safe-area-inset-bottom]{display:none}
+[data-chat-composer-main-surface]{padding:0!important}
+/* T3's checkout / branch / access row goes above the edit box, on a dark band */
+[data-slot=composer-shell]{display:flex;flex-direction:column;&>div:last-child{order:-1}}
 
 /* the chat edit box (ChatFrameEditBox), "Say:" header in the say colour, ChatFontNormal */
 [data-chat-composer-body]{
@@ -123,4 +128,4 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
   & kbd{background:none!important;border:0!important;color:#999!important;font:12px "Arial Narrow",Arial,sans-serif!important}
 }
 [data-slot=composer-banner-attachment]{margin-bottom:3px!important}
-[data-slot=composer-context-strip]{background:none!important;margin-top:6px;padding:4px 4px 0!important}
+[data-slot=composer-context-strip]{background:linear-gradient(90deg,#0000,#000b 10%,#000b 90%,#0000)!important;margin:0 0 4px;padding:2px 16px!important;text-shadow:1px 1px 0 #000;& *{color:var(--g)!important}}

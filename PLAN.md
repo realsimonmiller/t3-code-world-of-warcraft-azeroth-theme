@@ -53,7 +53,7 @@ the wallpaper plus every large piece of interface art.
 | T5 | **Tile from a data URI.** A small seamless tile as a repeating background. | Stone and dark panel fills |
 | T6 | **Nine-slice from the atlas edge** (optional). `border-image-source` can be the atlas itself: its outer edge then forms one high-resolution frame at no CSS cost. Only if T4 quality falls short. | The main window frame |
 
-Budget (`src/budget.json`): 59,000 characters for rules, 38,000 for data URIs, 3,000 spare. Atlas target under 4 MB.
+Budget (`src/budget.json`): 61,000 characters for rules, 38,000 for data URIs, 1,000 spare. Atlas target under 4 MB.
 
 ## 3. Where the art comes from
 
@@ -189,4 +189,5 @@ Sub-agents run in parallel within a phase. Each owns its own files.
 - [x] Phase 3, round 2: every part re-skinned with the 1.12 art; each part now owns its own window, the base keeps fonts, world, tokens and generic controls
 - [x] Phase 4: state effects (cast bar, zone-text "Quest Complete", rim glow for requests, edge-only low-health glow)
 - [x] Phase 5: review and polish (joined review: scrolled replies no longer show through the composer; independent review: 16 findings, all worked through by the part authors and re-checked on the joined build)
-- [x] Phase 6: `theme/` built after the polish round (83,864 of 100,000 characters, atlas 1.1 MB), README with fresh screenshots. Not pushed and not installed anywhere until Simon says so.
+- [x] Phase 6: `theme/` built after the polish round and Simon's first remarks (86,446 of 100,000 characters, atlas 1.1 MB), README with fresh screenshots. Not pushed and not installed anywhere until Simon says so.
+- [x] Simon's remarks on the first pictures: close button centred in its socket, title centred, header kept inside the frame line, Quest Log at least 300 px wide, stone texture behind the list, composer and action bar on the bottom edge of the window

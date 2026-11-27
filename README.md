@@ -24,14 +24,14 @@ Close up, at the size a 2x screen shows it:
 
 | T3 Code | In the theme |
 | --- | --- |
-| Sidebar | The Quest Log window: the book in the portrait ring, the title bar, the red close button, the footer as panel buttons in the window's bottom bar |
+| Sidebar | The Quest Log window: the book in the portrait ring, the title bar, the red close button in its socket, the list on the game's dark stone, the footer as panel buttons in the window's bottom bar. It is at least 300 px wide and can be dragged wider |
 | Threads | Quests, with the game's marks for their state (see below) |
 | Replies | Quest text on parchment in the tooltip border, headings in the quest title face |
 | Your messages | Say bubbles |
 | Code blocks | Game tooltips |
 | Changed files | Quest reward slots |
 | Approval requests | The game's pop-up with the warning sign and red buttons |
-| Composer | The chat edit box over the stone action bar, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
+| Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
 | Right panel | A book window with the game's tabs |
 | Terminal | The chat frame with chat tabs |
 | Menus, tooltips, dialogs | The game's drop-down lists, tooltips and dialog boxes |
@@ -52,7 +52,7 @@ All motion respects the reduced-motion setting.
 
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is about 84,000 characters of CSS; older versions stop
+Needs T3 Code 0.1.11 or later (the theme is about 86,000 characters of CSS; older versions stop
 at 50,000).
 
 Copy the two files in `theme/` into T3's themes folder and pick **Azeroth** in Settings,
@@ -95,9 +95,11 @@ This is a non-commercial fan project. World of Warcraft and all of its art are Â
 Entertainment. This project is not affiliated with or endorsed by Blizzard.
 
 - The interface art is the original 1.12 interface, cut with the texture coordinates from the
-  game's own layout files and drawn as it is: not upscaled, not repainted. One piece is
-  recoloured: the parchment behind replies is the 1.12 parchment tile, tinted to the tan of the
-  quest log so that long text stays easy to read.
+  game's own layout files and drawn as it is: not upscaled, not repainted. Two pieces are
+  reworked so they can repeat over a large area: the parchment behind replies is the 1.12
+  parchment tile, tinted to the tan of the quest log so that long text stays easy to read, and
+  the dark stone behind the quest list is cut from the game's quest list and evened out so it
+  tiles without seams.
 - One piece is not from 1.12: the painting behind the interface is Blizzard's concept art of
   Hallowfall. The 1.12 files hold no picture large enough for a full screen (the largest scene
   is 512 Ã— 284 pixels).

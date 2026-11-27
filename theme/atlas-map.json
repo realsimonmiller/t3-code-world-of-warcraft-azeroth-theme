@@ -2,7 +2,7 @@
  "atlas": {
   "width": 3584,
   "height": 2176,
-  "bytes": 1162196,
+  "bytes": 1160418,
   "gutter": 16
  },
  "wallpaper": {
@@ -1071,53 +1071,58 @@
    "bytes": 552,
    "chars": 764
   },
-  "chat/rim": {
+  "sb/list": {
    "var": "--ug",
+   "bytes": 1450,
+   "chars": 1964
+  },
+  "chat/rim": {
+   "var": "--uh",
    "bytes": 210,
    "chars": 308
   },
   "chat/fill": {
-   "var": "--uh",
+   "var": "--ui",
    "bytes": 2876,
    "chars": 3864
   },
   "chat/log": {
-   "var": "--ui",
+   "var": "--uj",
    "bytes": 250,
    "chars": 364
   },
   "vcontrols/chat-input": {
-   "var": "--uj",
+   "var": "--uk",
    "bytes": 1634,
    "chars": 2208
   },
   "cmp/xp-cell": {
-   "var": "--uk",
+   "var": "--ul",
    "bytes": 244,
    "chars": 356
   },
   "cmp/rec-m": {
-   "var": "--ul",
+   "var": "--um",
    "bytes": 954,
    "chars": 1300
   },
   "panels/tmid": {
-   "var": "--um",
+   "var": "--un",
    "bytes": 1002,
    "chars": 1364
   },
   "panels/band": {
-   "var": "--un",
+   "var": "--uo",
    "bytes": 556,
    "chars": 772
   },
   "ov/box": {
-   "var": "--uo",
+   "var": "--up",
    "bytes": 256,
    "chars": 372
   },
   "fx/rim": {
-   "var": "--up",
+   "var": "--uq",
    "bytes": 234,
    "chars": 340
   }
