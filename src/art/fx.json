@@ -1,0 +1,7 @@
+{
+  "fx/rim": {
+    "from": "vfx/checkbutton-glow",
+    "crop": [9, 9, 46, 46],
+    "slice": { "top": 12, "right": 12, "bottom": 12, "left": 12 }
+  }
+}

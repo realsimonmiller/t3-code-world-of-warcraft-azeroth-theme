@@ -1,41 +1,63 @@
-/* 70-fx: page-wide state effects and motion: Quest Complete banner, low-health vignette, needs-you glow, drifting clouds, window entrance. */
+/* 70-fx: page-wide state effects and motion: Quest Complete zone text, low-health vignette, needs-you glow, window entrance. */
 
-/* 1. Quest Complete. A one-shot transition armed while the open thread works (working row present in this
-   scroller) and released when it goes. Transitions never run on first render, and the scroller remounts on a
-   thread switch, so opening or switching threads shows nothing. filter:opacity fades in, opacity fades out. */
-.messages-timeline-scroll::before{
-  content:"Quest Complete";display:flex;align-items:center;justify-content:center;
-  position:sticky;top:24vh;z-index:20;width:440px;height:112px;margin:0 auto -112px;pointer-events:none;
-  font:32px/1 var(--f);color:var(--g);text-shadow:2px 2px 0 #000;
-  background:%top(fx/levelup-bar-gold),%bot(fx/levelup-bar-gold),%fit(fx/bossbanner-bgbanner-mid);
-  opacity:0;filter:opacity(1);scale:1;
-  transition:filter .4s,scale .4s cubic-bezier(.2,1.4,.4,1),opacity 1s linear 2.3s
+/* 1. Quest Complete, as 1.12 zone text (ZoneTextFont: Friz, thick outline, #ffedc2; in 0.5 s, hold 1 s, out 2 s)
+   with the cooldown star flash behind it.
+   A one-shot transition: armed (transition:none, invisible) while this scroller holds a working row, released when
+   the row goes. Transitions never run on first render, and the scroller remounts on a thread switch, so opening or
+   switching threads shows nothing. filter:opacity() fades in, opacity fades out.
+   The star is the scroller's ::before, the text its content container's ::before (later in the tree, so on top);
+   both sticky in the scroller, centred in the upper third of the conversation, below every popup. */
+.messages-timeline-scroll::before,.messages-timeline-scroll>div::before{
+  content:"";display:block;position:sticky;z-index:20;pointer-events:none;image-rendering:auto;
+  opacity:0;filter:opacity(1);scale:1
 }
-.messages-timeline-scroll:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live]))::before{opacity:1;filter:opacity(0);scale:.6 .2;transition:none}
+.messages-timeline-scroll::before{
+  top:calc(22vh - 128px);width:256px;height:256px;margin:0 auto -256px;
+  /* the scroller is an isolated group, so a blend mode adds onto nothing: the burst's brightness becomes its alpha */
+  background:#fff1c4;mask:%fit(vfx/starburst) luminance;
+  transition:filter .15s .3s,scale .6s ease-out .3s,opacity .8s .7s
+}
+.messages-timeline-scroll>div::before{
+  content:"Quest Complete";top:calc(22vh - 40px);height:80px;margin-bottom:-80px;
+  font:52px/80px var(--f);text-align:center;color:#ffedc2;
+  -webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000;
+  transition:filter .5s .3s,opacity 2s 1.8s
+}
+.messages-timeline-scroll:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])){
+  &::before,&>div::before{opacity:1;filter:opacity(0);transition:none}
+  &::before{scale:.3}
+}
+/* 4. A failed turn: the alert and the sidebar's Failed/Limited word cancel the release. Both fade-ins wait 0.3 s,
+   so a failure that lands with or just after the end of the turn snaps them to the hidden end state unseen. */
 :root:has([data-slot=alert][data-variant=error],[data-sidebar-row][aria-current=page]:is([aria-label*=", Failed"],[aria-label*=", Limited"])){
-  & .messages-timeline-scroll::before{transition:none}
-  /* 2. Low health: the real full-screen texture, additive (screen), over the windows, under popups */
+  & .messages-timeline-scroll::before,& .messages-timeline-scroll>div::before{transition:none}
+  /* 2. Low health: the 1.12 texture stretched past the window so only its edge glow shows, added to what is
+     under it, over the windows and below popups; peaks three times, then rests as a faint rim */
   & [data-slot=sidebar-wrapper]::after{
-    content:"";position:fixed;inset:0;z-index:40;pointer-events:none;
-    background:%fit(fx/low-health);mix-blend-mode:screen;opacity:.2
+    content:"";position:fixed;inset:-6vh -4vw;z-index:40;pointer-events:none;image-rendering:auto;
+    background:%fit(vfx/low-health);mix-blend-mode:plus-lighter;opacity:.3
   }
 }
 
-/* 3. Needs you: a glow behind the approval dialog; the same behind the question banner (the flipbook proc glow was not shipped) */
+/* 3. Needs you: the check-button glow as a rim outside the approval card and the question banner */
 [data-v2-item-type=approval_request],[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner]){position:relative}
 [data-v2-item-type=approval_request]::after,[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner])::after{
-  content:"";position:absolute;inset:-24px -30px;z-index:-1;pointer-events:none;background:%fit(fx/loottoast-glow)
+  content:"";position:absolute;inset:-24px;z-index:1;pointer-events:none;image-rendering:auto;
+  border:24px solid #0000;border-image:%9(fx/rim 2 stretch)
 }
-
-/* 4. The world breathes: dropped. A fixed 130vw layer of fx/clouds drifting by transform cost 4 to 5 ms a frame
-   scrolling `rich` in the harness (32.0/30.1 ms with it, 27.0/26.2 without), over the 2 ms limit. */
+[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner])::after{inset:-12px}
 
 @media (prefers-reduced-motion:no-preference){
   [data-slot=sidebar-wrapper]::after{animation:fxlh .52s ease-in-out 6 alternate}
-  [data-v2-item-type=approval_request]::after,[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner])::after{animation:fxpg 1s ease-in-out infinite alternate}
+  [data-v2-item-type=approval_request]::after,[data-slot=composer-banner-attachment]::after{animation:fxpg .7s ease-in-out infinite alternate}
   /* 5. Windows open as the game's frames do: a fast fade */
   :is([data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup],[data-slot=dialog-popup],[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup])[data-open]{animation:fxin .15s ease-out}
 }
-@keyframes fxlh{from{opacity:1}to{opacity:.15}}
-@keyframes fxpg{from{opacity:1}to{opacity:.45}}
+@media (prefers-reduced-motion:reduce){
+  /* no motion: the text appears and goes in one step each, the star stays off */
+  .messages-timeline-scroll::before{transition:none}
+  .messages-timeline-scroll>div::before{transition:filter 0s .3s,opacity 0s 3.3s}
+}
+@keyframes fxlh{from{opacity:1}to{opacity:.3}}
+@keyframes fxpg{from{opacity:1}to{opacity:.4}}
 @keyframes fxin{from{opacity:0}}

@@ -12,7 +12,7 @@
     "vignetteInner": 0.35
   },
   "atlas": {
-    "quality": 90,
+    "quality": 96,
     "gutter": 16
   },
   "sprites": {
@@ -125,6 +125,41 @@
       "slice": {
         "left": 24,
         "right": 56
+      }
+    },
+    "base/drop": {
+      "from": "vcontrols/dropdown",
+      "crop": [
+        12,
+        17,
+        104,
+        28
+      ],
+      "slice": {
+        "left": 13,
+        "right": 13
+      }
+    },
+    "base/dropb": {
+      "from": "vcontrols/dropdown-button-up",
+      "crop": [
+        2,
+        3,
+        27,
+        26
+      ]
+    },
+    "base/div": {
+      "from": "vcontrols/dialog-divider",
+      "crop": [
+        0,
+        0,
+        193,
+        16
+      ],
+      "slice": {
+        "left": 8,
+        "right": 12
       }
     }
   }

@@ -1,9 +1,30 @@
 {
-  "controls/chat-edit-box": {
-    "slice": { "top": 12, "right": 12, "bottom": 12, "left": 12 },
-    "uri": { "format": "webp", "quality": 65 }
+  "vcontrols/chat-input": {
+    "slice": {
+      "top": 12,
+      "right": 16,
+      "bottom": 12,
+      "left": 16
+    }
   },
-  "hud/actionbar-background-nineslice": {
-    "uri": { "format": "webp", "lossless": true }
+  "cmp/xp-cell": {
+    "from": "vhud/xpbar-frame-tile",
+    "crop": [
+      6,
+      0,
+      51,
+      10
+    ],
+    "kind": "tile"
+  },
+  "cmp/recess-mid": {
+    "from": "vhud/actionbar-recess",
+    "crop": [
+      22,
+      0,
+      41,
+      43
+    ],
+    "kind": "tile"
   }
 }

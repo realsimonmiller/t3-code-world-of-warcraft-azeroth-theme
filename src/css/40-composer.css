@@ -1,99 +1,102 @@
-/* 40-composer: the composer as chat edit box and action bar, banners, the experience bar. */
-/* Replaces 00-base's tooltip rim on [data-chat-composer-surface]. */
+/* 40-composer: the composer as the 1.12 chat edit box over the one-piece stone main bar,
+   the gryphon end caps, the experience bar, the cast bar, the question banner. */
+/* Replaces 00-base's tooltip rim on [data-chat-composer-surface] (if still there). */
 
 .chat-composer-lane{container:cl/inline-size}
 
-[data-chat-composer-form]{
-  --sf:%fit(hud/actionbar-iconframe);
-  --sb:%fit(hud/actionbar-iconframe-background);
-  --so:%fit(hud/actionbar-iconframe-mouseover);
-  --sd:%fit(hud/actionbar-iconframe-down);
-}
-
-/* the surface itself is bare: edit box on top, action bar under it */
+/* the surface is bare: edit box, experience bar, bar */
 [data-chat-composer-surface]{
-  background:none!important;border:0!important;border-image:none!important;padding:0!important;position:relative;overflow:visible!important;
-  /* the gryphons: the game's anchors, 104.5x98, 9 and 8 px over the bar ends, 22 px under the slot row */
-  &::before,&::after{content:"";position:absolute;bottom:-15px;pointer-events:none;z-index:5}
-  &::before{%spr(hud/actionbar-gryphon-left 0.2935);left:-92.5px}
-  &::after{%spr(hud/actionbar-gryphon-right 0.2935);right:-89.5px}
+  background:none!important;border:0!important;border-image:none!important;padding:0!important;position:relative;overflow:visible!important;container:cs/inline-size;
+  /* gryphons 128x76: 96 px out from each end, standing on the bar's bottom edge (MainMenuBar.xml) */
+  &::before,&::after{content:"";position:absolute;bottom:0;pointer-events:none;z-index:5}
+  &::before{%spr(vhud/gryphon-left);left:-96px}
+  &::after{%spr(vhud/gryphon-right);right:-96px}
 }
 @container cl (width<940px){[data-chat-composer-surface]::before,[data-chat-composer-surface]::after{display:none}}
+[data-chat-composer-form]{margin-bottom:8px}
 
-/* the chat edit box */
+/* the chat edit box (ChatFrameEditBox), "Say:" header in the say colour, ChatFontNormal */
 [data-chat-composer-body]{
-  border:12px solid #0000!important;border-image:%9(controls/chat-edit-box 1 fill)!important;background:#090807f0 padding-box!important;
-  padding:0 0 0 38px!important;margin-bottom:-1px;
-  --cf:15px/22px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
-  &::before{content:"Say:";position:absolute;left:3px;top:0;color:#fff;font:var(--cf)}
+  --cf:14px/22px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  border:12px solid #0000!important;border-width:12px 16px!important;border-image:%9(vcontrols/chat-input 1 fill repeat)!important;background:#000c padding-box!important;
+  padding:0 0 0 34px!important;margin-bottom:10px;
+  &>div:last-child::before{content:"Say:";position:absolute;left:-34px;top:0;color:#fff;font:var(--cf)}
   & [data-testid=composer-editor]{color:#fff!important;font:var(--cf)!important;padding-left:0!important}
-  & div:has(>[data-testid=composer-editor])+div{color:#8a8a8a!important;font:var(--cf)!important;padding:0!important}
+  & div:has(>[data-testid=composer-editor])+div{color:#808080!important;font:var(--cf)!important;padding:0!important}
 }
 
-/* the action bar */
+/* the main bar, 43 px: slots + page section | recess | slots + right end */
 [data-chat-composer-footer]{
-  position:relative;isolation:isolate;height:55px!important;padding:3px 7px 7px 3px!important;gap:2px;align-items:flex-start!important;
-  background:%h3(hud/actionbar-frame-nineslice h=55)!important;
-  &::before{content:"";position:absolute;inset:3px 7px 7px 3px;z-index:-1;border:11px solid #0000;border-image:%9(hud/actionbar-background-nineslice 1 fill stretch);background:#090807f0;pointer-events:none}
-  /* experience bar: decoration, CSS cannot read real progress */
-  &::after{content:"";position:absolute;left:-1px;right:3px;top:calc(100% - 5px);height:17px;box-sizing:border-box;border:4px solid #0000;padding-right:41%;pointer-events:none;opacity:.8;
-    background:%fit(hud/experiencebar-frame) border-box,%fit(hud/experiencebar-fill-experience) padding-box content-box,%fit(hud/experiencebar-background) padding-box}
-  &>div:first-child,& span:has(>button[type=submit]){width:auto!important;height:auto!important}
+  position:relative;isolation:isolate;height:43px!important;padding:0!important;gap:0!important;align-items:flex-start!important;background:none!important;
+  /* experience bar on the bar's top edge: frame cells over the purple fill on the game's 50% black. Decoration only. */
+  &::after{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;box-sizing:border-box;border:solid #0000;border-width:0 6px;padding-right:38%;pointer-events:none;
+    background:%tile(cmp/xp-cell) padding-box,%lft(vhud/xpbar-frame-tile#l) border-box,%rgt(vhud/xpbar-frame-tile#r) border-box,%fit(vhud/xpbar-fill) content-box,linear-gradient(#0008,#0008) padding-box}
+  /* the 12-slot section, cut to as many pockets as fit, ending in the page section */
+  &>div:first-child{--n:6;width:calc(46px + var(--n)*42px)!important;height:43px!important;padding-left:8px;background:%rgt(vhud/actionbar-page),%at(vhud/actionbar-slots12)!important}
+  & span:has(>button[type=submit]){width:auto!important;height:auto!important;display:block}
 }
-[data-chat-composer-form]{margin-bottom:12px}
-[data-slot=composer-context-strip]{background:none!important;margin-top:12px;padding:4px 4px 0!important}
-[data-chat-composer-actions=right]{gap:2px!important;align-items:flex-start!important}
-[data-chat-composer-controls=footer]{justify-content:flex-end;align-items:center!important;height:45px!important}
-[data-chat-composer-actions=right]>div:not([data-chat-composer-controls]){gap:2px;align-items:flex-start}
+@container cs (width<700px){[data-chat-composer-footer]>div:first-child{--n:4}}
+@container cs (width<560px){[data-chat-composer-footer]>div:first-child{--n:2}}
+@container cs (width<440px){[data-chat-composer-footer]>div:first-child{--n:1}}
+[data-chat-composer-actions=right]{flex:1;min-width:0;height:43px;gap:0!important;align-items:flex-start!important;padding-right:8px;background:%rgt(vhud/actionbar-right-end)!important;
+  &>div:not([data-chat-composer-controls]){display:flex;gap:0}}
+/* the recess (the micro-button pocket), widened with its own 41 px tile */
+[data-chat-composer-controls=footer]{
+  flex:1;min-width:0;height:43px!important;justify-content:flex-end;align-items:center!important;gap:6px;border:solid #0000;border-width:0 22px;
+  background:%lft(vhud/actionbar-recess#l) border-box,%rgt(vhud/actionbar-recess#r) border-box,%tile(cmp/recess-mid) padding-box!important;
+}
 
-/* controls in action slots: frame, icon (--i), slot backing; hover and pressed from the real art */
+/* controls in real pockets: 36x36 button at y3 of the 42x43 slot tile, a real 1.12 icon,
+   hover and pressed from the game's own button textures, T3's glyph as the hotkey mark */
 form [data-chat-composer-footer] :is(button[aria-label="Attach files"],button[aria-label*=oice],button[type=submit],button[aria-label="More composer controls"],button[aria-label^=Stop]){
-  width:45px!important;height:45px!important;padding:3px!important;display:grid!important;place-items:center;position:relative;color:#fff!important;font:10px/1 var(--f)!important;text-shadow:0 0 2px #000,1px 1px 0 #000;border:0!important;opacity:1!important;transition:none!important;scale:none!important;transform:none!important;
-  background:var(--sf),var(--i,none) content-box,var(--sb)!important;
-  & svg{width:20px!important;height:20px!important}
-  &:hover{background:var(--so),var(--sf),var(--i,none) content-box,var(--sb)!important}
-  &:active{background:var(--sd),var(--i,none) content-box,var(--sb)!important;& svg{translate:1px 1px}}
+  --i:%fit(vicons/horn);
+  width:42px!important;height:43px!important;padding:3px 6px 4px 0!important;display:grid!important;place-items:end center;position:relative;border:0!important;opacity:1!important;
+  transition:none!important;scale:none!important;transform:none!important;image-rendering:auto;color:#fff!important;font:10px/1 var(--f)!important;text-shadow:0 0 2px #000,1px 1px 0 #000;
+  background:var(--i) content-box,%at(vhud/actionbar-slot)!important;
+  & svg{position:absolute;top:5px;right:9px;width:12px!important;height:12px!important;color:#ccc!important;filter:drop-shadow(1px 1px 0 #000)}
+  &:hover{background:%fit(vhud/button-highlight-square) content-box,var(--i) content-box,%at(vhud/actionbar-slot)!important;background-blend-mode:screen,normal;& svg{color:#fff!important}}
+  &:active{background:%fit(vhud/quickslot-depress) content-box,var(--i) content-box,%at(vhud/actionbar-slot)!important}
+  &:disabled{filter:grayscale(1) brightness(.45)!important}
 }
-/* send: a real icon, T3's arrow kept as the keybind in the corner, a text label as the macro name */
-form [data-chat-composer-footer] button[type=submit]{
-  --i:%fit(icons/letter);
-  &:not([aria-label]){align-content:end}
-  &:disabled{filter:grayscale(1) brightness(.55)!important}
+form [data-chat-composer-footer] button{
+  &[aria-label="Attach files"]{--i:%fit(vicons/attach-note)}
+  &[type=submit]{--i:%fit(vicons/send-letter)}
+  &[aria-label^=Stop]{--i:%fit(vicons/stop-x)}
+  &[aria-label="More composer controls"]{--i:%fit(vicons/gear)}
 }
-form [data-chat-composer-footer] :is(button[type=submit],button[aria-label^=Stop]) svg{position:absolute;top:5px;right:5px;width:12px!important;height:12px!important;color:#fff!important;filter:drop-shadow(1px 1px 0 #000)}
-/* stop: the interrupt, red */
-form [data-chat-composer-footer] button[aria-label^=Stop]{--i:%fit(icons/kick);--sf:none;--sb:%fit(hud/actionbar-iconframe-flash),%fit(hud/actionbar-iconframe-background)}
 
-/* model picker: a slot with the provider icon, its name beside it */
+/* model picker: its icon and name in gold in the recess */
 [data-chat-provider-model-picker]{
-  height:45px!important;padding:0 8px 0 52px!important;position:relative;background:none!important;border:0!important;color:var(--g)!important;
-  &::before{content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 0!important;width:45px!important;height:45px!important;background:var(--sf),var(--sb)!important;opacity:1!important}
-  &:hover::before{background:var(--so),var(--sf),var(--sb)!important}
-  & [data-chat-provider-model-picker-icon]>span{position:absolute!important;left:12px;top:12px;width:21px!important;height:21px!important}
-  & [data-chat-provider-model-picker-icon] svg{width:21px!important;height:21px!important}
-  & [data-composer-control-label]{color:#ccc}
+  height:43px!important;padding:0 4px!important;background:none!important;border:0!important;color:var(--g)!important;font-size:13px!important;
+  & [data-composer-control-label]{color:#fff}
   &:hover{color:#fff!important}
 }
 
-/* the cast bar while the agent works, flash and fade when it ends */
+/* the cast bar (CastingBarFrame): border 256x64 over the 195x13 status bar, spark, flash */
 [data-chat-composer-body]::after{
-  content:"Working";position:absolute;left:50%;bottom:calc(100% + 24px);margin-left:-106px;width:213px;height:15px;box-sizing:border-box;
-  border:2px solid #0000;font:10px/40px var(--f);text-indent:84px;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;
-  background:%fit(hud/castingbar-full-glow-standard) border-box,%fit(hud/castingbar-full-standard) border-box,%fit(hud/castingbar-background) border-box;
+  content:"Working";position:absolute;left:50%;bottom:calc(100% - 8px);margin-left:-128px;width:256px;height:64px;box-sizing:border-box;
+  border:solid #0000;border-width:28px 31px 23px 30px;font:12px/13px var(--f);text-indent:72px;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;
+  background:%fit(vfx/castbar-flash) border-box,%fit(vhud/castbar-border) border-box,%fit(vhud/castbar-fill-success) padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:plus-lighter,normal;
 }
-[data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]::after{
-  opacity:1;padding-right:104px;
-  background:%fit(hud/castingbar-frame) border-box,%rgt(hud/castingbar-pip 0.5) content-box,%fit(hud/castingbar-filling-standard) padding-box content-box,%fit(hud/castingbar-background) padding-box;
+[data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 114px);bottom:calc(100% + 5px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mix-blend-mode:plus-lighter;image-rendering:auto}
+[data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]{
+  &::after{opacity:1;padding-right:98px;background:%fit(vhud/castbar-border) border-box,%fit(vhud/castbar-fill) content-box,linear-gradient(#0008,#0008) padding-box}
+  &::before{display:block;translate:97px}
 }
 @media (prefers-reduced-motion:no-preference){
-  [data-chat-composer-body]::after{transition:opacity .3s .4s,filter .2s;filter:brightness(1.5)}
-  [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]::after{transition:none;filter:none;animation:cast 12s cubic-bezier(.3,.6,.6,1) infinite}
+  /* the game: flash in 5 frames, then the whole bar fades in 20 */
+  [data-chat-composer-body]::after{transition:opacity .33s linear .1s}
+  [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]{
+    &::after{transition:none;animation:cast 10s linear infinite}
+    &::before{animation:spark 10s linear infinite}
+  }
 }
-@keyframes cast{from{padding-right:209px}to{padding-right:0}}
+@keyframes cast{from{padding-right:195px}to{padding-right:0}}
+@keyframes spark{from{translate:0}to{translate:195px}}
 
-/* the question banner: a game tooltip panel over the edit box */
+/* the question banner: a game tooltip over the edit box */
 [data-slot=composer-banner]{
-  background:var(--nv)!important;border:5px solid #0000!important;border-image:var(--tip)!important;border-radius:5px!important;backdrop-filter:none!important;
+  background:var(--nv)!important;border:16px solid #0000!important;border-image:var(--tip)!important;backdrop-filter:none!important;
   &::before,&::after{display:none!important}
   & [data-slot=composer-banner-content] span{color:var(--g)!important;font-size:12px}
   & .chat-markdown{color:#fff;font-size:14px}
@@ -108,3 +111,4 @@ form [data-chat-composer-footer] button[aria-label^=Stop]{--i:%fit(icons/kick);-
   & kbd{background:none!important;border:0!important;color:#999!important;font:12px "Arial Narrow",Arial,sans-serif!important}
 }
 [data-slot=composer-banner-attachment]{margin-bottom:3px!important}
+[data-slot=composer-context-strip]{background:none!important;margin-top:6px;padding:4px 4px 0!important}

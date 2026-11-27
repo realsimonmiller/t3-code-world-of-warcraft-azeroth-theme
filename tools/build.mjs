@@ -234,7 +234,9 @@ async function processed(key, where) {
       if (op !== 1) data[i + 3] = Math.round(data[i + 3] * op);
     }
   }
-  const out = { key, data, w, h, density, slice, hasSlice, outset, kind: o.kind ?? m.kind ?? "sprite", opts: o };
+  // 1.12 art (groups vframes, vcontrols, …) is pixel art at 1x: lossless data URIs, no round
+  const classic = /^v[a-z]+\//.test(o.from ?? key);
+  const out = { key, data, w, h, density, slice, hasSlice, outset, kind: o.kind ?? m.kind ?? "sprite", opts: o, classic, notes: m.notes ?? "" };
   processedCache.set(key, out);
   return out;
 }
@@ -377,7 +379,7 @@ function minify(css, file) {
 // Macros
 // ---------------------------------------------------------------------------------------
 const MACRO = /(?<![0-9.\w])%([a-z0-9]+)\(([^()]*)\)/g;
-const SPRITE_MACROS = new Set(["spr", "at", "fit", "top", "bot", "lft", "rgt", "v3", "h3", "img", "9", "9w", "tile", "w", "h", "n"]);
+const SPRITE_MACROS = new Set(["spr", "at", "mid", "fit", "top", "bot", "lft", "rgt", "v3", "h3", "x3", "y3", "img", "9", "9w", "tile", "w", "h", "n"]);
 const OTHER_MACROS = new Set(["wall", "wallcolor", "data"]);
 const EDGE_OF = { top: "T", bot: "B", lft: "L", rgt: "R" }; // the box edge a cap sits on
 
@@ -418,7 +420,16 @@ async function collect(name, args, where) {
     if (!requests.has(id)) requests.set(id, new Set());
     requests.get(id).add(role);
   };
-  if (name === "spr" || name === "at" || name === "fit") want(a.part, "free");
+  const wantUri = (id) => {
+    if (!uris.has(id)) uris.set(id, { name: `--u${uris.size.toString(36)}` });
+  };
+  if (name === "spr" || name === "at" || name === "mid" || name === "fit") want(a.part, "free");
+  else if (name === "x3" || name === "y3") {
+    if (a.part) die(`${where}: %${name}() takes a whole sprite, not a part.`);
+    const [p1, p2, ends] = name === "x3" ? ["l", "r", s.slice.left && s.slice.right] : ["t", "b", s.slice.top && s.slice.bottom];
+    if (!ends) die(`${where}: wrong kind: %${name}(${a.key}) needs ${name === "x3" ? "a left and a right" : "a top and a bottom"} slice; ${a.key} is "${s.kind}" with slice ${s.slice.top},${s.slice.right},${s.slice.bottom},${s.slice.left}.`);
+    for (const pt of [p1, name === "x3" ? "c" : "m", p2]) (partRect(s, pt, where), wantUri(`${a.key}#${pt}`));
+  }
   else if (EDGE_OF[name]) want(a.part, EDGE_OF[name]);
   else if (name === "v3") {
     if (a.part) die(`${where}: %v3() takes a whole sprite, not a part.`);
@@ -430,8 +441,8 @@ async function collect(name, args, where) {
     want("l", "L"), want("r", "R"), want("c", "free");
   } else if (name === "img" || name === "9" || name === "9w" || name === "tile") {
     if (a.part) die(`${where}: %${name}() takes a whole sprite, not a part.`);
-    if ((name === "9" || name === "9w") && !(s.slice.top && s.slice.right && s.slice.bottom && s.slice.left))
-      die(`${where}: wrong kind: %${name}(${a.key}) needs four slice insets; ${a.key} is "${s.kind}" with slice ${s.slice.top},${s.slice.right},${s.slice.bottom},${s.slice.left}.`);
+    if ((name === "9" || name === "9w") && !((s.slice.top && s.slice.bottom) || (s.slice.left && s.slice.right)))
+      die(`${where}: wrong kind: %${name}(${a.key}) needs slice insets on two opposite sides at least; ${a.key} is "${s.kind}" with slice ${s.slice.top},${s.slice.right},${s.slice.bottom},${s.slice.left}.`);
     if (name === "tile" && s.kind !== "tile") die(`${where}: wrong kind: %tile(${a.key}) needs a seamless tile; ${a.key} is "${s.kind}". If it does tile, say "kind":"tile" for it in src/art.json.`);
     if (name !== "9w" && !uris.has(a.key)) uris.set(a.key, { name: `--u${uris.size.toString(36)}` });
   }
@@ -780,10 +791,24 @@ async function main() {
   if (atlasBuf.length > (atlasOpt.targetBytes ?? 4 * 1024 * 1024)) warnings.push(`atlas: ${(atlasBuf.length / 1048576).toFixed(2)} MB is over the ${((atlasOpt.targetBytes ?? 4194304) / 1048576).toFixed(0)} MB target.`);
 
   // data URIs
-  for (const [key, u] of uris) {
-    const s = await processed(key, "data URI");
-    const enc = s.opts.uri ?? { format: "webp", lossless: true };
-    const buf = await encode(s, enc);
+  for (const [id, u] of uris) {
+    const [key, part] = id.split("#");
+    let s = await processed(key, "data URI");
+    if (part) {
+      const r = partRect(s, part, "data URI");
+      s = { ...s, ...cut(s, r.x, r.y, r.w, r.h), key: id };
+    }
+    let enc = s.opts.uri ?? { format: "webp", lossless: true };
+    let buf;
+    if (s.classic) {
+      if (s.opts.uri && !s.opts.uri.lossless && s.opts.uri.format !== "png") warnings.push(`${key}: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.`);
+      if (!s.opts.uri) {
+        const w = await encode(s, { format: "webp", lossless: true });
+        const pn = await encode(s, { format: "png" });
+        [buf, enc] = pn.length < w.length ? [pn, { format: "png" }] : [w, { format: "webp", lossless: true }];
+      }
+    }
+    buf ??= await encode(s, enc);
     u.url = `url(data:${MIME[enc.format ?? "webp"]};base64,${buf.toString("base64")})`;
     u.bytes = buf.length;
     u.enc = enc;
@@ -861,8 +886,25 @@ async function main() {
         const p = place(a, "free", where);
         return `width:${px(p.w * k)};height:${px(p.h * k)};background:${layer.at(p, k)}`;
       }
+      case "mid": {
+        // centred at its own size; only for boxes no larger than the sprite (plus the gutter)
+        const p = place(a, "free", where);
+        return `${A} calc(50% + ${px((W / 2 - p.x - p.w / 2) * k)}) calc(50% + ${px((H / 2 - p.y - p.h / 2) * k)})/${px(W * k)} auto no-repeat`;
+      }
       case "fit":
         return layer.fit(place(a, "free", where));
+      case "x3":
+      case "y3": {
+        const u = (pt) => `var(${uris.get(`${a.key}#${pt}`).name})`;
+        const r = (pt) => partRect(s, pt, where);
+        const [l, c, rr] = name === "x3" ? [r("l"), r("c"), r("r")] : [r("t"), r("m"), r("b")];
+        // x3: "top" or "bottom" pins the strip to that edge (default: centred); y3: "left" or "right"
+        const ax = a.flags.has("top") ? "0" : a.flags.has("bottom") ? "100%" : a.flags.has("left") ? "0" : a.flags.has("right") ? "100%" : "50%";
+        for (const fl of a.flags) if (!["top", "bottom", "left", "right"].includes(fl)) die(`${where}: %${name}() doesn't know "${fl}" (top, bottom, left, right).`);
+        if (name === "x3")
+          return `${u("l")} 0 ${ax}/${px(l.w * k)} ${px(l.h * k)} no-repeat border-box,${u("r")} 100% ${ax}/${px(rr.w * k)} ${px(rr.h * k)} no-repeat border-box,${u("c")} 0 ${ax}/${px(c.w * k)} ${px(c.h * k)} repeat-x padding-box`;
+        return `${u("t")} ${ax} 0/${px(l.w * k)} ${px(l.h * k)} no-repeat border-box,${u("b")} ${ax} 100%/${px(rr.w * k)} ${px(rr.h * k)} no-repeat border-box,${u("m")} ${ax} 0/${px(c.w * k)} ${px(c.h * k)} repeat-y padding-box`;
+      }
       case "top":
       case "bot":
       case "lft":
@@ -886,7 +928,10 @@ async function main() {
         return four([s.slice.top, s.slice.right, s.slice.bottom, s.slice.left], (v) => px(v * k));
       case "9": {
         const sl = [s.slice.top, s.slice.right, s.slice.bottom, s.slice.left];
-        const mode = ["round", "stretch", "repeat", "space"].find((m) => a.flags.has(m)) ?? "round";
+        // 1.12 art: never round (uneven pixels); the manifest's notes say whether an edge is flat enough to stretch
+        const classicMode = /flat enough to stretch|stretch or repeat both work|middle is flat/i.test(s.notes) && !/textured/i.test(s.notes) ? "stretch" : "repeat";
+        const mode = ["round", "stretch", "repeat", "space"].find((m) => a.flags.has(m)) ?? (s.classic ? classicMode : "round");
+        if (s.classic && mode === "round") warnings.push(`${where}: round on 1.12 art draws uneven pixels; use repeat or stretch.`);
         let outset = "0";
         if (a.flags.has("out")) {
           if (!s.outset) die(`${where}: ${a.key} has no outset in its manifest.`);
@@ -950,7 +995,7 @@ async function main() {
   // budgets
   const dataRows = [
     { label: "atlas alias --A and :root wrapper", chars: prelude.length - [...uris.values()].reduce((n, u) => n + u.name.length + u.url.length + 2, 0) },
-    ...[...uris].map(([key, u]) => ({ label: `${u.name} ${key} (${u.size}, ${u.enc.format ?? "webp"}${u.enc.lossless ?? u.enc.quality === undefined ? " lossless" : ` q${u.enc.quality}`})`, chars: u.name.length + u.url.length + 2 })),
+    ...[...uris].map(([key, u]) => ({ label: `${u.name} ${key} (${u.size}, ${u.enc.format ?? "webp"}${u.enc.format === "png" ? "" : u.enc.lossless ?? u.enc.quality === undefined ? " lossless" : ` q${u.enc.quality}`})`, chars: u.name.length + u.url.length + 2 })),
     ...inlineData.map((d) => ({ label: `inline ${d.label}`, chars: d.chars })),
   ];
   const dataTotal = dataRows.reduce((n, r) => n + r.chars, 0);

@@ -1,41 +1,56 @@
-/* 00-base: fonts, wallpaper, shared tokens and primitives, generic controls. Each part draws its own window. */
+/* 00-base: fonts, wallpaper, shared tokens, generic controls in the 1.12 art. Each part draws its own window. */
 
 @font-face{font-family:Friz;src:local("Friz Quadrata Std"),local("Friz Quadrata TT"),local("FrizQuadrataTT"),local("Friz Quadrata")}
 @font-face{font-family:Azeroth;src:%data(assets/fonts/azeroth-ui.woff2) format("woff2");font-weight:100 600;size-adjust:94%;ascent-override:91%;descent-override:23%;line-gap-override:0%}
 
 :root{
   /* tokens */
-  --g:#ffd100;            /* names and controls */
+  --g:#ffd100;            /* names and controls (GameFontNormal) */
   --gy:#b3b3b3;           /* quiet text */
   --ink:#2e1f0f;          /* text on parchment */
   --nv:#11141d;           /* tooltip navy */
   --dk:#0b0b0b;           /* near-black panel */
   --sh:1px 1px 0 #000;    /* the game's text shadow */
   --f:Friz,Azeroth,Optima,Palatino,Georgia,serif;
+  --fq:Morpheus,Cinzel,"Trajan Pro",var(--f);                                  /* quest titles, letters */
+  --fc:"Arial Narrow","Liberation Sans Narrow","Nimbus Sans Narrow","Roboto Condensed",Arial,sans-serif; /* chat */
   --font-sans:var(--f);
-  /* frames: use as border-image */
+  /* modern leftovers: the parts stop using these; deleted when the parts are joined */
   --metal:%9(frames/metal-frame);
   --inset:%9(frames/inset-frame);
-  --dlg:%9(frames/dialog-gold);
-  --bub:%9(frames/chat-bubble fill);
-  /* fills, bands and control faces: use as background */
   --rock:%tile(frames/rock-tile);
   --marble:%tile(frames/marble-tile);
   --parch:%top(my/parch#t) border-box,%bot(my/parch#b) border-box,%lft(my/parch#ml) padding-box,%rgt(my/parch#mr) padding-box,%tile(my/parch-fill) padding-box content-box;
-  --btn:%h3(controls/red-button h=28);
-  --btnp:%h3(controls/red-button-pressed h=28);
-  --btnh:%fit(controls/red-button-highlight);
-  --drop:%h3(controls/dropdown h=28);
-  --edit:%h3(controls/search-box h=28);
-  --chk:%fit(controls/checkbox);
-  --chkd:%fit(controls/checkmark);
-  --tab:%h3(controls/options-tab h=24);
-  --taba:%h3(controls/options-tab-active h=24);
-  --sel:%fit(controls/list-active);
-  --hov:%fit(controls/list-hover);
-  --div:%bot(controls/divider-line);
-  --thumb:%v3(controls/scrollbar-thumb);
-  --track:%fit(controls/scrollbar-track);
+  /* 1.12 frames, as border-image (the background is in the picture) */
+  --tip:%9(vframes/tooltip-filled fill);
+  --dlg:%9(vframes/dialog-filled fill);
+  --bub:%9(vframes/chat-bubble-filled fill);
+  --sld:%9(vcontrols/slider-border-filled fill);
+  /* 1.12 control faces, as background */
+  --btn:%h3(vcontrols/red-button-up);
+  --btnp:%h3(vcontrols/red-button-down);
+  --btnd:%h3(vcontrols/red-button-disabled);
+  --btnh:%h3(vcontrols/red-button-highlight-alpha);
+  --drop:%img(base/dropb) 100% 50%/27px 26px no-repeat,%h3(base/drop);
+  --edit:%x3(vcontrols/input);
+  --chk:%mid(vcontrols/checkbox-up);
+  --chkd:%mid(vcontrols/checkbox-check);
+  --chkh:%mid(vcontrols/checkbox-highlight-alpha);
+  --rd:%mid(vcontrols/radio-normal);
+  --dot:%mid(vcontrols/radio-checked);
+  --x:%mid(vcontrols/close-up);
+  --xp:%mid(vcontrols/close-down);
+  --xh:%mid(vcontrols/close-highlight-alpha);
+  --sldt:%mid(vcontrols/slider-thumb);
+  --tab:%h3(vcontrols/tab-inactive);
+  --taba:%h3(vcontrols/tab-active);
+  --tabh:%fit(vcontrols/tab-highlight-alpha);
+  --sel:%fit(vcontrols/listbox-highlight-alpha);
+  --hov:%fit(vcontrols/questlog-title-highlight-alpha);
+  --div:%x3(base/div bottom);
+  --brk:%img(vcontrols/horizontal-break) 50% 50%/256px 32px no-repeat;
+  --thumb:%img(vcontrols/scroll-knob) 50% 50%/16px 16px no-repeat;
+  --track:#0005;
 }
 
 /* the world */
@@ -49,36 +64,49 @@ code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mo
 /* T3 draws soft inner rims with ::before on these */
 [data-slot=popover-popup]::before,[data-slot=tooltip-popup]::before,[data-slot=composer-shell]::before,[data-slot=input-control]::before{display:none}
 
-/* buttons: the red panel button; borderless ones stay icons and words */
-button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not([data-slot=select-trigger]),[data-slot=inline-button]{
-  background:var(--btn)!important;border:solid #0000!important;border-width:0 6px!important;color:var(--g)!important;text-shadow:var(--sh);
-  &:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}
-  &:active{background:var(--btnp)!important}
+/* the panel button (UIPanelButtonTemplate): 22 px, 12 px caps, GameFontNormal; icon-sized and borderless buttons stay icons */
+button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not([data-slot=select-trigger],[class*=size-]),[data-slot=inline-button]{
+  height:22px!important;min-height:0!important;padding:0 12px!important;
+  background:var(--btn)!important;border:solid #0000!important;border-width:0 1px!important;color:var(--g)!important;font:12px var(--f)!important;
+  &:is(:hover,:focus-visible){background:var(--btnh),var(--btn)!important;color:#fff!important}
+  &:active{background:var(--btnp)!important;padding:2px 10px 0 14px!important}
+  &:disabled{background:var(--btnd)!important;color:#808080!important}
 }
 button{
   & svg{color:var(--g)}
   &:hover svg,&[data-pressed] svg{color:#fff}
   &[class~=border-transparent]{background:none!important}
-  &:focus-visible{outline:1px solid var(--g)!important;outline-offset:1px}
 }
+:is(button,a,[role=button],[role=switch],[role=tab]):focus-visible{outline:1px solid var(--g)!important;outline-offset:1px}
 svg.lucide{stroke-width:2.3px}
 
-/* selects, inputs, check buttons */
-[data-slot=select-trigger],[data-slot=input-control],[data-slot=input-group]{border:solid #0000!important;border-width:0 6px!important;background:var(--edit)!important}
-[data-slot=select-trigger]{background:var(--drop)!important}
+/* edit box (InputBoxTemplate, 20 px, ChatFontNormal) and drop-down (GameFontHighlightSmall, button on the right cap) */
+[data-slot=input-control],[data-slot=input-group]{background:var(--edit)!important;border:solid #0000!important;border-width:0 8px!important;font:14px var(--fc)}
+[data-slot=select-trigger]{
+  height:28px!important;background:var(--drop)!important;border:solid #0000!important;border-width:0 6px!important;padding:0 30px 0 8px!important;font:10px var(--f);color:#fff!important;
+  &:hover{filter:brightness(1.25)}
+}
 [data-slot=select-icon]{opacity:0}
-div[class~=border-input]{border-image:var(--inset)!important;background:#0006!important}
+div[class~=border-input]{border:5px solid #0000!important;border-image:var(--tip)!important;background:none!important}
+
+/* check box (UICheckButtonTemplate, 32 px art, 23x21 drawn); switches become check boxes */
 [data-slot=switch],[data-slot=checkbox]{
-  position:relative;width:20px!important;height:20px!important;background:var(--chk)!important;border:0!important
+  position:relative;width:24px!important;height:22px!important;background:var(--chk)!important;border:0!important;
+  &:hover{background:var(--chkh),var(--chk)!important}
 }
 [data-slot=switch-thumb]{position:absolute!important;inset:0;width:auto!important;height:auto!important;transform:none!important;translate:none!important;background:var(--chkd)!important;opacity:0}
 [data-checked]>[data-slot=switch-thumb]{opacity:1}
 
-/* scrollbars */
-::-webkit-scrollbar{width:8px!important;height:8px!important;background:none!important}
+/* scrollbars (UIPanelScrollBarTemplate): 16 px, the knob between the up and down buttons; 1.12 draws no track */
+::-webkit-scrollbar{width:16px!important;height:16px!important;background:none!important}
 ::-webkit-scrollbar-track{background:var(--track)!important}
-::-webkit-scrollbar-thumb{background:var(--thumb)!important;border:0!important;min-height:48px}
-::-webkit-scrollbar-thumb:horizontal,::-webkit-scrollbar-track:horizontal{background:#4a4338!important}
+::-webkit-scrollbar-thumb{background:var(--thumb)!important;border:0!important;min-height:16px}
+::-webkit-scrollbar-button{display:none}
+::-webkit-scrollbar-button:vertical:start:decrement{display:block;height:16px;background:%mid(vcontrols/scroll-up-up)}
+::-webkit-scrollbar-button:vertical:end:increment{display:block;height:16px;background:%mid(vcontrols/scroll-down-up)}
+::-webkit-scrollbar-button:vertical:start:decrement:active{background:%mid(vcontrols/scroll-up-down)}
+::-webkit-scrollbar-button:vertical:end:increment:active{background:%mid(vcontrols/scroll-down-down)}
+::-webkit-scrollbar-thumb:horizontal{background:%img(vcontrols/scroll-knob) 50% 50%/16px 16px no-repeat!important}
 
 /* 1.12 art is drawn for 1x: on whole-number screen densities show its pixels exactly; pictures and video stay smooth */
 @media (resolution:2dppx),(resolution:3dppx){

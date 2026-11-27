@@ -1,45 +1,49 @@
-/* 50-panels: right panel (tabs, file and diff surfaces), terminal drawer, thread details card. */
+/* 50-panels: right panel (tabs, file and diff surfaces), terminal drawer, thread details card. 1.12 art. */
 
 
 /* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
-aside[data-thread-terminal-drawer]::before{content:"";position:absolute;pointer-events:none;z-index:-1}
-aside[data-thread-terminal-drawer]::before{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
-[data-workspace-area=panel]::after{content:"";position:absolute;pointer-events:none;z-index:-1}
-[data-workspace-area=panel]::after{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
-/* right panel: the frame lies over the panel and nothing in it moves */
+/* Right panel: a 1.12 book window (the spellbook's title bar, stone band, rails and foot).
+   The frame lies BEHIND the content, inside the isolated panel at z -1: nothing in the panel is
+   ever covered, moved, padded or transformed (the browser is a native view); only the tab bar is
+   padded. Opaque content (the code inset) stops short of the rails instead. */
 [data-workspace-area=panel]{
-  border:0!important;isolation:isolate;background:var(--rock) #191611!important;
-  &::after{inset:0;background:none!important}
+  border:0!important;isolation:isolate;background:#0e0d0b!important;
+  --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
+  &::before,&::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+  /* rails from under the title bar to the foot */
+  &::before{inset:20px 0 0;background:%lft(panels/rail-l),%rgt(panels/rail-r)}
+  /* the foot, over the rails' ends */
+  &::after{inset:auto 0 0;height:14px;background:%h3(panels/foot)}
+  & :is(.diff-render-surface,.file-preview-virtualizer){--code-background:#0000;background:linear-gradient(var(--nv),var(--nv)) 0 0/calc(100% - 9px) calc(100% - 14px) no-repeat}
+  & aside{border-color:#0000!important;background:#0000!important}
 }
-[data-right-panel-tabbar]{align-items:flex-end!important;padding-top:22px}
-[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:11px}
+/* title bar across the top, the stone band behind the breadcrumb row */
+[data-right-panel-tabbar]{
+  position:relative;align-items:flex-end!important;padding:20px 0 0 10px!important;background:%h3(panels/title);
+  &::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:8px;right:9px;top:50px;height:42px;background:%fit(panels/band)}
+}
+/* window buttons sit in the title bar; the panel toggle becomes the close button in its socket */
+[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:-14px;right:-3px}
 
-/* terminal drawer */
+/* Terminal drawer: the chat frame, its dark wash and its tab */
 aside[data-thread-terminal-drawer]{
-  &::before{inset:0 8px 8px 4px}
-  &>div:last-child{padding:24px 16px 16px 9px}
-  &>div:nth-child(2){top:0;right:14px}
+  border:0!important;
+  &::before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:25px 6px 4px 2px;background:#000d}
+  &::after{content:attr(aria-label);position:absolute;top:0;left:10px;height:32px;padding:13px 16px 0;font-size:10px;color:var(--g);pointer-events:none;background:%h3(vcontrols/chat-tab)}
+  &>div:last-child{padding:28px 9px 7px 5px}
+  &>div:nth-child(2){top:2px;right:10px}
 }
 /* ---- end of moved structure ---- */
-:root{
-  /* small square game button: action slot rim on its dark fill, its hover light, its pressed glow */
-  --sq:%fit(hud/actionbar-iconframe),%fit(hud/actionbar-iconframe-background);
-  --sqh:%fit(hud/actionbar-iconframe-mouseover);
-  --sqp:%fit(hud/actionbar-iconframe-down);
-  /* chat tab, selected: the additive glow over the tab */
-  --cts:%h3(controls/chat-tab-selected h=24),%h3(controls/chat-tab h=24);
-}
 
-/* ---- thread details card: the objective tracker, no box ---- */
+/* ---- thread details card: quest-watch text, no box ---- */
 [data-thread-details-card]{
   border:0!important;border-image:none!important;border-radius:0!important;
-  background:linear-gradient(90deg,#0000,#0009 22%)!important;
-  font-size:13px;
+  background:linear-gradient(90deg,#0000,#0008 25%)!important;
+  font-size:12px;
   & section{
-    border:0!important;padding:0 0 6px!important;
-    /* section header: gold name over the real header line art */
-    &::before{content:attr(aria-label);display:block;height:36px;padding:11px 0 0 14px;margin-bottom:2px;background:%fit(quest/questtracker-primary-objective-header);color:var(--g);font-size:14px}
-    & :is(button,[data-composer-context-control],[role=group]){height:24px!important;background:none!important;border:0!important}
+    border:0!important;padding:0 0 8px!important;
+    &::before{content:attr(aria-label);display:block;padding:8px 0 2px 10px;color:var(--g);font-size:13px}
+    & :is(button,[data-composer-context-control],[role=group]){height:22px!important;background:none!important;border:0!important}
     & [data-composer-context-control]{padding-left:20px}
   }
   & button{
@@ -48,66 +52,58 @@ aside[data-thread-terminal-drawer]{
     &:disabled{filter:none;color:#808080!important;& svg{color:#808080}}
     &[aria-haspopup=menu]{padding:0;width:28px}
   }
-  & svg{color:#bf9c00}
-  /* values are white objective lines behind the tracker nub */
-  & [data-composer-label]{color:#fff;display:flex;align-items:center;gap:4px;&::before{content:"";flex:none;%spr(quest/objective-nub)}}
+  /* values are the white objective lines, with the game's dash */
+  & [data-composer-label]{color:#fff;&::before{content:"- "}}
   & [data-slot=select-label]{padding-left:20px;background:none!important}
-  & [data-slot=tooltip-trigger][class~=truncate]{color:#ccc}
+  & [data-slot=tooltip-trigger][class~=truncate]{color:#fff}
   & [aria-hidden][class~=w-px]{display:none}
 }
 
-/* ---- square game buttons: window toggles, panel toolbar, terminal tools ---- */
+/* ---- toggles (window buttons, panel toolbar): gold icons, a soft gold glow when on ---- */
 :is([data-panel-layout-controls],[data-workspace-titlebar-controls]>span,[data-surface-subheader]) button:is([data-slot=toggle],[aria-pressed]),[data-thread-terminal-drawer] [data-slot=popover-trigger]{
-  width:24px!important;height:24px!important;padding:5px!important;background:var(--sq)!important;border:0!important;
-  & svg{width:14px;height:14px}
-  &:hover{background:var(--sqh),var(--sq)!important}
-  &[aria-pressed=true]{background:var(--sqp),var(--sq)!important}
+  background:none!important;border:0!important;
+  &[aria-pressed=true]{background:%fit(vcontrols/quest-title-highlight-alpha)!important;image-rendering:auto}
   &:active{translate:1px 1px}
 }
-
-/* ---- right panel: a second game window ---- */
-[data-workspace-area=panel]{
-  --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
-  /* the frame lies behind the content: nothing is covered; the code inset stops short of the rim */
-  &::after{z-index:-1!important}
-  & :is(.diff-render-surface,.file-preview-virtualizer){--code-background:#0000;background:linear-gradient(var(--nv),var(--nv)) 0 0/calc(100% - 6px) calc(100% - 6px) no-repeat}
-  & aside{border-color:#0000!important;background:#0006!important}
-}
-[data-right-panel-tabbar]{padding-left:10px!important}
-[data-right-panel-tab-list] [class~=items-center]{align-items:flex-end}
-/* tabs: the game's frame tabs hanging from the title strip */
-[data-active-tab]{
-  position:relative;isolation:isolate;height:26px;padding:0 12px 0 8px;background:none!important;border:0!important;color:var(--g)!important;font-size:12px;
-  &::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:%h3(controls/tab h=26);scale:1 -1}
-  &:hover{color:#fff!important;&::before{filter:brightness(1.4)}}
-}
-[data-active-tab=true]{height:30px;color:#fff!important;&::before{background:%h3(controls/tab-active h=30)}}
-[aria-label="Add panel surface"]{
+[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]) button[data-right-panel-toggle][aria-pressed]{
+  width:32px!important;height:32px!important;background:%fit(vcontrols/close-up)!important;image-rendering:pixelated;
   & svg{opacity:0}
-  &::after{content:"";position:absolute;left:3px;top:3px;%spr(controls/expand)}
-  &:hover{filter:brightness(1.4)}
+  &:hover{background:%fit(vcontrols/close-highlight-alpha),%fit(vcontrols/close-up)!important}
+  &:active{translate:none;background:%fit(vcontrols/close-down)!important}
 }
-/* breadcrumb and toolbar row */
+
+/* ---- right panel inside ---- */
+[data-right-panel-tab-list] [class~=items-center]{align-items:flex-end}
+/* tabs: the generic 1.12 top tab, native 32 high, standing on the band */
+[data-active-tab]{
+  height:32px;padding:7px 14px 0 10px;border:0!important;color:var(--g)!important;font-size:12px;
+  background:%h3(vcontrols/tab-inactive)!important;
+  &:hover{color:#fff!important;background:%fit(vcontrols/tab-highlight-alpha),%h3(vcontrols/tab-inactive)!important}
+}
+[data-active-tab=true]{color:#fff!important;background:%h3(vcontrols/tab-active)!important}
+[aria-label="Add panel surface"]{
+  background:%mid(vcontrols/plus-up)!important;
+  & svg{opacity:0}
+  &:hover{background:%mid(vcontrols/plus-highlight-alpha),%mid(vcontrols/plus-up)!important}
+  &:active{background:%mid(vcontrols/plus-down)!important}
+}
+/* breadcrumb and toolbar row, on the band */
 [data-surface-subheader]{
-  border:0!important;background:var(--div)!important;
+  border:0!important;background:none!important;
   & nav *{color:var(--g)}
   & li:last-child *{color:#fff}
   & [data-slot=toggle-group],& [data-slot=separator]{background:none!important}
 }
 
-/* ---- terminal drawer: the chat frame showing the combat log ---- */
+/* ---- terminal tools and tabs ---- */
 aside[data-thread-terminal-drawer]{
-  border:0!important;
-  &::before{border:0!important;border-image:none!important;background:#0b0a09!important;inset:24px 8px 8px 4px;outline:3px solid #0b0a0966}
-  /* the chat tab, named after the drawer */
-  &::after{content:attr(aria-label);position:absolute;top:0;left:14px;height:24px;padding:8px 18px 0;font-size:11px;color:var(--g);pointer-events:none;background:var(--cts)}
-  &>div:first-child:hover{background:var(--div)!important}
-  &>div:last-child{padding:27px 11px 11px 7px}
   & [data-slot=popover-trigger]{width:21px!important;height:21px!important;padding:4px!important;margin-left:2px;&+div{display:none}}
   & :is([class~=border],[class*=border-b]):not(button){border-color:#0000!important;background:none!important}
+  /* the terminal list: chat tabs, the selected one whole and white, the others faint */
   & [class*="group/tab"]{
-    position:relative;isolation:isolate;color:var(--g)!important;
-    &::before{content:"";position:absolute;inset:-6px 0 6px;z-index:-1;opacity:.5;background:%h3(controls/chat-tab h=24)}
-    &[class~=bg-accent]{background:none!important;color:#fff!important;&::before{opacity:1;background:var(--cts)}}
+    position:relative;isolation:isolate;color:var(--g)!important;background:none!important;
+    &::before{content:"";position:absolute;inset:-8px 0 0;z-index:-1;opacity:.35;background:%h3(vcontrols/chat-tab)}
+    &:hover::before{opacity:.7}
+    &[class~=bg-accent]{color:#fff!important;&::before{opacity:1}}
   }
 }
