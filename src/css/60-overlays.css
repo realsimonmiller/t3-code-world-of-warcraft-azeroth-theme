@@ -1,171 +1,124 @@
-/* 60-overlays: menus, popovers, tooltips, dialogs, command palette, toasts, settings, and the shared controls done properly. */
-
+/* 60-overlays: menus, pop-ups, tooltips, dialogs, the command palette, toasts and the settings window, in the 1.12 art. */
 
 /* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
-[data-app-modal]{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
-/* popups and floating cards: tooltip rim on navy */
-[data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup]{background:var(--nv)!important;backdrop-filter:none!important;border:5px solid #0000!important;border-image:var(--tip)!important;border-radius:5px!important}
-
-/* dialogs */
-[data-slot=dialog-popup]:not([data-app-modal]),[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup]{border:12px solid #0000!important;border-image:var(--dlg)!important;background:var(--marble) padding-box var(--dk)!important}
+/* The frames are the base's filled 1.12 backdrops (--dlg, --tip): the picture carries the game's own background
+   inside its insets. The border box is the art's outer edge and the padding box starts where that background
+   starts (11 px in for the dialog box, 5 px for the tooltip), so a fill under it lines up with the picture.
+   The fill makes every pop-up opaque: the game's 60 % and 73 % let a busy conversation through. */
+/* drop-down lists (UIDropDownListTemplate, default style): the dialog box border on the dark dialog background */
+[data-slot=menu-popup],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=combobox-popup],[data-slot=autocomplete-popup],[data-composer-command-drawer]{
+  background:#000 padding-box!important;backdrop-filter:none!important;border:11px solid #0000!important;border-image:var(--dlg)!important;color:#fff;--card:#0000
+}
+/* tooltips, toasts, and right-click menus (the drop-down's MENU style, as on the unit frames): the tooltip border */
+[data-slot=tooltip-popup],[data-slot=toast-viewport]>div,[data-context-menu]{
+  background:#0c0c1a padding-box!important;backdrop-filter:none!important;border:5px solid #0000!important;border-image:var(--tip)!important;color:#fff
+}
+/* dialogs, confirmations, the command palette and the settings window: the dialog box (StaticPopup, OptionsFrame) */
+[data-slot=dialog-popup],[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup]{
+  background:#000 padding-box!important;border:11px solid #0000!important;border-image:var(--dlg)!important;overflow:visible!important;color:#fff
+}
 /* ---- end of moved structure ---- */
+
 :root{
-  /* tooltip rim redrawn at 2x (nearest), so it stays crisp on retina; 3 px of border, 7 px of art */
-  --tip:%9(ov/tip);
-  --gb:%h3(controls/gold-button h=28);
-  --btnd:%h3(controls/red-button-disabled h=28);
-  --hl:%fit(controls/quest-title-highlight-classic);
-  --x:%fit(controls/close-button);
-  --rd:%fit(controls/radio);
-  --dot:%fit(controls/radio-dot);
-  --od:%fit(controls/divider-options);
+  --mhl:%fit(vcontrols/quest-title-highlight-alpha);   /* the drop-down row highlight (UI-QuestTitleHighlight) */
+  --box:%9(ov/box repeat);                              /* OptionFrameBoxTemplate: tooltip border at 40 % */
+  --dbu:%h3(vcontrols/dialog-button-up);
 }
 
-/* ---------- tooltips: the game tooltip ---------- */
-[data-slot=tooltip-popup],[data-slot=toast-popup]{
-  background:#11141deb padding-box!important;border:3px solid #0000!important;border-image:var(--tip)!important;
-  padding:4px 5px;color:#fff;font:12px/16px var(--f);text-shadow:none;
-  & *{padding:0!important}
+/* ---------- tooltips and toasts ---------- */
+[data-slot=tooltip-popup]{padding:4px 6px!important;font:12px/16px var(--f);& *{padding:0!important}}
+[data-slot=toast-viewport]>div{
+  & [data-slot=toast-title]{color:var(--g);font-weight:400}
+  & [data-slot=toast-description]{color:#fff}
 }
+/* close buttons: UIPanelCloseButton (32 px, the X in its middle); dialogs place theirs in the corner socket below */
+:is([data-slot=dialog-popup] button[aria-label=Close],[data-slot=toast-close]){
+  width:32px!important;height:32px!important;padding:0!important;border:0!important;background:var(--x)!important;
+  & svg{display:none}
+  &:hover{background:var(--xh),var(--x)!important}
+  &:active{background:var(--xp)!important}
+}
+[data-slot=toast-close]{translate:-11px 3px}
+/* T3's own glass sheet under the slash and mention lists; the model search's focus line (the edit box is the field) */
+[data-composer-command-drawer]::before{display:none}
+[data-model-picker-content] :has(>div>[data-slot=input-control]){border-color:#0000!important}
 
-/* ---------- menus and selects: the game's dropdown ---------- */
-[data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=combobox-popup],[data-slot=autocomplete-popup],[data-composer-command-drawer]{
-  background:none!important;backdrop-filter:none!important;border:11px solid #0000!important;
-  border-image:%9(ov/menu fill stretch)!important;border-image-outset:9px!important;color:#fff;--card:#0000;
-}
-[data-composer-command-drawer]{border-bottom-width:4px!important}
+/* ---------- lists: menus, selects, combo boxes, the palette, right-click menus ---------- */
 [data-slot=select-popup] *{background-color:#0000;border-color:#0000!important}
-[data-slot=select-item][data-selected]{color:var(--g)!important}
-:is([data-slot=menu-item],[data-slot=select-item],[data-slot=combobox-item],[data-slot=command-item],[data-context-menu] [role=menuitem],[data-effort-row]){
-  border-radius:0!important;min-height:24px;font-size:13px;color:#fff;
-  &:is([data-highlighted],[data-active=true],:hover){background:var(--hl)!important;color:#fff!important}
-  &:is([data-disabled],[aria-disabled=true]){color:#808080!important}
+:is([data-slot=menu-item],[data-slot=menu-checkbox-item],[data-slot=menu-radio-item],[data-slot=menu-sub-trigger],[data-slot=select-item],[data-slot=combobox-item],[data-slot=autocomplete-item],[data-slot=command-item],[data-context-menu] [role=menuitem],[data-effort-row]){
+  min-height:24px;font-size:13px;color:#fff!important;
+  &:is([data-highlighted],[data-active=true],[data-popup-open],:hover){background:var(--mhl)!important}
+  &:is([data-disabled],[aria-disabled=true],:disabled){color:#808080!important}
 }
-/* the game's tick and radio */
-svg:is(.lucide-check,.lucide-circle-check){background:%fit(controls/checkmark-yellow);color:#0000!important}
-[data-effort-row]::before{content:"";width:14px;height:14px;margin-right:8px;flex:none;background:var(--rd)}
-[data-effort-row][aria-checked=true]::before{background:var(--dot),var(--rd)}
-:is([data-context-menu-separator],[data-slot=menu-separator],[data-slot=select-separator]){height:1px!important;background:var(--od)!important;opacity:.7}
-:is([data-slot=command-group-label],[data-slot=menu-group-label],[data-slot=select-group-label]),[data-model-picker-effort] span{color:#999!important;font-size:12px}
+/* the drop-down's check (UI-CheckBox-Check), drawn whole: 32 px of art round a 16 px slot; a select list keeps
+   the check's place on every entry, as the game does */
+:is([data-slot$=-popup],[role=menu]) svg.lucide-check,:is([data-slot=menu-checkbox-item],[data-slot=menu-radio-item])>span>svg,[data-slot=select-item]::before{flex:none;width:32px!important;height:32px!important;margin:-8px!important;background:var(--chkd);color:#0000!important}
+[data-slot=select-item]{&::before{content:"";background:none;margin:-8px 0 -8px -12px!important}&[data-selected]::before{background:var(--chkd)}}
+/* the effort list is a radio group: the game's radio button */
+[data-effort-row]{&::before{content:"";flex:none;width:16px;height:16px;background:var(--rd)}&[aria-checked=true]::before{background:var(--dot),var(--rd)}& svg{display:none}}
+/* sub-menu arrow */
+:is(svg[data-context-menu-chevron],[data-slot=menu-sub-trigger]>svg:last-child){background:%mid(vcontrols/expand-arrow);color:#0000!important;opacity:1!important}
+:is([data-context-menu-separator],[data-slot=menu-separator],[data-slot=select-separator],[data-slot=command-separator]){height:1px!important;background:#fff3!important}
+/* list titles are gold (the drop-down's isTitle entries) */
+:is([data-slot=menu-label],[data-slot=menu-group-label],[data-slot=select-group-label],[data-slot=combobox-group-label],[data-slot=command-group-label],[data-slot=autocomplete-group-label]),[data-model-picker-effort]>div:first-child span{color:var(--g)!important;font-size:12px}
+/* key names: the game prints a binding as plain small text */
+:is([data-slot$=-popup],[data-composer-command-drawer]) kbd{font:12px/1 var(--fc)!important;color:#ccc!important;background:none!important;border:0!important}
+[data-command-palette] [data-slot=command-footer]{background:none!important;border-color:#0000!important;color:#999}
 
-/* key chips: the slot keybind text */
-kbd,[data-slot=command-shortcut],[data-composer-shortcut]{font:12px/1 "Arial Narrow",Arial,sans-serif!important;color:#ccc!important}
-kbd[data-slot=kbd]{border:3px solid #0000!important;border-image:var(--inset)!important;background:#000a padding-box!important;padding:0 3px;min-height:20px}
-
-/* ---------- dialogs: the game's pop-up ---------- */
-:is([data-slot=dialog-backdrop],[data-slot=alert-dialog-backdrop],[data-slot=command-dialog-backdrop]){background:#000a!important;backdrop-filter:none!important}
+/* ---------- dialogs ---------- */
+[data-slot$=dialog-backdrop]{background:#000a!important;backdrop-filter:none!important}
+/* the title plate (UI-DialogBox-Header), centred on the top edge 12 px above it, the title in GameFontNormal.
+   Confirmations are StaticPopups: no plate (their titles carry a thread name, longer than the plate). */
+[data-app-modal]::before,[data-slot=dialog-popup]:not([data-app-modal]) [data-slot=dialog-title]{
+  position:absolute;top:-23px;left:calc(50% - 128px);width:256px;height:40px;padding:0 70px;background:%at(vframes/dialog-header);
+  font:12px/40px var(--f)!important;color:var(--g);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
 :is([data-slot=dialog-popup]:not([data-app-modal]),[data-slot=alert-dialog-popup]){
-  overflow:visible!important;color:#fff;
-  & [data-slot$=-header]{padding-top:34px}
-  & [data-slot$=-title]{
-    position:absolute;top:-23px;left:50%;translate:-50%;max-width:calc(100% - 40px);height:39px;min-width:200px;
-    border:solid #0000;border-width:0 32px;background:%h3(frames/dialog-gold-header h=39);
-    font:14px/39px var(--f);color:var(--g);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
   & [data-slot$=-description]{color:#fff;font-size:13px}
   & [data-slot$=-footer]{justify-content:center;background:none;border:0}
-  & button:is([class~=h-9],[data-slot=alert-dialog-close]):not([aria-label=Close]){min-width:128px;height:26px}
+  /* pop-up buttons (StaticPopupButtonTemplate) */
+  & button:is([class~=h-9],[data-slot=alert-dialog-close]):not([aria-label=Close]){
+    height:23px!important;min-width:128px;border:0!important;background:var(--dbu)!important;color:var(--g)!important;font:12px var(--f)!important;
+    &:hover{background:%fit(vcontrols/dialog-button-highlight-alpha),var(--dbu)!important;color:#fff!important}
+    &:active{background:%h3(vcontrols/dialog-button-down)!important}
+    &:disabled{background:%h3(vcontrols/dialog-button-disabled)!important;color:#808080!important}
+  }
 }
-/* ghost buttons that act as dialog buttons, and "Restore defaults", become red buttons */
-[data-app-modal] header [data-slot=button],:is([data-slot=dialog-popup],[data-slot=alert-dialog-popup]) button[class~=h-9][class~=border-transparent]{background:var(--btn)!important;border:solid #0000!important;border-width:0 6px!important;color:var(--g)!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
-/* the red X */
-:is([data-slot=dialog-popup],[data-slot=alert-dialog-popup]) button[aria-label=Close]{
-  width:22px!important;height:23px!important;padding:0;border:0!important;background:var(--x)!important;
-  & svg{opacity:0}
-  &:hover{background:%fit(controls/close-button-highlight),var(--x)!important}
-  &:active{translate:1px 1px}
+[data-slot=alert-dialog-popup]{
+  & [data-slot$=-title]{color:var(--g);font:16px var(--f)}
+  /* the alert icon, at the left edge and centred, as StaticPopup shows it */
+  &::before{content:"";position:absolute;left:1px;top:calc(50% - 32px);%spr(vquest/dialog-alert)}
+  & [data-slot$=-header]{padding-left:64px}
 }
-[data-slot=dialog-popup]:not([data-app-modal]) button[aria-label=Close]{top:-4px;right:-4px}
+/* the close button in the dialog corner socket (UIPanelCloseButton at -3,-3; UI-DialogBox-Corner at -6,-7) */
+[data-slot=dialog-popup]:has([aria-label=Close])::after{content:"";position:absolute;top:-4px;right:-5px;%spr(vframes/dialog-corner);pointer-events:none}
+[data-slot=dialog-popup] button[aria-label=Close]{position:absolute!important;top:-8px;right:-8px;z-index:1}
 
-/* ---------- settings: the game's options panel ---------- */
+/* ---------- settings: the options frame (dialog box, title plate, option boxes) ---------- */
 [data-app-modal]{
-  overflow:visible!important;
-  &::before{content:"Settings";position:absolute;top:-20px;left:0;right:0;text-align:center;font:13px/18px var(--f);color:var(--g);pointer-events:none}
-  & header button[aria-label=Close]{position:relative;top:-32px;left:17px}
-  & :is(nav[data-workspace-area],[data-workspace-area=settings]>div:last-child){border:6px solid #0000!important;border-image:var(--inset)!important;background:#0007 padding-box!important;margin:2px}
-}
-[data-app-modal]>div>nav{
-  & h3{color:#fff;font-size:14px;padding-top:6px}
-  & [data-slot=sidebar-group]{padding-bottom:0!important;&::before,&::after{display:none}}
-  & [data-slot=sidebar-footer]::before{display:none}
-  & [data-sidebar=menu-button][data-slot]{width:100%!important;height:26px!important;margin:0;font-size:13px;color:var(--g)!important;background:none!important;filter:none!important;
-    &:hover{background:var(--hov)!important;color:#fff!important}
-    &[data-active=true]{background:var(--sel)!important;color:#fff!important}
+  &::before{content:"Settings";pointer-events:none;z-index:1}
+  & header{border:0!important;background:var(--div);
+    & li{color:#808080;font-size:12px}
+    & li[aria-current]{color:var(--g);font-size:16px}
+    /* "Restore defaults" is the options frame's Defaults button: a panel button */
+    & [data-slot=button]:not([aria-label]){height:22px;padding:0 12px;background:var(--btn)!important;color:var(--g)!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
   }
+  & nav[data-workspace-area]{margin:4px;border:5px solid #0000!important;border-image:var(--box)!important}
+  & nav [data-sidebar=menu-button]{color:var(--g)!important;background:none!important;&:hover{background:var(--mhl)!important;color:#fff!important}&[data-active=true]{background:var(--sel)!important;color:#fff!important}}
+  & h2,& nav h3{color:#fff!important;font-size:12px;font-weight:400}
+  & h3{color:var(--g);font-size:12px;font-weight:400}
 }
-[data-app-modal]{
-  & header{
-    & li{color:#999;font-size:13px}
-    & li[aria-current]{color:#fff;font-size:20px}
-  }
-  & :is(section>[data-settings-scroll-target],[id=theme]>div>h3,[id=theme]>div>div:has(>h3)){background:%bot(controls/divider-options);padding-bottom:4px}
-  & :is(h2,section>[data-settings-scroll-target] *,[id=theme] h3){color:var(--g)!important;font-size:16px;font-weight:400}
-}
-[data-slot=settings-group]{background:none!important;border:0!important;&>*{border-color:#0000!important}}
-[data-slot=settings-row]{
-  border-radius:0!important;
-  &:hover{background:#ffffff14}
-  & h3{color:var(--g);font-size:13px;font-weight:400}
-  & p{color:#bbb}
-}
+/* option boxes (OptionFrameBoxTemplate): the tooltip border at 40 % on the tooltip background at 50 % */
+[data-slot=settings-group]{background:#454545bb padding-box!important;border:5px solid #0000!important;border-image:var(--box)!important;&>*{border-color:#0000!important}}
 [data-slot=collapsible-trigger]{color:var(--g)!important;&:hover{color:#fff!important}}
-/* appearance: mode cards and theme tiles as item slots */
-[aria-label="Appearance mode"] button,[data-theme-library-card]{
-  border:6px solid #0000!important;border-image:var(--inset)!important;background:#000a padding-box!important;
-  &:hover{background:var(--hov) padding-box,#000a padding-box!important}
+/* appearance: mode and theme cards in tooltip frames */
+:is([aria-label="Appearance mode"] button,[data-theme-library-card]){
+  border:5px solid #0000!important;border-image:var(--tip)!important;
   &[aria-pressed=true]{outline:1px solid var(--g);outline-offset:-3px}
 }
-
-/* ---------- command palette: a game window ---------- */
-[data-command-palette]{
-  & [data-slot=command-item][data-highlighted]{background:var(--sel)!important}
-  & [data-slot=command-footer]{background:none;border-color:#0000;color:#999}
-}
-
-/* ---------- toasts: the game's toast ---------- */
-[data-slot=toast-viewport]>div{
-  background:%fit(fx/toast-frame)!important;border:0!important;padding:12px 18px 12px 62px;
-  backdrop-filter:none!important;min-height:72px;color:#fff;
-  & [data-slot=toast-title]{color:var(--g)}
-  & [data-slot=toast-description]{color:#fff}
-  & [data-slot=toast-icon]{position:absolute;left:18px;top:calc(50% - 11px);scale:1.4}
-}
-
-/* ---------- shared controls ---------- */
-/* button variants: primary is the gold-rim button, outline and destructive the red one, ghost stays a gold word or icon */
-button[class~=bg-primary]:not([data-slot=select-trigger]){
-  background:var(--gb),#620201!important;
-  &:hover{background:%fit(controls/gold-button-highlight),var(--gb)!important}
-  &:active{filter:brightness(.8)}
-}
-button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not([data-slot=select-trigger]){
-  font-size:13px;
-  &:disabled{background:var(--btnd)!important;color:#808080!important}
-  &:is([class^=size-],[class*=" size-"]){background:none!important;border:0!important}
-  &[data-slot=menu-trigger]{background:var(--drop)!important;color:#fff!important;justify-content:flex-start;& svg{opacity:0}}
-}
-button:disabled{filter:none;color:#808080;& svg{color:#808080!important}}
-:is(button,a,[role=switch],[type=range]):focus-visible{outline:1px solid var(--g)!important;outline-offset:1px}
-/* dropdown field: the real hover art, also while open */
-[data-slot=select-trigger]{
-  color:#fff;filter:none!important;
-  &:is(:hover,[data-popup-open]){background:%h3(controls/dropdown-hover h=28)!important}
-  &:disabled{opacity:.6}
-}
-/* check boxes */
-[data-slot=switch],[data-slot=checkbox]{
-  filter:none!important;
-  &:hover{background:%fit(controls/checkbox-classic-highlight),var(--chk)!important;background-blend-mode:screen}
-  &:active>*{translate:1px 1px}
-  &[data-disabled]{opacity:.6;&>*{background:%fit(controls/checkmark-disabled)!important}}
-}
-[data-slot=checkbox-indicator]{position:absolute;inset:0;background:var(--chkd);& svg{opacity:0}}
-/* sliders */
+/* slider (OptionsSliderTemplate): the slider border, 17 px, and the thumb; the base has the art but no rule yet */
 input[type=range]{
-  appearance:none;background:none;height:19px;border:0!important;
-  &::-webkit-slider-runnable-track{height:17px;border:solid #0000;border-width:0 11px;background:%h3(controls/slider-minimal-track h=17)}
-  &::-webkit-slider-thumb{appearance:none;border:0;box-shadow:none!important;width:20px;height:19px;margin-top:-1px;background:%fit(controls/slider-minimal-thumb)}
+  appearance:none;height:17px;background:none!important;border:solid #0000!important;border-width:6px 3px!important;border-image:var(--sld)!important;
+  &::-webkit-slider-runnable-track{height:5px;background:none!important}
+  &::-webkit-slider-thumb{appearance:none;width:32px;height:32px;margin-top:-13px;border:0;box-shadow:none!important;background:var(--sldt)}
 }
-/* edit boxes */
-::placeholder{color:#7a7a7a!important;font-style:italic}
-:is([data-slot$=-addon]) svg{color:var(--gy)!important}
