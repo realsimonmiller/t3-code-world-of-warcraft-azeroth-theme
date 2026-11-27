@@ -1,5 +1,100 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+# Azeroth: a World of Warcraft theme for T3 Code
 
-# t3-wow-theme
+T3 Code as the original World of Warcraft game screen, built from the game's own 1.12 interface
+art instead of CSS imitations of it. Every frame, button, bar, icon and quest mark is the real
+texture, drawn at its original size and pixel-exact on high-density screens.
 
-Created in [T3 Code](https://t3.codes).
+![A conversation in the Azeroth theme](screenshots/thread.jpg)
+
+| | |
+| --- | --- |
+| ![A new thread](screenshots/new.jpg) | ![A long reply](screenshots/rich.jpg) |
+| ![Right panel and terminal](screenshots/panels.jpg) | ![An approval request while the agent works](screenshots/approval.jpg) |
+
+![Settings](screenshots/settings.jpg)
+
+Close up, at the size a 2x screen shows it:
+
+![The Quest Log sidebar](screenshots/detail-quest-log.png)
+![The action bar](screenshots/detail-action-bar.png)
+
+## What each part becomes
+
+| T3 Code | In the theme |
+| --- | --- |
+| Sidebar | The Quest Log window: the book in the portrait ring, the title bar, the red close button, micro buttons in the footer |
+| Threads | Quests, with the game's marks for their state (see below) |
+| Replies | Quest text on parchment, headings in the quest title face |
+| Your messages | Say bubbles |
+| Code blocks | Game tooltips |
+| Changed files | Quest reward slots |
+| Approval requests | The game's pop-up with the warning sign and red buttons |
+| Composer | The chat edit box over the stone action bar, with the gryphons and the experience bar |
+| Right panel | A book window with the game's tabs |
+| Terminal | The chat frame with chat tabs |
+| Menus, tooltips, dialogs | The game's drop-down lists, tooltips and dialog boxes |
+| Settings | The options window: check boxes, drop-downs, sliders and panel buttons |
+
+### What changes with a thread's state
+
+| State | In the sidebar | On the screen |
+| --- | --- | --- |
+| Working | Grey `?` | A cast bar fills above the composer |
+| Finished while you watch | Gold `?` | "Quest Complete" appears as the game's zone text, with a star flash |
+| Needs approval or an answer | Gold `!` | The request gets a pulsing gold rim |
+| Failed | Skull | The game's low-health red glow pulses at the window edges |
+
+All motion respects the reduced-motion setting.
+
+![The moment a turn finishes](screenshots/quest-complete.jpg)
+
+## Install
+
+Needs T3 Code 0.1.11 or later (the theme is about 79,000 characters of CSS; older versions stop
+at 50,000).
+
+Copy the two files in `theme/` into T3's themes folder and pick **Azeroth** in Settings,
+Appearance:
+
+```sh
+mkdir -p ~/.t3/userdata/themes
+cp theme/wow-azeroth.json theme/wow-azeroth.webp ~/.t3/userdata/themes/
+```
+
+## Fonts
+
+The game uses Friz Quadrata for its interface and Morpheus for quest titles. Both are used when
+they are installed. Neither can be shipped here, so the theme embeds a small subset of Artifika
+(SIL Open Font License, see `assets/fonts/README.md`) as its interface face and falls back to
+Cinzel, Optima, Palatino and Georgia.
+
+## How it works
+
+A T3 theme is one JSON file with up to 100,000 characters of CSS, plus one picture file. CSS in
+a theme cannot load other files. The picture file here is therefore a sprite atlas: the world
+behind the interface at the top, and every large piece of interface art below it. T3 exposes
+that picture to CSS as a variable, so any element can show a piece of it. Small repeating pieces
+travel inside the CSS as data. `PLAN.md` explains the technique, `docs/techniques.md` has the
+recipes, and `docs/build.md` describes the build.
+
+```sh
+cd tools && npm install && cd ..
+node tools/build.mjs          # writes theme/wow-azeroth.json and theme/wow-azeroth.webp
+```
+
+`tools/demo.mjs` runs a private copy of T3 with made-up data and takes the screenshots
+(`docs/harness.md`). The cutting scripts (`tools/cut-vanilla-*.py`) rebuild `assets/sprites/v*`
+from a 1.12 `Interface` folder placed at `assets/raw/vanilla`; that folder is not in this
+repository.
+
+## Art
+
+This is a non-commercial fan project. World of Warcraft and all of its art are © Blizzard
+Entertainment. This project is not affiliated with or endorsed by Blizzard.
+
+- The interface art is the original 1.12 interface, cut with the texture coordinates from the
+  game's own layout files and used unchanged: not upscaled, not repainted.
+- One piece is not from 1.12: the painting behind the interface is Blizzard's concept art of
+  Hallowfall. The 1.12 files hold no picture large enough for a full screen (the largest scene
+  is 512 × 284 pixels).
+- T3 Code's own small icons are kept and coloured gold.

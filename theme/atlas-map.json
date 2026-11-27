@@ -1,315 +1,1147 @@
 {
  "atlas": {
-  "width": 3320,
-  "height": 1992,
-  "bytes": 457442,
+  "width": 3584,
+  "height": 2864,
+  "bytes": 1543758,
   "gutter": 16
  },
  "wallpaper": {
-  "x": 72,
-  "y": 56,
+  "x": 105,
+  "y": 80,
   "w": 3200,
   "h": 1800,
   "color": "#393f37"
  },
  "sprites": {
-  "controls/checkbox": {
-   "x": 1133,
-   "y": 1872,
-   "w": 30,
-   "h": 29,
+  "base/drop#c": {
+   "x": 1493,
+   "y": 2168,
+   "w": 78,
+   "h": 28,
    "edge": null,
    "density": 1
   },
-  "controls/checkmark": {
-   "x": 1179,
-   "y": 1872,
-   "w": 30,
-   "h": 29,
-   "edge": null,
+  "base/drop#l@L": {
+   "x": 3571,
+   "y": 80,
+   "w": 13,
+   "h": 28,
+   "edge": "right",
    "density": 1
   },
-  "controls/divider-line@B": {
+  "base/drop#r@R": {
+   "x": 0,
+   "y": 80,
+   "w": 13,
+   "h": 28,
+   "edge": "left",
+   "density": 1
+  },
+  "chat/foot@B": {
    "x": 0,
    "y": 0,
-   "w": 411,
-   "h": 2,
+   "w": 1000,
+   "h": 64,
    "edge": "top",
    "density": 1
   },
-  "controls/dropdown#c": {
-   "x": 739,
-   "y": 1872,
-   "w": 114,
-   "h": 52,
-   "edge": null,
-   "density": 2
-  },
-  "controls/dropdown#l@L": {
-   "x": 3296,
-   "y": 56,
-   "w": 24,
-   "h": 52,
-   "edge": "right",
-   "density": 2
-  },
-  "controls/dropdown#r@R": {
-   "x": 0,
-   "y": 56,
-   "w": 56,
-   "h": 52,
-   "edge": "left",
-   "density": 2
-  },
-  "controls/list-active": {
-   "x": 1259,
-   "y": 1872,
-   "w": 187,
-   "h": 21,
+  "chat/name#c": {
+   "x": 3091,
+   "y": 1896,
+   "w": 78,
+   "h": 42,
    "edge": null,
    "density": 1
   },
-  "controls/list-hover": {
-   "x": 1462,
-   "y": 1872,
-   "w": 187,
-   "h": 21,
-   "edge": null,
-   "density": 1
-  },
-  "controls/options-tab-active#c": {
-   "x": 1225,
-   "y": 1872,
-   "w": 1,
-   "h": 26,
-   "edge": null,
-   "density": 1
-  },
-  "controls/options-tab-active#l@L": {
-   "x": 3313,
+  "chat/name#l@L": {
+   "x": 3570,
    "y": 124,
-   "w": 7,
-   "h": 26,
+   "w": 14,
+   "h": 42,
    "edge": "right",
    "density": 1
   },
-  "controls/options-tab-active#r@R": {
+  "chat/name#r@R": {
    "x": 0,
    "y": 124,
-   "w": 7,
-   "h": 26,
+   "w": 14,
+   "h": 42,
    "edge": "left",
    "density": 1
   },
-  "controls/options-tab#c": {
-   "x": 1242,
-   "y": 1872,
-   "w": 1,
-   "h": 23,
+  "chat/page@T": {
+   "x": 0,
+   "y": 2260,
+   "w": 1000,
+   "h": 604,
+   "edge": "bottom",
+   "density": 1
+  },
+  "chat/slot": {
+   "x": 260,
+   "y": 2168,
+   "w": 39,
+   "h": 39,
    "edge": null,
    "density": 1
   },
-  "controls/options-tab#l@L": {
-   "x": 3313,
-   "y": 166,
-   "w": 7,
-   "h": 23,
+  "panels/foot#c": {
+   "x": 265,
+   "y": 2225,
+   "w": 316,
+   "h": 14,
+   "edge": null,
+   "density": 1
+  },
+  "panels/foot#l@L": {
+   "x": 3572,
+   "y": 182,
+   "w": 12,
+   "h": 14,
    "edge": "right",
    "density": 1
   },
-  "controls/options-tab#r@R": {
+  "panels/foot#r@R": {
    "x": 0,
-   "y": 166,
-   "w": 7,
-   "h": 23,
+   "y": 182,
+   "w": 12,
+   "h": 14,
    "edge": "left",
    "density": 1
   },
-  "controls/red-button-highlight": {
-   "x": 72,
-   "y": 1872,
-   "w": 221,
-   "h": 64,
-   "edge": null,
-   "density": 0.5
-  },
-  "controls/red-button-pressed#c": {
-   "x": 309,
-   "y": 1872,
-   "w": 199,
-   "h": 64,
-   "edge": null,
-   "density": 0.5
-  },
-  "controls/red-button-pressed#l@L": {
-   "x": 3302,
-   "y": 205,
-   "w": 18,
-   "h": 64,
-   "edge": "right",
-   "density": 0.5
-  },
-  "controls/red-button-pressed#r@R": {
-   "x": 0,
-   "y": 205,
-   "w": 18,
-   "h": 64,
-   "edge": "left",
-   "density": 0.5
-  },
-  "controls/red-button#c": {
-   "x": 524,
-   "y": 1872,
-   "w": 199,
-   "h": 64,
-   "edge": null,
-   "density": 0.5
-  },
-  "controls/red-button#l@L": {
-   "x": 3302,
-   "y": 285,
-   "w": 18,
-   "h": 64,
-   "edge": "right",
-   "density": 0.5
-  },
-  "controls/red-button#r@R": {
-   "x": 0,
-   "y": 285,
-   "w": 18,
-   "h": 64,
-   "edge": "left",
-   "density": 0.5
-  },
-  "controls/scrollbar-thumb#b@B": {
-   "x": 427,
-   "y": 0,
+  "panels/rail-l@L": {
+   "x": 3576,
+   "y": 212,
    "w": 8,
-   "h": 36,
-   "edge": "top",
+   "h": 240,
+   "edge": "right",
    "density": 1
   },
-  "controls/scrollbar-thumb#m": {
-   "x": 1109,
-   "y": 1872,
-   "w": 8,
+  "panels/rail-r@R": {
+   "x": 0,
+   "y": 212,
+   "w": 9,
+   "h": 240,
+   "edge": "left",
+   "density": 1
+  },
+  "panels/title#l@L": {
+   "x": 3578,
+   "y": 468,
+   "w": 6,
+   "h": 25,
+   "edge": "right",
+   "density": 1
+  },
+  "panels/title#r@R": {
+   "x": 0,
+   "y": 468,
+   "w": 30,
+   "h": 25,
+   "edge": "left",
+   "density": 1
+  },
+  "sb/fbl@L": {
+   "x": 3322,
+   "y": 509,
+   "w": 262,
+   "h": 63,
+   "edge": "right",
+   "density": 1
+  },
+  "sb/fbm@L": {
+   "x": 3460,
+   "y": 588,
+   "w": 124,
+   "h": 63,
+   "edge": "right",
+   "density": 1
+  },
+  "sb/fbr@R": {
+   "x": 0,
+   "y": 509,
+   "w": 89,
+   "h": 63,
+   "edge": "left",
+   "density": 1
+  },
+  "sb/ftl@L": {
+   "x": 3322,
+   "y": 667,
+   "w": 262,
+   "h": 72,
+   "edge": "right",
+   "density": 1
+  },
+  "sb/ftm@L": {
+   "x": 3460,
+   "y": 755,
+   "w": 124,
+   "h": 72,
+   "edge": "right",
+   "density": 1
+  },
+  "sb/ftr@R": {
+   "x": 0,
+   "y": 588,
+   "w": 89,
+   "h": 72,
+   "edge": "left",
+   "density": 1
+  },
+  "sb/mdn": {
+   "x": 3185,
+   "y": 1896,
+   "w": 32,
+   "h": 41,
+   "edge": null,
+   "density": 1
+  },
+  "sb/mhl": {
+   "x": 3233,
+   "y": 1896,
+   "w": 32,
+   "h": 41,
+   "edge": null,
+   "density": 1
+  },
+  "sb/mup": {
+   "x": 105,
+   "y": 2168,
+   "w": 32,
+   "h": 41,
+   "edge": null,
+   "density": 1
+  },
+  "sb/sel": {
+   "x": 2379,
+   "y": 2168,
+   "w": 128,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "sb/x": {
+   "x": 629,
+   "y": 2168,
+   "w": 32,
    "h": 32,
    "edge": null,
    "density": 1
   },
-  "controls/scrollbar-thumb#t@T": {
-   "x": 0,
-   "y": 1984,
-   "w": 8,
-   "h": 8,
-   "edge": "bottom",
-   "density": 1
-  },
-  "controls/scrollbar-track": {
-   "x": 1665,
-   "y": 1872,
-   "w": 8,
-   "h": 17,
+  "sb/xd": {
+   "x": 677,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
    "edge": null,
    "density": 1
   },
-  "controls/search-box#c": {
+  "sb/xh": {
+   "x": 725,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/chat-tab#c": {
+   "x": 773,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/chat-tab#l@L": {
+   "x": 3568,
+   "y": 843,
+   "w": 16,
+   "h": 32,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/chat-tab#r@R": {
+   "x": 0,
+   "y": 676,
+   "w": 16,
+   "h": 32,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/checkbox-check": {
+   "x": 821,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/checkbox-highlight-alpha": {
    "x": 869,
-   "y": 1872,
-   "w": 224,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/checkbox-up": {
+   "x": 917,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/close-down": {
+   "x": 965,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/close-highlight-alpha": {
+   "x": 1013,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/close-up": {
+   "x": 1061,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/dialog-button-disabled#c": {
+   "x": 1731,
+   "y": 2168,
+   "w": 104,
+   "h": 23,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/dialog-button-disabled#l@L": {
+   "x": 3572,
+   "y": 891,
+   "w": 12,
+   "h": 23,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/dialog-button-disabled#r@R": {
+   "x": 0,
+   "y": 724,
+   "w": 12,
+   "h": 23,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/dialog-button-down#c": {
+   "x": 1851,
+   "y": 2168,
+   "w": 104,
+   "h": 23,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/dialog-button-down#l@L": {
+   "x": 3572,
+   "y": 930,
+   "w": 12,
+   "h": 23,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/dialog-button-down#r@R": {
+   "x": 0,
+   "y": 763,
+   "w": 12,
+   "h": 23,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/dialog-button-highlight-alpha": {
+   "x": 1587,
+   "y": 2168,
+   "w": 128,
+   "h": 23,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/dialog-button-up#c": {
+   "x": 1971,
+   "y": 2168,
+   "w": 104,
+   "h": 23,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/dialog-button-up#l@L": {
+   "x": 3572,
+   "y": 969,
+   "w": 12,
+   "h": 23,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/dialog-button-up#r@R": {
+   "x": 0,
+   "y": 802,
+   "w": 12,
+   "h": 23,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/expand-arrow": {
+   "x": 2955,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/listbox-highlight-alpha": {
+   "x": 2523,
+   "y": 2168,
+   "w": 128,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/minus-down": {
+   "x": 2987,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/minus-up": {
+   "x": 3019,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/mouse-highlight-alpha": {
+   "x": 1109,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/plus-down": {
+   "x": 3051,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/plus-highlight-alpha": {
+   "x": 3083,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/plus-up": {
+   "x": 3115,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/quest-title-highlight-alpha": {
+   "x": 2667,
+   "y": 2168,
+   "w": 128,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/questlog-title-highlight-alpha": {
+   "x": 2811,
+   "y": 2168,
+   "w": 128,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/radio-checked": {
+   "x": 3147,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/radio-normal": {
+   "x": 3179,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/red-button-disabled#c": {
+   "x": 2091,
+   "y": 2168,
+   "w": 56,
+   "h": 22,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/red-button-disabled#l@L": {
+   "x": 3572,
+   "y": 1008,
+   "w": 12,
+   "h": 22,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/red-button-disabled#r@R": {
+   "x": 0,
+   "y": 841,
+   "w": 12,
+   "h": 22,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/red-button-down#c": {
+   "x": 2163,
+   "y": 2168,
+   "w": 56,
+   "h": 22,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/red-button-down#l@L": {
+   "x": 3572,
+   "y": 1046,
+   "w": 12,
+   "h": 22,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/red-button-down#r@R": {
+   "x": 0,
+   "y": 879,
+   "w": 12,
+   "h": 22,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/red-button-highlight-alpha#c": {
+   "x": 2235,
+   "y": 2168,
+   "w": 56,
+   "h": 22,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/red-button-highlight-alpha#l@L": {
+   "x": 3572,
+   "y": 1084,
+   "w": 12,
+   "h": 22,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/red-button-highlight-alpha#r@R": {
+   "x": 0,
+   "y": 917,
+   "w": 12,
+   "h": 22,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/red-button-up#c": {
+   "x": 2307,
+   "y": 2168,
+   "w": 56,
+   "h": 22,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/red-button-up#l@L": {
+   "x": 3572,
+   "y": 1122,
+   "w": 12,
+   "h": 22,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/red-button-up#r@R": {
+   "x": 0,
+   "y": 955,
+   "w": 12,
+   "h": 22,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/scroll-down-down": {
+   "x": 3211,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/scroll-down-up": {
+   "x": 3243,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/scroll-up-down": {
+   "x": 3275,
+   "y": 2168,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/scroll-up-up": {
+   "x": 105,
+   "y": 2225,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/slider-thumb": {
+   "x": 1157,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/tab-active#c": {
+   "x": 1205,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/tab-active#l@L": {
+   "x": 3568,
+   "y": 1160,
+   "w": 16,
+   "h": 32,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/tab-active#r@R": {
+   "x": 0,
+   "y": 993,
+   "w": 16,
+   "h": 32,
+   "edge": "left",
+   "density": 1
+  },
+  "vcontrols/tab-highlight-alpha": {
+   "x": 485,
+   "y": 2168,
+   "w": 128,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/tab-inactive#c": {
+   "x": 1253,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vcontrols/tab-inactive#l@L": {
+   "x": 3568,
+   "y": 1208,
+   "w": 16,
+   "h": 32,
+   "edge": "right",
+   "density": 1
+  },
+  "vcontrols/tab-inactive#r@R": {
+   "x": 0,
+   "y": 1041,
+   "w": 16,
+   "h": 32,
+   "edge": "left",
+   "density": 1
+  },
+  "vframes/chat-bubble-tail": {
+   "x": 1301,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vframes/dialog-corner": {
+   "x": 1349,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vframes/dialog-header": {
+   "x": 809,
+   "y": 1896,
+   "w": 256,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vframes/dialog-header-3#c": {
+   "x": 153,
+   "y": 2168,
+   "w": 91,
    "h": 40,
    "edge": null,
    "density": 1
   },
-  "controls/search-box#l@L": {
-   "x": 3304,
-   "y": 365,
-   "w": 16,
+  "vframes/dialog-header-3#l@L": {
+   "x": 3560,
+   "y": 1256,
+   "w": 24,
    "h": 40,
    "edge": "right",
    "density": 1
   },
-  "controls/search-box#r@R": {
+  "vframes/dialog-header-3#r@R": {
    "x": 0,
-   "y": 365,
-   "w": 16,
+   "y": 1089,
+   "w": 24,
    "h": 40,
    "edge": "left",
    "density": 1
   },
-  "my/parch#b@B": {
-   "x": 451,
-   "y": 0,
-   "w": 716,
-   "h": 40,
-   "edge": "top",
+  "vfx/castbar-flash": {
+   "x": 1081,
+   "y": 1896,
+   "w": 256,
+   "h": 64,
+   "edge": null,
    "density": 1
   },
-  "my/parch#ml@L": {
-   "x": 3290,
-   "y": 421,
-   "w": 30,
-   "h": 363,
+  "vfx/low-health": {
+   "x": 105,
+   "y": 1896,
+   "w": 256,
+   "h": 256,
+   "edge": null,
+   "density": 1
+  },
+  "vfx/starburst": {
+   "x": 377,
+   "y": 1896,
+   "w": 128,
+   "h": 128,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/actionbar-page@R": {
+   "x": 0,
+   "y": 1145,
+   "w": 38,
+   "h": 43,
+   "edge": "left",
+   "density": 1
+  },
+  "vhud/actionbar-recess#l@L": {
+   "x": 3562,
+   "y": 1312,
+   "w": 22,
+   "h": 43,
    "edge": "right",
    "density": 1
   },
-  "my/parch#mr@R": {
+  "vhud/actionbar-recess#r@R": {
    "x": 0,
-   "y": 421,
-   "w": 30,
-   "h": 363,
+   "y": 1204,
+   "w": 22,
+   "h": 43,
    "edge": "left",
    "density": 1
   },
-  "my/parch#t@T": {
-   "x": 24,
-   "y": 1952,
-   "w": 716,
-   "h": 40,
-   "edge": "bottom",
+  "vhud/actionbar-right-end@R": {
+   "x": 0,
+   "y": 1263,
+   "w": 8,
+   "h": 43,
+   "edge": "left",
+   "density": 1
+  },
+  "vhud/actionbar-slot": {
+   "x": 3033,
+   "y": 1896,
+   "w": 42,
+   "h": 43,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/actionbar-slots12": {
+   "x": 2505,
+   "y": 1896,
+   "w": 512,
+   "h": 43,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/button-highlight-square": {
+   "x": 1625,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/castbar-border": {
+   "x": 1353,
+   "y": 1896,
+   "w": 256,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/castbar-fill": {
+   "x": 597,
+   "y": 2225,
+   "w": 64,
+   "h": 8,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/castbar-fill-success": {
+   "x": 677,
+   "y": 2225,
+   "w": 64,
+   "h": 8,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/castbar-spark": {
+   "x": 1397,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/gryphon-left": {
+   "x": 521,
+   "y": 1896,
+   "w": 128,
+   "h": 76,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/gryphon-right": {
+   "x": 665,
+   "y": 1896,
+   "w": 128,
+   "h": 76,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/quickslot-depress": {
+   "x": 1705,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/skull": {
+   "x": 1445,
+   "y": 2168,
+   "w": 32,
+   "h": 32,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/xpbar-fill": {
+   "x": 757,
+   "y": 2225,
+   "w": 64,
+   "h": 8,
+   "edge": null,
+   "density": 1
+  },
+  "vhud/xpbar-frame-tile#l@L": {
+   "x": 3578,
+   "y": 1371,
+   "w": 6,
+   "h": 10,
+   "edge": "right",
+   "density": 1
+  },
+  "vhud/xpbar-frame-tile#r@R": {
+   "x": 0,
+   "y": 1322,
+   "w": 6,
+   "h": 10,
+   "edge": "left",
+   "density": 1
+  },
+  "vicons/attach-note": {
+   "x": 1785,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vicons/bag": {
+   "x": 1865,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vicons/gear": {
+   "x": 1945,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vicons/horn": {
+   "x": 2025,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vicons/scroll": {
+   "x": 2105,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vicons/send-letter": {
+   "x": 2185,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vicons/stop-x": {
+   "x": 2265,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/dialog-alert": {
+   "x": 2345,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/gossip-chat": {
+   "x": 137,
+   "y": 2225,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/quest-active": {
+   "x": 169,
+   "y": 2225,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/quest-available": {
+   "x": 201,
+   "y": 2225,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/quest-bullet": {
+   "x": 233,
+   "y": 2225,
+   "w": 16,
+   "h": 16,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/quest-item-highlight-icon": {
+   "x": 434,
+   "y": 2168,
+   "w": 35,
+   "h": 35,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/quest-item-highlight-name": {
+   "x": 315,
+   "y": 2168,
+   "w": 103,
+   "h": 38,
+   "edge": null,
+   "density": 1
+  },
+  "vquest/questlog-book-icon": {
+   "x": 2425,
+   "y": 1896,
+   "w": 64,
+   "h": 64,
+   "edge": null,
    "density": 1
   }
  },
  "dataUris": {
-  "frames/metal-frame": {
+  "base/tip": {
    "var": "--u0",
-   "bytes": 1147,
-   "chars": 1560
+   "bytes": 274,
+   "chars": 396
   },
-  "frames/inset-frame": {
+  "base/dlg": {
    "var": "--u1",
-   "bytes": 448,
-   "chars": 628
+   "bytes": 1400,
+   "chars": 1896
   },
-  "frames/tooltip": {
+  "base/bub": {
    "var": "--u2",
-   "bytes": 370,
-   "chars": 524
+   "bytes": 552,
+   "chars": 764
   },
-  "frames/dialog-gold": {
+  "vcontrols/slider-border-filled": {
    "var": "--u3",
-   "bytes": 2376,
-   "chars": 3196
+   "bytes": 140,
+   "chars": 216
   },
-  "frames/chat-bubble": {
+  "base/dropb": {
    "var": "--u4",
-   "bytes": 876,
-   "chars": 1196
+   "bytes": 540,
+   "chars": 748
   },
-  "frames/rock-tile": {
+  "vcontrols/input#l": {
    "var": "--u5",
-   "bytes": 398,
-   "chars": 560
+   "bytes": 186,
+   "chars": 276
   },
-  "frames/marble-tile": {
+  "vcontrols/input#c": {
    "var": "--u6",
-   "bytes": 584,
-   "chars": 808
+   "bytes": 478,
+   "chars": 668
   },
-  "my/parch-fill": {
+  "vcontrols/input#r": {
    "var": "--u7",
-   "bytes": 816,
-   "chars": 1116
+   "bytes": 200,
+   "chars": 296
+  },
+  "base/div#l": {
+   "var": "--u8",
+   "bytes": 184,
+   "chars": 276
+  },
+  "base/div#c": {
+   "var": "--u9",
+   "bytes": 518,
+   "chars": 720
+  },
+  "base/div#r": {
+   "var": "--ua",
+   "bytes": 212,
+   "chars": 312
+  },
+  "vcontrols/horizontal-break": {
+   "var": "--ub",
+   "bytes": 984,
+   "chars": 1340
+  },
+  "vcontrols/scroll-knob": {
+   "var": "--uc",
+   "bytes": 260,
+   "chars": 376
+  },
+  "sb/rrt": {
+   "var": "--ud",
+   "bytes": 364,
+   "chars": 516
+  },
+  "sb/rr": {
+   "var": "--ue",
+   "bytes": 1532,
+   "chars": 2072
+  },
+  "sb/rl": {
+   "var": "--uf",
+   "bytes": 552,
+   "chars": 764
+  },
+  "vframes/dark-tile": {
+   "var": "--ug",
+   "bytes": 1164,
+   "chars": 1580
+  },
+  "vcontrols/chat-input": {
+   "var": "--uh",
+   "bytes": 1634,
+   "chars": 2208
+  },
+  "cmp/xp-cell": {
+   "var": "--ui",
+   "bytes": 244,
+   "chars": 356
+  },
+  "cmp/recess-mid": {
+   "var": "--uj",
+   "bytes": 964,
+   "chars": 1316
+  },
+  "panels/tmid": {
+   "var": "--uk",
+   "bytes": 1002,
+   "chars": 1364
+  },
+  "panels/band": {
+   "var": "--ul",
+   "bytes": 556,
+   "chars": 772
+  },
+  "ov/box": {
+   "var": "--um",
+   "bytes": 256,
+   "chars": 372
+  },
+  "fx/rim": {
+   "var": "--un",
+   "bytes": 234,
+   "chars": 340
   }
  }
 }

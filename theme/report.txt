@@ -3,37 +3,57 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8657  of   9000  (343 left)
-  20-sidebar.css                                                 0  of   9000  (9000 left)
-  30-chat.css                                                    0  of  11000  (11000 left)
-  40-composer.css                                                0  of   9000  (9000 left)
-  50-panels.css                                                  0  of   6000  (6000 left)
-  60-overlays.css                                                0  of   8000  (8000 left)
-  70-fx.css                                                      0  of   6000  (6000 left)
+  00-base.css                                                 8145  of   9000  (855 left)
+  20-sidebar.css                                              8339  of   9000  (661 left)
+  30-chat.css                                                 7935  of  11000  (3065 left)
+  40-composer.css                                             7776  of   9000  (1224 left)
+  50-panels.css                                               6273  of   8000  (1727 left)
+  60-overlays.css                                             7697  of  11000  (3303 left)
+  70-fx.css                                                   2770  of   6000  (3230 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
   atlas alias --A and :root wrapper                             45
-  --u0 frames/metal-frame (341x214, avif q65)                 1566
-  --u1 frames/inset-frame (44x44, webp lossless)               634
-  --u2 frames/tooltip (30x30, webp lossless)                   530
-  --u3 frames/dialog-gold (384x384, avif q60)                 3202
-  --u4 frames/chat-bubble (96x96, avif q65)                   1202
-  --u5 frames/rock-tile (256x256, webp q65)                    566
-  --u6 frames/marble-tile (256x256, webp q55)                  814
-  --u7 my/parch-fill (138x138, webp q60)                      1122
+  --u0 base/tip (32x32, webp lossless)                         402
+  --u1 base/dlg (64x64, webp lossless)                        1902
+  --u2 base/bub (64x64, webp lossless)                         770
+  --u3 vcontrols/slider-border-filled (24x24, webp lossles     222
+  --u4 base/dropb (27x26, webp lossless)                       754
+  --u5 vcontrols/input#l (8x20, webp lossless)                 282
+  --u6 vcontrols/input#c (112x20, webp lossless)               674
+  --u7 vcontrols/input#r (8x20, webp lossless)                 302
+  --u8 base/div#l (8x16, webp lossless)                        282
+  --u9 base/div#c (173x16, webp lossless)                      726
+  --ua base/div#r (12x16, webp lossless)                       318
+  --ub vcontrols/horizontal-break (256x32, webp lossless)     1346
+  --uc vcontrols/scroll-knob (16x16, webp lossless)            382
+  --ud sb/rrt (31x20, webp lossless)                           522
+  --ue sb/rr (31x206, webp lossless)                          2078
+  --uf sb/rl (11x206, webp lossless)                           770
+  --ug vframes/dark-tile (64x64, webp lossless)               1586
+  --uh vcontrols/chat-input (272x32, webp lossless)           2214
+  --ui cmp/xp-cell (51x10, webp lossless)                      362
+  --uj cmp/recess-mid (41x43, webp lossless)                  1322
+  --uk panels/tmid (64x25, webp lossless)                     1370
+  --ul panels/band (128x42, webp q80)                          778
+  --um ov/box (48x48, webp lossless)                           378
+  --un fx/rim (46x46, webp lossless)                           346
   inline assets/fonts/azeroth-ui.woff2                       10088
-  data URIs in total                                         19769  of  38000  (18231 left)
+  data URIs in total                                         30221  of  34000  (3779 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        28426  of 100000  (71574 left)
-  budgets add up to 100000 (files 58000, data 38000, spare 4000)
-  overruns taken from the spare: 0 of 4000
+  css                                                        79156  of 100000  (20844 left)
+  budgets add up to 100000 (files 63000, data 34000, spare 3000)
+  overruns taken from the spare: 0 of 3000
 
 Atlas
 ------------------------------------------------------------------------------------------
-  theme/wow-azeroth.webp   3320x1992 px, 447 KB (0.44 MB), quality 90
-  decoded in memory: 25.2 MB (RGBA)
-  sprites: 32 (19 on the rim for T7), gutter 16 px
-  wallpaper: 3200x1800 at 72,56 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
+  theme/wow-azeroth.webp   3584x2864 px, 1508 KB (1.47 MB), quality 96
+  decoded in memory: 39.2 MB (RGBA)
+  sprites: 126 (46 on the rim for T7), gutter 16 px
+  wallpaper: 3200x1800 at 105,80 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
+
+Warnings
+------------------------------------------------------------------------------------------
+  panels/band: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.
