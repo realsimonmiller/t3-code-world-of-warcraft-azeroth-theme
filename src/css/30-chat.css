@@ -1,5 +1,19 @@
 /* 30-chat: header breadcrumb, messages, work log, code blocks, changed files, approval requests. */
 
+
+/* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
+[data-chat-header]::before{content:"";position:absolute;pointer-events:none;z-index:-1}
+/* chat header: a title bar floating over the world */
+[data-chat-header]{
+  isolation:isolate;
+  &::before{inset:15px 8px auto 4px;border:solid #0000;border-width:59px 75px 0 63px;border-image:%img(frames/metal-frame) 118 150 0 126/59px 75px 0 63px round;clip-path:inset(0 0 36px)}
+}
+[data-sidebar-state=collapsed] [data-chat-header]::before{left:84px}
+
+/* messages: parchment and say bubble (30-chat refines) */
+[data-message-role=assistant] .chat-markdown{border:solid #0000;border-width:10px 0;text-shadow:none}
+[data-user-message-bubble]{border:16px solid #0000!important;border-image:var(--bub)!important;background:none!important}
+/* ---- end of moved structure ---- */
 :root{
   /* quest-tan parchment: tinted edges from the atlas, the shared fill multiplied to tan */
   --cp:%top(chat/parch#t) border-box,%bot(chat/parch#b) border-box,%lft(chat/parch#ml) padding-box,%rgt(chat/parch#mr) padding-box,%tile(my/parch-fill) padding-box content-box #ffe1ce;

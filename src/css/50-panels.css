@@ -1,5 +1,26 @@
 /* 50-panels: right panel (tabs, file and diff surfaces), terminal drawer, thread details card. */
 
+
+/* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
+aside[data-thread-terminal-drawer]::before{content:"";position:absolute;pointer-events:none;z-index:-1}
+aside[data-thread-terminal-drawer]::before{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
+[data-workspace-area=panel]::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+[data-workspace-area=panel]::after{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
+/* right panel: the frame lies over the panel and nothing in it moves */
+[data-workspace-area=panel]{
+  border:0!important;isolation:isolate;background:var(--rock) #191611!important;
+  &::after{inset:0;background:none!important}
+}
+[data-right-panel-tabbar]{align-items:flex-end!important;padding-top:22px}
+[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:11px}
+
+/* terminal drawer */
+aside[data-thread-terminal-drawer]{
+  &::before{inset:0 8px 8px 4px}
+  &>div:last-child{padding:24px 16px 16px 9px}
+  &>div:nth-child(2){top:0;right:14px}
+}
+/* ---- end of moved structure ---- */
 :root{
   /* small square game button: action slot rim on its dark fill, its hover light, its pressed glow */
   --sq:%fit(hud/actionbar-iconframe),%fit(hud/actionbar-iconframe-background);

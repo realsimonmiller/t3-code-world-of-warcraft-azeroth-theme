@@ -1,6 +1,25 @@
 /* 20-sidebar: the quest log: project headers, thread rows and their states, search, footer. */
 
 /* brand row above the window */
+
+/* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
+[data-slot=sidebar-inner]>div::before{content:"";position:absolute;pointer-events:none;z-index:-1}
+[data-slot=sidebar-inner]>div::before{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
+/* sidebar: a free-standing window under the logo row */
+[data-slot=sidebar-inner]>div{
+  padding-bottom:14px;
+  &::before{inset:52px 3px 8px 8px}
+  &>:nth-child(n+2){margin:0 9px 0 11px;width:auto!important}
+  &>:nth-child(2){margin-top:22px}
+}
+[data-slot=sidebar-rail]::after{opacity:0}
+
+/* tabs and the gold selection band */
+[data-sidebar-row]{
+  &:hover{background:var(--hov)!important}
+  &[aria-current=page]{background:var(--sel)!important}
+}
+/* ---- end of moved structure ---- */
 a[aria-label="T3 Code home"] *{color:var(--g)!important}
 
 /* the window: title on the strip */

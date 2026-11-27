@@ -1,4 +1,4 @@
-/* 00-base: fonts, wallpaper, shared tokens and primitives, the window skeleton and generic controls. Every part builds on this. */
+/* 00-base: fonts, wallpaper, shared tokens and primitives, generic controls. Each part draws its own window. */
 
 @font-face{font-family:Friz;src:local("Friz Quadrata Std"),local("Friz Quadrata TT"),local("FrizQuadrataTT"),local("Friz Quadrata")}
 @font-face{font-family:Azeroth;src:%data(assets/fonts/azeroth-ui.woff2) format("woff2");font-weight:100 600;size-adjust:94%;ascent-override:91%;descent-override:23%;line-gap-override:0%}
@@ -46,51 +46,8 @@ code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mo
 /* the game has no rounded cards and no soft shadows; a part that wants either says so with !important */
 *{border-radius:0!important;box-shadow:none!important}
 
-/* windows: metal rim with a title strip, rock inside */
-[data-slot=sidebar-inner]>div::before,aside[data-thread-terminal-drawer]::before,[data-workspace-area=panel]::after,[data-chat-header]::before{content:"";position:absolute;pointer-events:none;z-index:-1}
-[data-slot=sidebar-inner]>div::before,aside[data-thread-terminal-drawer]::before,[data-workspace-area=panel]::after,[data-app-modal]{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
-
-/* sidebar: a free-standing window under the logo row */
-[data-slot=sidebar-inner]>div{
-  padding-bottom:14px;
-  &::before{inset:52px 3px 8px 8px}
-  &>:nth-child(n+2){margin:0 9px 0 11px;width:auto!important}
-  &>:nth-child(2){margin-top:22px}
-}
-[data-slot=sidebar-rail]::after{opacity:0}
-
-/* chat header: a title bar floating over the world */
-[data-chat-header]{
-  isolation:isolate;
-  &::before{inset:15px 8px auto 4px;border:solid #0000;border-width:59px 75px 0 63px;border-image:%img(frames/metal-frame) 118 150 0 126/59px 75px 0 63px round;clip-path:inset(0 0 36px)}
-}
-[data-sidebar-state=collapsed] [data-chat-header]::before{left:84px}
-
-/* right panel: the frame lies over the panel and nothing in it moves */
-[data-workspace-area=panel]{
-  border:0!important;isolation:isolate;background:var(--rock) #191611!important;
-  &::after{inset:0;background:none!important}
-}
-[data-right-panel-tabbar]{align-items:flex-end!important;padding-top:22px}
-[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:11px}
-
-/* terminal drawer */
-aside[data-thread-terminal-drawer]{
-  &::before{inset:0 8px 8px 4px}
-  &>div:last-child{padding:24px 16px 16px 9px}
-  &>div:nth-child(2){top:0;right:14px}
-}
-
-/* popups and floating cards: tooltip rim on navy */
-[data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup]{background:var(--nv)!important;backdrop-filter:none!important;border:5px solid #0000!important;border-image:var(--tip)!important;border-radius:5px!important}
+/* T3 draws soft inner rims with ::before on these */
 [data-slot=popover-popup]::before,[data-slot=tooltip-popup]::before,[data-slot=composer-shell]::before,[data-slot=input-control]::before{display:none}
-
-/* dialogs */
-[data-slot=dialog-popup]:not([data-app-modal]),[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup]{border:12px solid #0000!important;border-image:var(--dlg)!important;background:var(--marble) padding-box var(--dk)!important}
-
-/* messages: parchment and say bubble (30-chat refines) */
-[data-message-role=assistant] .chat-markdown{border:solid #0000;border-width:10px 0;text-shadow:none}
-[data-user-message-bubble]{border:16px solid #0000!important;border-image:var(--bub)!important;background:none!important}
 
 /* buttons: the red panel button; borderless ones stay icons and words */
 button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not([data-slot=select-trigger]),[data-slot=inline-button]{
@@ -116,12 +73,6 @@ div[class~=border-input]{border-image:var(--inset)!important;background:#0006!im
 }
 [data-slot=switch-thumb]{position:absolute!important;inset:0;width:auto!important;height:auto!important;transform:none!important;translate:none!important;background:var(--chkd)!important;opacity:0}
 [data-checked]>[data-slot=switch-thumb]{opacity:1}
-
-/* tabs and the gold selection band */
-[data-sidebar-row]{
-  &:hover{background:var(--hov)!important}
-  &[aria-current=page]{background:var(--sel)!important}
-}
 
 /* scrollbars */
 ::-webkit-scrollbar{width:8px!important;height:8px!important;background:none!important}

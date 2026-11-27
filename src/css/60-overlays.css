@@ -1,5 +1,14 @@
 /* 60-overlays: menus, popovers, tooltips, dialogs, command palette, toasts, settings, and the shared controls done properly. */
 
+
+/* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
+[data-app-modal]{border:solid #0000!important;border-width:22px 6px 6px 3px!important;border-image:var(--metal)!important;background:var(--rock) padding-box #191611!important}
+/* popups and floating cards: tooltip rim on navy */
+[data-slot=menu-popup],[data-context-menu],[data-slot=popover-popup],[data-slot=select-popup],[data-slot=tooltip-popup]{background:var(--nv)!important;backdrop-filter:none!important;border:5px solid #0000!important;border-image:var(--tip)!important;border-radius:5px!important}
+
+/* dialogs */
+[data-slot=dialog-popup]:not([data-app-modal]),[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup]{border:12px solid #0000!important;border-image:var(--dlg)!important;background:var(--marble) padding-box var(--dk)!important}
+/* ---- end of moved structure ---- */
 :root{
   /* tooltip rim redrawn at 2x (nearest), so it stays crisp on retina; 3 px of border, 7 px of art */
   --tip:%9(ov/tip);
