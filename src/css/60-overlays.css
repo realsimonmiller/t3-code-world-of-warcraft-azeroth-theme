@@ -21,7 +21,7 @@
 
 :root{
   --mhl:%fit(vcontrols/quest-title-highlight-alpha);   /* the drop-down row highlight (UI-QuestTitleHighlight) */
-  --box:%9(ov/box repeat);                              /* OptionFrameBoxTemplate: tooltip border at 40 % */
+  --box:%9(ov/box repeat);                              /* OptionFrameBoxTemplate: the tooltip border, coloured 0.4 */
   --dbu:%h3(vcontrols/dialog-button-up);
 }
 
@@ -103,17 +103,24 @@
     /* "Restore defaults" is the options frame's Defaults button: a panel button */
     & [data-slot=button]:not([aria-label]){height:22px;padding:0 12px;background:var(--btn)!important;color:var(--g)!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
   }
-  & nav[data-workspace-area]{margin:4px;border:5px solid #0000!important;border-image:var(--box)!important}
+  & nav[data-workspace-area]{margin:4px}
   & nav [data-sidebar=menu-button]{color:var(--g)!important;background:none!important;&:hover{background:var(--mhl)!important;color:#fff!important}&[data-active=true]{background:var(--sel)!important;color:#fff!important}}
-  & h2,& nav h3{color:#fff!important;font-size:12px;font-weight:400}
-  & h3{color:var(--g);font-size:12px;font-weight:400}
+  & h2,& h3{color:var(--g)!important;font-size:12px;font-weight:400}
+  & nav h3{color:#fff!important}
+  /* a box's title stands on its top edge, 9 px in (OptionFrameBoxTemplate's $parentTitle) */
+  & section>div:has(+[data-slot=settings-group]){margin:0;padding:0 9px;&,& *{min-height:0!important;line-height:16px}}
 }
-/* option boxes (OptionFrameBoxTemplate): the tooltip border at 40 % on the tooltip background at 50 % */
-[data-slot=settings-group]{background:#454545bb padding-box!important;border:5px solid #0000!important;border-image:var(--box)!important;&>*{border-color:#0000!important}}
+/* option boxes as the interface options draw them (OptionFrameBoxTemplate in UIOptionsFrame): the tooltip border
+   coloured 0.4, the background 0.15 at 50 % over the dialog's black */
+[data-slot=settings-group],[data-app-modal] nav[data-workspace-area]{background:#26262680 padding-box!important;border:5px solid #0000!important;border-image:var(--box)!important}
+[data-slot=settings-group]>*{border-color:#0000!important}
+/* a drop-down's value is read, not a tag: 12 px (the base's select-trigger rule says 10) */
+[data-slot=select-trigger]{font-size:12px}
 [data-slot=collapsible-trigger]{color:var(--g)!important;&:hover{color:#fff!important}}
-/* appearance: mode and theme cards in tooltip frames */
+/* appearance: mode and theme cards are darker boxes in the same quiet border; the full tooltip frame is the hover */
 :is([aria-label="Appearance mode"] button,[data-theme-library-card]){
-  border:5px solid #0000!important;border-image:var(--tip)!important;
+  background:#0009 padding-box!important;border:5px solid #0000!important;border-image:var(--box)!important;
+  &:hover{border-image:var(--tip)!important}
   &[aria-pressed=true]{outline:1px solid var(--g);outline-offset:-3px}
 }
 /* slider (OptionsSliderTemplate): the slider border, 17 px, and the thumb; the base has the art but no rule yet */
