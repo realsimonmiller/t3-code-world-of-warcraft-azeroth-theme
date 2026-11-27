@@ -1,0 +1,16 @@
+{
+  "name": "ironforge-weather",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Forecasts for the dwarven capital, read from the Great Forge's sensors.",
+  "scripts": {
+    "build": "tsc -p .",
+    "start": "node dist/index.js",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

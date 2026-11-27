@@ -1,0 +1,12 @@
+{
+  "name": "t3-wow-theme-tools",
+  "private": true,
+  "type": "module",
+  "description": "Demo harness for the Azeroth T3 theme: a private T3 copy driven by headless Chrome.",
+  "scripts": {
+    "demo": "node demo.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.58.2"
+  }
+}

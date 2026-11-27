@@ -3,3 +3,5 @@ node_modules/
 .demo/
 *.log
 .DS_Store
+docs/contact-sheets/*.png
+__pycache__/

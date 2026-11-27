@@ -1,0 +1,3062 @@
+[
+  {
+    "name": "red-button",
+    "file": "assets/sprites/controls/red-button.png",
+    "w": 470,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1536801,
+      "path": "Interface/Buttons/128RedButton.blp",
+      "atlas": [
+        "128-redbutton-left",
+        "_128-redbutton-center",
+        "128-redbutton-right"
+      ],
+      "rect": [
+        [
+          391,
+          911,
+          114,
+          128
+        ],
+        [
+          0,
+          1,
+          64,
+          128
+        ],
+        [
+          1,
+          521,
+          292,
+          128
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 292,
+      "bottom": 0,
+      "left": 114
+    },
+    "scale": 1,
+    "notes": "ThreeSliceButtonTemplate art: 128 px tall, the game draws it at about 22-30 px (SharedButtonTemplate is 200x30), so it is roughly 4x art."
+  },
+  {
+    "name": "red-button-pressed",
+    "file": "assets/sprites/controls/red-button-pressed.png",
+    "w": 470,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1536801,
+      "path": "Interface/Buttons/128RedButton.blp",
+      "atlas": [
+        "128-redbutton-left-pressed",
+        "_128-redbutton-center-pressed",
+        "128-redbutton-right-pressed"
+      ],
+      "rect": [
+        [
+          391,
+          1171,
+          114,
+          128
+        ],
+        [
+          0,
+          261,
+          64,
+          128
+        ],
+        [
+          1,
+          781,
+          292,
+          128
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 292,
+      "bottom": 0,
+      "left": 114
+    },
+    "scale": 1,
+    "notes": "ThreeSliceButtonTemplate art: 128 px tall, the game draws it at about 22-30 px (SharedButtonTemplate is 200x30), so it is roughly 4x art."
+  },
+  {
+    "name": "red-button-disabled",
+    "file": "assets/sprites/controls/red-button-disabled.png",
+    "w": 470,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1536801,
+      "path": "Interface/Buttons/128RedButton.blp",
+      "atlas": [
+        "128-redbutton-left-disabled",
+        "_128-redbutton-center-disabled",
+        "128-redbutton-right-disabled"
+      ],
+      "rect": [
+        [
+          391,
+          1041,
+          114,
+          128
+        ],
+        [
+          0,
+          131,
+          64,
+          128
+        ],
+        [
+          1,
+          651,
+          292,
+          128
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 292,
+      "bottom": 0,
+      "left": 114
+    },
+    "scale": 1,
+    "notes": "ThreeSliceButtonTemplate art: 128 px tall, the game draws it at about 22-30 px (SharedButtonTemplate is 200x30), so it is roughly 4x art."
+  },
+  {
+    "name": "red-button-highlight",
+    "file": "assets/sprites/controls/red-button-highlight.png",
+    "w": 441,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1536801,
+      "path": "Interface/Buttons/128RedButton.blp",
+      "atlas": [
+        "128-redbutton-highlight"
+      ],
+      "rect": [
+        1,
+        391,
+        441,
+        128
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Additive hover glow for the whole button; stretch over it."
+  },
+  {
+    "name": "gold-button",
+    "file": "assets/sprites/controls/gold-button.png",
+    "w": 470,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3856481,
+      "path": "Interface/Buttons/128GoldRedButton.blp",
+      "atlas": [
+        "128-goldredbutton-left",
+        "_128-goldredbutton-center",
+        "128-goldredbutton-right"
+      ],
+      "rect": [
+        [
+          295,
+          521,
+          114,
+          128
+        ],
+        [
+          0,
+          1,
+          64,
+          128
+        ],
+        [
+          1,
+          521,
+          292,
+          128
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 292,
+      "bottom": 0,
+      "left": 114
+    },
+    "scale": 1,
+    "notes": "ThreeSliceButtonTemplate art: 128 px tall, the game draws it at about 22-30 px (SharedButtonTemplate is 200x30), so it is roughly 4x art."
+  },
+  {
+    "name": "gold-button-pressed",
+    "file": "assets/sprites/controls/gold-button-pressed.png",
+    "w": 470,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3856481,
+      "path": "Interface/Buttons/128GoldRedButton.blp",
+      "atlas": [
+        "128-goldredbutton-left-pressed",
+        "_128-goldredbutton-center-pressed",
+        "128-goldredbutton-right-pressed"
+      ],
+      "rect": [
+        [
+          295,
+          781,
+          114,
+          128
+        ],
+        [
+          0,
+          261,
+          64,
+          128
+        ],
+        [
+          1,
+          781,
+          292,
+          128
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 292,
+      "bottom": 0,
+      "left": 114
+    },
+    "scale": 1,
+    "notes": "ThreeSliceButtonTemplate art: 128 px tall, the game draws it at about 22-30 px (SharedButtonTemplate is 200x30), so it is roughly 4x art."
+  },
+  {
+    "name": "gold-button-disabled",
+    "file": "assets/sprites/controls/gold-button-disabled.png",
+    "w": 470,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3856481,
+      "path": "Interface/Buttons/128GoldRedButton.blp",
+      "atlas": [
+        "128-goldredbutton-left-disabled",
+        "_128-goldredbutton-center-disabled",
+        "128-goldredbutton-right-disabled"
+      ],
+      "rect": [
+        [
+          295,
+          651,
+          114,
+          128
+        ],
+        [
+          0,
+          131,
+          64,
+          128
+        ],
+        [
+          1,
+          651,
+          292,
+          128
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 292,
+      "bottom": 0,
+      "left": 114
+    },
+    "scale": 1,
+    "notes": "ThreeSliceButtonTemplate art: 128 px tall, the game draws it at about 22-30 px (SharedButtonTemplate is 200x30), so it is roughly 4x art."
+  },
+  {
+    "name": "gold-button-highlight",
+    "file": "assets/sprites/controls/gold-button-highlight.png",
+    "w": 441,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3856481,
+      "path": "Interface/Buttons/128GoldRedButton.blp",
+      "atlas": [
+        "128-goldredbutton-highlight"
+      ],
+      "rect": [
+        1,
+        391,
+        441,
+        128
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Additive hover glow for the whole button; stretch over it."
+  },
+  {
+    "name": "close-button",
+    "file": "assets/sprites/controls/close-button.png",
+    "w": 36,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4698972,
+      "path": "Interface/Buttons/RedButton2x.blp",
+      "atlas": [
+        "redbutton-exit-2x"
+      ],
+      "rect": [
+        39,
+        1,
+        36,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "UIPanelCloseButton art, 2x (18x19 logical)."
+  },
+  {
+    "name": "close-button-pressed",
+    "file": "assets/sprites/controls/close-button-pressed.png",
+    "w": 36,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4698972,
+      "path": "Interface/Buttons/RedButton2x.blp",
+      "atlas": [
+        "redbutton-exit-pressed-2x"
+      ],
+      "rect": [
+        39,
+        81,
+        36,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "UIPanelCloseButton art, 2x (18x19 logical)."
+  },
+  {
+    "name": "close-button-disabled",
+    "file": "assets/sprites/controls/close-button-disabled.png",
+    "w": 36,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4698972,
+      "path": "Interface/Buttons/RedButton2x.blp",
+      "atlas": [
+        "redbutton-exit-disabled-2x"
+      ],
+      "rect": [
+        39,
+        41,
+        36,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "UIPanelCloseButton art, 2x (18x19 logical)."
+  },
+  {
+    "name": "close-button-highlight",
+    "file": "assets/sprites/controls/close-button-highlight.png",
+    "w": 36,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4698972,
+      "path": "Interface/Buttons/RedButton2x.blp",
+      "atlas": [
+        "redbutton-highlight-2x"
+      ],
+      "rect": [
+        115,
+        1,
+        36,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "UIPanelCloseButton art, 2x (18x19 logical)."
+  },
+  {
+    "name": "maximize-button",
+    "file": "assets/sprites/controls/maximize-button.png",
+    "w": 36,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4698972,
+      "path": "Interface/Buttons/RedButton2x.blp",
+      "atlas": [
+        "redbutton-expand-2x"
+      ],
+      "rect": [
+        77,
+        1,
+        36,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Maximise/minimise buttons from the same sheet, 2x."
+  },
+  {
+    "name": "maximize-button-pressed",
+    "file": "assets/sprites/controls/maximize-button-pressed.png",
+    "w": 36,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4698972,
+      "path": "Interface/Buttons/RedButton2x.blp",
+      "atlas": [
+        "redbutton-expand-pressed-2x"
+      ],
+      "rect": [
+        77,
+        81,
+        36,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Maximise/minimise buttons from the same sheet, 2x."
+  },
+  {
+    "name": "minimize-button",
+    "file": "assets/sprites/controls/minimize-button.png",
+    "w": 36,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4698972,
+      "path": "Interface/Buttons/RedButton2x.blp",
+      "atlas": [
+        "redbutton-condense-2x"
+      ],
+      "rect": [
+        1,
+        1,
+        36,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Maximise/minimise buttons from the same sheet, 2x."
+  },
+  {
+    "name": "minimize-button-pressed",
+    "file": "assets/sprites/controls/minimize-button-pressed.png",
+    "w": 36,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4698972,
+      "path": "Interface/Buttons/RedButton2x.blp",
+      "atlas": [
+        "redbutton-condense-pressed-2x"
+      ],
+      "rect": [
+        1,
+        81,
+        36,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Maximise/minimise buttons from the same sheet, 2x."
+  },
+  {
+    "name": "close-button-big",
+    "file": "assets/sprites/controls/close-button-big.png",
+    "w": 128,
+    "h": 122,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1536801,
+      "path": "Interface/Buttons/128RedButton.blp",
+      "atlas": [
+        "128-redbutton-exit"
+      ],
+      "rect": [
+        261,
+        1044,
+        128,
+        122
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Big round red exit button (BigRedExitButtonTemplate), 128 px art."
+  },
+  {
+    "name": "close-button-big-pressed",
+    "file": "assets/sprites/controls/close-button-big-pressed.png",
+    "w": 128,
+    "h": 122,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1536801,
+      "path": "Interface/Buttons/128RedButton.blp",
+      "atlas": [
+        "128-redbutton-exit-pressed"
+      ],
+      "rect": [
+        261,
+        1174,
+        128,
+        122
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Big round red exit button (BigRedExitButtonTemplate), 128 px art."
+  },
+  {
+    "name": "close-button-big-highlight",
+    "file": "assets/sprites/controls/close-button-big-highlight.png",
+    "w": 128,
+    "h": 122,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1536801,
+      "path": "Interface/Buttons/128RedButton.blp",
+      "atlas": [
+        "128-redbutton-exit-highlight"
+      ],
+      "rect": [
+        131,
+        1174,
+        128,
+        122
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Big round red exit button (BigRedExitButtonTemplate), 128 px art."
+  },
+  {
+    "name": "expand",
+    "file": "assets/sprites/controls/expand.png",
+    "w": 36,
+    "h": 36,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5684767,
+      "path": "Interface/QuestFrame/QuestlogFrame2x.blp",
+      "atlas": [
+        "questlog-icon-expand-2x"
+      ],
+      "rect": [
+        721,
+        123,
+        36,
+        36
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Modern quest log header +/- (2x)."
+  },
+  {
+    "name": "collapse",
+    "file": "assets/sprites/controls/collapse.png",
+    "w": 36,
+    "h": 36,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5684767,
+      "path": "Interface/QuestFrame/QuestlogFrame2x.blp",
+      "atlas": [
+        "questlog-icon-shrink-2x"
+      ],
+      "rect": [
+        759,
+        123,
+        36,
+        36
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Modern quest log header +/- (2x)."
+  },
+  {
+    "name": "plus-classic",
+    "file": "assets/sprites/controls/plus-classic.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130838,
+      "path": "Interface/Buttons/UI-PlusButton-Up.blp",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-PlusButton / UI-MinusButton."
+  },
+  {
+    "name": "plus-classic-pressed",
+    "file": "assets/sprites/controls/plus-classic-pressed.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130836,
+      "path": "Interface/Buttons/UI-PlusButton-Down.blp",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-PlusButton / UI-MinusButton."
+  },
+  {
+    "name": "plus-classic-highlight",
+    "file": "assets/sprites/controls/plus-classic-highlight.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130837,
+      "path": "Interface/Buttons/UI-PlusButton-Hilight.blp",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "blend": "ADD in the game; black keyed to alpha here"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-PlusButton / UI-MinusButton."
+  },
+  {
+    "name": "minus-classic",
+    "file": "assets/sprites/controls/minus-classic.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130821,
+      "path": "Interface/Buttons/UI-MinusButton-Up.blp",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-PlusButton / UI-MinusButton."
+  },
+  {
+    "name": "minus-classic-pressed",
+    "file": "assets/sprites/controls/minus-classic-pressed.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130820,
+      "path": "Interface/Buttons/UI-MinusButton-Down.blp",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-PlusButton / UI-MinusButton."
+  },
+  {
+    "name": "questlog-toggle-show",
+    "file": "assets/sprites/controls/questlog-toggle-show.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 904010,
+      "path": "Interface/QuestFrame/QuestMapLogAtlas.blp",
+      "atlas": [
+        "questcollapse-show-up"
+      ],
+      "rect": [
+        1767,
+        66,
+        32,
+        32
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map buttons that show/hide the quest log side pane (arrow plus '?')."
+  },
+  {
+    "name": "questlog-toggle-show-pressed",
+    "file": "assets/sprites/controls/questlog-toggle-show-pressed.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 904010,
+      "path": "Interface/QuestFrame/QuestMapLogAtlas.blp",
+      "atlas": [
+        "questcollapse-show-down"
+      ],
+      "rect": [
+        1767,
+        32,
+        32,
+        32
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map buttons that show/hide the quest log side pane (arrow plus '?')."
+  },
+  {
+    "name": "questlog-toggle-hide",
+    "file": "assets/sprites/controls/questlog-toggle-hide.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 904010,
+      "path": "Interface/QuestFrame/QuestMapLogAtlas.blp",
+      "atlas": [
+        "questcollapse-hide-up"
+      ],
+      "rect": [
+        1098,
+        990,
+        32,
+        32
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map buttons that show/hide the quest log side pane (arrow plus '?')."
+  },
+  {
+    "name": "questlog-toggle-hide-pressed",
+    "file": "assets/sprites/controls/questlog-toggle-hide-pressed.png",
+    "w": 32,
+    "h": 32,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 904010,
+      "path": "Interface/QuestFrame/QuestMapLogAtlas.blp",
+      "atlas": [
+        "questcollapse-hide-down"
+      ],
+      "rect": [
+        1098,
+        956,
+        32,
+        32
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "World map buttons that show/hide the quest log side pane (arrow plus '?')."
+  },
+  {
+    "name": "list-expand-right",
+    "file": "assets/sprites/controls/list-expand-right.png",
+    "w": 28,
+    "h": 26,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4571485,
+      "path": "Interface/Options/OptionsExpandListButton.blp",
+      "atlas": [
+        "options_listexpand_right"
+      ],
+      "rect": [
+        1,
+        56,
+        28,
+        26
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Settings list expand chevrons."
+  },
+  {
+    "name": "list-expand-right-expanded",
+    "file": "assets/sprites/controls/list-expand-right-expanded.png",
+    "w": 28,
+    "h": 26,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4571485,
+      "path": "Interface/Options/OptionsExpandListButton.blp",
+      "atlas": [
+        "options_listexpand_right_expanded"
+      ],
+      "rect": [
+        31,
+        56,
+        28,
+        26
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Settings list expand chevrons."
+  },
+  {
+    "name": "arrow-up",
+    "file": "assets/sprites/controls/arrow-up.png",
+    "w": 17,
+    "h": 11,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4331838,
+      "path": "Interface/Buttons/MinimalScrollbarProportional.blp",
+      "atlas": [
+        "minimal-scrollbar-arrow-top"
+      ],
+      "rect": [
+        88,
+        1,
+        17,
+        11
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimal scrollbar arrows (gold), 1x."
+  },
+  {
+    "name": "arrow-up-hover",
+    "file": "assets/sprites/controls/arrow-up-hover.png",
+    "w": 17,
+    "h": 11,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4331838,
+      "path": "Interface/Buttons/MinimalScrollbarProportional.blp",
+      "atlas": [
+        "minimal-scrollbar-arrow-top-over"
+      ],
+      "rect": [
+        50,
+        14,
+        17,
+        11
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimal scrollbar arrows (gold), 1x."
+  },
+  {
+    "name": "arrow-up-pressed",
+    "file": "assets/sprites/controls/arrow-up-pressed.png",
+    "w": 17,
+    "h": 11,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4331838,
+      "path": "Interface/Buttons/MinimalScrollbarProportional.blp",
+      "atlas": [
+        "minimal-scrollbar-arrow-top-down"
+      ],
+      "rect": [
+        107,
+        1,
+        17,
+        11
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimal scrollbar arrows (gold), 1x."
+  },
+  {
+    "name": "arrow-down",
+    "file": "assets/sprites/controls/arrow-down.png",
+    "w": 17,
+    "h": 11,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4331838,
+      "path": "Interface/Buttons/MinimalScrollbarProportional.blp",
+      "atlas": [
+        "minimal-scrollbar-arrow-bottom"
+      ],
+      "rect": [
+        31,
+        52,
+        17,
+        11
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimal scrollbar arrows (gold), 1x."
+  },
+  {
+    "name": "arrow-down-hover",
+    "file": "assets/sprites/controls/arrow-down-hover.png",
+    "w": 17,
+    "h": 11,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4331838,
+      "path": "Interface/Buttons/MinimalScrollbarProportional.blp",
+      "atlas": [
+        "minimal-scrollbar-arrow-bottom-over"
+      ],
+      "rect": [
+        69,
+        1,
+        17,
+        11
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimal scrollbar arrows (gold), 1x."
+  },
+  {
+    "name": "arrow-down-pressed",
+    "file": "assets/sprites/controls/arrow-down-pressed.png",
+    "w": 17,
+    "h": 11,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4331838,
+      "path": "Interface/Buttons/MinimalScrollbarProportional.blp",
+      "atlas": [
+        "minimal-scrollbar-arrow-bottom-down"
+      ],
+      "rect": [
+        50,
+        1,
+        17,
+        11
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimal scrollbar arrows (gold), 1x."
+  },
+  {
+    "name": "arrow-left",
+    "file": "assets/sprites/controls/arrow-left.png",
+    "w": 34,
+    "h": 34,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-icon-back-2x"
+      ],
+      "rect": [
+        967,
+        1,
+        34,
+        34
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown back/next arrows, 2x."
+  },
+  {
+    "name": "arrow-right",
+    "file": "assets/sprites/controls/arrow-right.png",
+    "w": 34,
+    "h": 34,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-icon-next-2x"
+      ],
+      "rect": [
+        611,
+        55,
+        34,
+        34
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown back/next arrows, 2x."
+  },
+  {
+    "name": "arrow-left-disabled",
+    "file": "assets/sprites/controls/arrow-left-disabled.png",
+    "w": 34,
+    "h": 34,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-icon-back-disabled-2x"
+      ],
+      "rect": [
+        575,
+        55,
+        34,
+        34
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown back/next arrows, 2x."
+  },
+  {
+    "name": "arrow-right-disabled",
+    "file": "assets/sprites/controls/arrow-right-disabled.png",
+    "w": 34,
+    "h": 34,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-icon-next-disabled-2x"
+      ],
+      "rect": [
+        647,
+        55,
+        34,
+        34
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown back/next arrows, 2x."
+  },
+  {
+    "name": "checkbox",
+    "file": "assets/sprites/controls/checkbox.png",
+    "w": 30,
+    "h": 29,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4614134,
+      "path": "Interface/Common/MinimalCheckbox.blp",
+      "atlas": [
+        "checkbox-minimal"
+      ],
+      "rect": [
+        1,
+        1,
+        30,
+        29
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Modern minimal checkbox and check mark (same box, overlay the mark)."
+  },
+  {
+    "name": "checkmark",
+    "file": "assets/sprites/controls/checkmark.png",
+    "w": 30,
+    "h": 29,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4614134,
+      "path": "Interface/Common/MinimalCheckbox.blp",
+      "atlas": [
+        "checkmark-minimal"
+      ],
+      "rect": [
+        1,
+        32,
+        30,
+        29
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Modern minimal checkbox and check mark (same box, overlay the mark)."
+  },
+  {
+    "name": "checkmark-disabled",
+    "file": "assets/sprites/controls/checkmark-disabled.png",
+    "w": 30,
+    "h": 29,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4614134,
+      "path": "Interface/Common/MinimalCheckbox.blp",
+      "atlas": [
+        "checkmark-minimal-disabled"
+      ],
+      "rect": [
+        33,
+        1,
+        30,
+        29
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Modern minimal checkbox and check mark (same box, overlay the mark)."
+  },
+  {
+    "name": "checkbox-classic",
+    "file": "assets/sprites/controls/checkbox-classic.png",
+    "w": 24,
+    "h": 21,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130755,
+      "path": "Interface/Buttons/UI-CheckBox-Up.blp",
+      "rect": [
+        4,
+        5,
+        24,
+        21
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-CheckBox set (gold check)."
+  },
+  {
+    "name": "checkbox-classic-pressed",
+    "file": "assets/sprites/controls/checkbox-classic-pressed.png",
+    "w": 24,
+    "h": 21,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130752,
+      "path": "Interface/Buttons/UI-CheckBox-Down.blp",
+      "rect": [
+        4,
+        5,
+        24,
+        21
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-CheckBox set (gold check)."
+  },
+  {
+    "name": "checkbox-classic-highlight",
+    "file": "assets/sprites/controls/checkbox-classic-highlight.png",
+    "w": 24,
+    "h": 21,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130753,
+      "path": "Interface/Buttons/UI-CheckBox-Highlight.blp",
+      "rect": [
+        4,
+        5,
+        24,
+        21
+      ],
+      "blend": "ADD in the game; black keyed to alpha here"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-CheckBox set (gold check)."
+  },
+  {
+    "name": "checkmark-classic",
+    "file": "assets/sprites/controls/checkmark-classic.png",
+    "w": 24,
+    "h": 21,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130751,
+      "path": "Interface/Buttons/UI-CheckBox-Check.blp",
+      "rect": [
+        4,
+        5,
+        24,
+        21
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-CheckBox set (gold check)."
+  },
+  {
+    "name": "checkmark-classic-disabled",
+    "file": "assets/sprites/controls/checkmark-classic-disabled.png",
+    "w": 24,
+    "h": 21,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130750,
+      "path": "Interface/Buttons/UI-CheckBox-Check-Disabled.blp",
+      "rect": [
+        4,
+        5,
+        24,
+        21
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-CheckBox set (gold check)."
+  },
+  {
+    "name": "checkmark-yellow",
+    "file": "assets/sprites/controls/checkmark-yellow.png",
+    "w": 30,
+    "h": 28,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-icon-checkmark-yellow-2x"
+      ],
+      "rect": [
+        827,
+        55,
+        30,
+        28
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Menu check mark, 2x."
+  },
+  {
+    "name": "radio",
+    "file": "assets/sprites/controls/radio.png",
+    "w": 116,
+    "h": 116,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3488277,
+      "path": "Interface/Common/CommonForms.blp",
+      "atlas": [
+        "common-radiobutton-circle"
+      ],
+      "rect": [
+        1,
+        67,
+        116,
+        116
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Modern radio ring and dot (high-res; drawn at about 16-20 px)."
+  },
+  {
+    "name": "radio-dot",
+    "file": "assets/sprites/controls/radio-dot.png",
+    "w": 116,
+    "h": 116,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3488277,
+      "path": "Interface/Common/CommonForms.blp",
+      "atlas": [
+        "common-radiobutton-dot"
+      ],
+      "rect": [
+        119,
+        67,
+        116,
+        116
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Modern radio ring and dot (high-res; drawn at about 16-20 px)."
+  },
+  {
+    "name": "radio-classic",
+    "file": "assets/sprites/controls/radio-classic.png",
+    "w": 12,
+    "h": 12,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130843,
+      "path": "Interface/Buttons/UI-RadioButton.blp",
+      "rect": [
+        2,
+        2,
+        12,
+        12
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-RadioButton (one file, four 16 px states)."
+  },
+  {
+    "name": "radio-classic-checked",
+    "file": "assets/sprites/controls/radio-classic-checked.png",
+    "w": 12,
+    "h": 12,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130843,
+      "path": "Interface/Buttons/UI-RadioButton.blp",
+      "rect": [
+        18,
+        2,
+        12,
+        12
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-RadioButton (one file, four 16 px states)."
+  },
+  {
+    "name": "radio-classic-highlight",
+    "file": "assets/sprites/controls/radio-classic-highlight.png",
+    "w": 12,
+    "h": 12,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130843,
+      "path": "Interface/Buttons/UI-RadioButton.blp",
+      "rect": [
+        34,
+        2,
+        12,
+        12
+      ],
+      "blend": "ADD in the game; black keyed to alpha here"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-RadioButton (one file, four 16 px states)."
+  },
+  {
+    "name": "radio-classic-pressed",
+    "file": "assets/sprites/controls/radio-classic-pressed.png",
+    "w": 12,
+    "h": 12,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130843,
+      "path": "Interface/Buttons/UI-RadioButton.blp",
+      "rect": [
+        50,
+        2,
+        12,
+        12
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-RadioButton (one file, four 16 px states)."
+  },
+  {
+    "name": "slider-thumb",
+    "file": "assets/sprites/controls/slider-thumb.png",
+    "w": 48,
+    "h": 48,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3488277,
+      "path": "Interface/Common/CommonForms.blp",
+      "atlas": [
+        "common-slider-thumb"
+      ],
+      "rect": [
+        327,
+        1,
+        48,
+        48
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Modern slider thumb (high-res)."
+  },
+  {
+    "name": "slider-track",
+    "file": "assets/sprites/controls/slider-track.png",
+    "w": 324,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3488277,
+      "path": "Interface/Common/CommonForms.blp",
+      "atlas": [
+        "common-slider-track"
+      ],
+      "rect": [
+        1,
+        1,
+        324,
+        64
+      ]
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Modern slider track, whole piece (high-res); stretch the middle."
+  },
+  {
+    "name": "slider-minimal-track",
+    "file": "assets/sprites/controls/slider-minimal-track.png",
+    "w": 23,
+    "h": 17,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4567914,
+      "path": "Interface/Buttons/MinimalSliderBar.blp",
+      "atlas": [
+        "minimal_sliderbar_left",
+        "_minimal_sliderbar_middle",
+        "minimal_sliderbar_right"
+      ],
+      "rect": [
+        [
+          14,
+          41,
+          11,
+          17
+        ],
+        [
+          0,
+          1,
+          1,
+          17
+        ],
+        [
+          1,
+          62,
+          11,
+          17
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 11,
+      "bottom": 0,
+      "left": 11
+    },
+    "scale": 1,
+    "notes": "Minimal slider track (settings)."
+  },
+  {
+    "name": "slider-minimal-thumb",
+    "file": "assets/sprites/controls/slider-minimal-thumb.png",
+    "w": 20,
+    "h": 19,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4567914,
+      "path": "Interface/Buttons/MinimalSliderBar.blp",
+      "atlas": [
+        "minimal_sliderbar_button"
+      ],
+      "rect": [
+        1,
+        20,
+        20,
+        19
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Minimal slider thumb."
+  },
+  {
+    "name": "slider-thumb-classic",
+    "file": "assets/sprites/controls/slider-thumb-classic.png",
+    "w": 12,
+    "h": 19,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 130860,
+      "path": "Interface/Buttons/UI-SliderBar-Button-Horizontal.blp",
+      "rect": [
+        9,
+        6,
+        12,
+        19
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-SliderBar-Button-Horizontal."
+  },
+  {
+    "name": "dropdown",
+    "file": "assets/sprites/controls/dropdown.png",
+    "w": 194,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-b-button-2x"
+      ],
+      "rect": [
+        183,
+        1,
+        194,
+        52
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown field (common-dropdown-b), 2x; stretch horizontally, keep the right end with the arrow."
+  },
+  {
+    "name": "dropdown-hover",
+    "file": "assets/sprites/controls/dropdown-hover.png",
+    "w": 194,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-b-button-hover-2x"
+      ],
+      "rect": [
+        575,
+        1,
+        194,
+        52
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown field (common-dropdown-b), 2x; stretch horizontally, keep the right end with the arrow."
+  },
+  {
+    "name": "dropdown-pressed",
+    "file": "assets/sprites/controls/dropdown-pressed.png",
+    "w": 194,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-b-button-pressed-2x"
+      ],
+      "rect": [
+        183,
+        55,
+        194,
+        52
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown field (common-dropdown-b), 2x; stretch horizontally, keep the right end with the arrow."
+  },
+  {
+    "name": "dropdown-open",
+    "file": "assets/sprites/controls/dropdown-open.png",
+    "w": 194,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-b-button-open-2x"
+      ],
+      "rect": [
+        771,
+        1,
+        194,
+        52
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown field (common-dropdown-b), 2x; stretch horizontally, keep the right end with the arrow."
+  },
+  {
+    "name": "dropdown-disabled",
+    "file": "assets/sprites/controls/dropdown-disabled.png",
+    "w": 194,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-b-button-disabled-2x"
+      ],
+      "rect": [
+        379,
+        1,
+        194,
+        52
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Dropdown field (common-dropdown-b), 2x; stretch horizontally, keep the right end with the arrow."
+  },
+  {
+    "name": "dropdown-arrow-button",
+    "file": "assets/sprites/controls/dropdown-arrow-button.png",
+    "w": 54,
+    "h": 54,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-a-button-2x"
+      ],
+      "rect": [
+        111,
+        321,
+        54,
+        54
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Square dropdown arrow button, 2x."
+  },
+  {
+    "name": "dropdown-arrow-button-hover",
+    "file": "assets/sprites/controls/dropdown-arrow-button-hover.png",
+    "w": 54,
+    "h": 54,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-a-button-hover-2x"
+      ],
+      "rect": [
+        423,
+        221,
+        54,
+        54
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Square dropdown arrow button, 2x."
+  },
+  {
+    "name": "dropdown-arrow-button-pressed",
+    "file": "assets/sprites/controls/dropdown-arrow-button-pressed.png",
+    "w": 54,
+    "h": 54,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-a-button-pressed-2x"
+      ],
+      "rect": [
+        423,
+        445,
+        54,
+        54
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Square dropdown arrow button, 2x."
+  },
+  {
+    "name": "dropdown-arrow-button-open",
+    "file": "assets/sprites/controls/dropdown-arrow-button-open.png",
+    "w": 54,
+    "h": 54,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-a-button-open-2x"
+      ],
+      "rect": [
+        423,
+        333,
+        54,
+        54
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Square dropdown arrow button, 2x."
+  },
+  {
+    "name": "dropdown-arrow-button-disabled",
+    "file": "assets/sprites/controls/dropdown-arrow-button-disabled.png",
+    "w": 54,
+    "h": 54,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-a-button-disabled-2x"
+      ],
+      "rect": [
+        423,
+        109,
+        54,
+        54
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Square dropdown arrow button, 2x."
+  },
+  {
+    "name": "dropdown-menu-bg",
+    "file": "assets/sprites/controls/dropdown-menu-bg.png",
+    "w": 136,
+    "h": 136,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-bg-2x"
+      ],
+      "rect": [
+        1,
+        183,
+        136,
+        136
+      ]
+    },
+    "kind": "surface",
+    "scale": 2,
+    "notes": "Dropdown menu background, 2x. Dark with soft edges; stretch it or slice about 24 px."
+  },
+  {
+    "name": "dropdown-textholder",
+    "file": "assets/sprites/controls/dropdown-textholder.png",
+    "w": 108,
+    "h": 82,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5412379,
+      "path": "Interface/Common/CommonDropdown2x.blp",
+      "atlas": [
+        "common-dropdown-textholder-2x"
+      ],
+      "rect": [
+        1,
+        321,
+        108,
+        82
+      ]
+    },
+    "kind": "surface",
+    "scale": 2,
+    "notes": "Dropdown text holder, 2x."
+  },
+  {
+    "name": "search-box",
+    "file": "assets/sprites/controls/search-box.png",
+    "w": 256,
+    "h": 40,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3281887,
+      "path": "Interface/Common/CommonSearch.blp",
+      "atlas": [
+        "common-search-border-left",
+        "common-search-border-middle",
+        "common-search-border-right"
+      ],
+      "rect": [
+        [
+          227,
+          43,
+          16,
+          40
+        ],
+        [
+          1,
+          43,
+          224,
+          40
+        ],
+        [
+          1,
+          85,
+          16,
+          40
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 16,
+      "bottom": 0,
+      "left": 16
+    },
+    "scale": 1,
+    "notes": "Common search box border (left 16, middle tile, right 16), 1x."
+  },
+  {
+    "name": "search-icon",
+    "file": "assets/sprites/controls/search-icon.png",
+    "w": 24,
+    "h": 24,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3281887,
+      "path": "Interface/Common/CommonSearch.blp",
+      "atlas": [
+        "common-search-magnifyingglass"
+      ],
+      "rect": [
+        19,
+        85,
+        24,
+        24
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": ""
+  },
+  {
+    "name": "search-clear",
+    "file": "assets/sprites/controls/search-clear.png",
+    "w": 20,
+    "h": 20,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3281887,
+      "path": "Interface/Common/CommonSearch.blp",
+      "atlas": [
+        "common-search-clearbutton"
+      ],
+      "rect": [
+        45,
+        85,
+        20,
+        20
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": ""
+  },
+  {
+    "name": "input-box",
+    "file": "assets/sprites/controls/input-box.png",
+    "w": 77,
+    "h": 108,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 3488277,
+      "path": "Interface/Common/CommonForms.blp",
+      "atlas": [
+        "common-input-left",
+        "common-input-middle",
+        "common-input-left"
+      ],
+      "rect": [
+        [
+          237,
+          67,
+          38,
+          108
+        ],
+        [
+          277,
+          67,
+          1,
+          108
+        ],
+        [
+          237,
+          67,
+          38,
+          108
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 38,
+      "bottom": 0,
+      "left": 38
+    },
+    "scale": 1,
+    "notes": "Modern form input (CommonForms common-input-left/middle; right is the mirrored left). High-res."
+  },
+  {
+    "name": "chat-edit-box",
+    "file": "assets/sprites/controls/chat-edit-box.png",
+    "w": 96,
+    "h": 32,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": [
+        375507,
+        375508,
+        389190
+      ],
+      "path": [
+        "Interface/ChatFrame/UI-ChatInputBorder-Left2.blp",
+        "Interface/ChatFrame/UI-ChatInputBorder-Right2.blp",
+        "Interface/ChatFrame/UI-ChatInputBorder-Mid2.blp"
+      ],
+      "rect": [
+        [
+          0,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          32,
+          32
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 32,
+      "bottom": 0,
+      "left": 32
+    },
+    "scale": 1,
+    "notes": "Classic chat edit box border (UI-ChatInputBorder-Left2/Mid2/Right2)."
+  },
+  {
+    "name": "scrollbar-thumb",
+    "file": "assets/sprites/controls/scrollbar-thumb.png",
+    "w": 8,
+    "h": 76,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": [
+        4331838,
+        4332072
+      ],
+      "path": [
+        "Interface/Buttons/MinimalScrollbarProportional.blp",
+        "Interface/Buttons/MinimalScrollbarVertical.blp"
+      ],
+      "atlas": [
+        "minimal-scrollbar-thumb-top",
+        "minimal-scrollbar-thumb-middle",
+        "minimal-scrollbar-thumb-bottom"
+      ],
+      "rect": [
+        [
+          1,
+          39,
+          8,
+          8
+        ],
+        [
+          31,
+          342,
+          8,
+          32
+        ],
+        [
+          1,
+          1,
+          8,
+          36
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 8,
+      "right": 0,
+      "bottom": 36,
+      "left": 0
+    },
+    "scale": 1,
+    "notes": "Minimal scrollbar thumb (top cap, middle, bottom cap), 8 px wide. The 715 px middle is a near-flat gradient (under 10% change end to end); 32 px were cut from its centre."
+  },
+  {
+    "name": "scrollbar-thumb-hover",
+    "file": "assets/sprites/controls/scrollbar-thumb-hover.png",
+    "w": 8,
+    "h": 76,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": [
+        4331838,
+        4332072
+      ],
+      "path": [
+        "Interface/Buttons/MinimalScrollbarProportional.blp",
+        "Interface/Buttons/MinimalScrollbarVertical.blp"
+      ],
+      "atlas": [
+        "minimal-scrollbar-thumb-top-over",
+        "minimal-scrollbar-thumb-middle-over",
+        "minimal-scrollbar-thumb-bottom-over"
+      ],
+      "rect": [
+        [
+          11,
+          39,
+          8,
+          8
+        ],
+        [
+          21,
+          342,
+          8,
+          32
+        ],
+        [
+          21,
+          1,
+          8,
+          36
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 8,
+      "right": 0,
+      "bottom": 36,
+      "left": 0
+    },
+    "scale": 1,
+    "notes": "Minimal scrollbar thumb (top cap, middle, bottom cap), 8 px wide. The 715 px middle is a near-flat gradient (under 10% change end to end); 32 px were cut from its centre."
+  },
+  {
+    "name": "scrollbar-thumb-pressed",
+    "file": "assets/sprites/controls/scrollbar-thumb-pressed.png",
+    "w": 8,
+    "h": 76,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": [
+        4331838,
+        4332072
+      ],
+      "path": [
+        "Interface/Buttons/MinimalScrollbarProportional.blp",
+        "Interface/Buttons/MinimalScrollbarVertical.blp"
+      ],
+      "atlas": [
+        "minimal-scrollbar-thumb-top-down",
+        "minimal-scrollbar-thumb-middle-down",
+        "minimal-scrollbar-thumb-bottom-down"
+      ],
+      "rect": [
+        [
+          1,
+          49,
+          8,
+          8
+        ],
+        [
+          11,
+          342,
+          8,
+          32
+        ],
+        [
+          11,
+          1,
+          8,
+          36
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 8,
+      "right": 0,
+      "bottom": 36,
+      "left": 0
+    },
+    "scale": 1,
+    "notes": "Minimal scrollbar thumb (top cap, middle, bottom cap), 8 px wide. The 715 px middle is a near-flat gradient (under 10% change end to end); 32 px were cut from its centre."
+  },
+  {
+    "name": "scrollbar-track",
+    "file": "assets/sprites/controls/scrollbar-track.png",
+    "w": 8,
+    "h": 17,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": [
+        4331838,
+        4332072
+      ],
+      "path": [
+        "Interface/Buttons/MinimalScrollbarProportional.blp",
+        "Interface/Buttons/MinimalScrollbarVertical.blp"
+      ],
+      "atlas": [
+        "minimal-scrollbar-track-top",
+        "!minimal-scrollbar-track-middle",
+        "minimal-scrollbar-track-bottom"
+      ],
+      "rect": [
+        [
+          21,
+          39,
+          8,
+          8
+        ],
+        [
+          1,
+          0,
+          8,
+          1
+        ],
+        [
+          11,
+          49,
+          8,
+          8
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 8,
+      "right": 0,
+      "bottom": 8,
+      "left": 0
+    },
+    "scale": 1,
+    "notes": "Minimal scrollbar track."
+  },
+  {
+    "name": "tab",
+    "file": "assets/sprites/controls/tab.png",
+    "w": 73,
+    "h": 36,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4707839,
+      "path": "Interface/FrameGeneral/UIFrameTabs.blp",
+      "atlas": [
+        "uiframe-tab-left",
+        "_uiframe-tab-center",
+        "uiframe-tab-right"
+      ],
+      "rect": [
+        [
+          1,
+          209,
+          35,
+          36
+        ],
+        [
+          0,
+          45,
+          1,
+          36
+        ],
+        [
+          1,
+          171,
+          37,
+          36
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 37,
+      "bottom": 0,
+      "left": 35
+    },
+    "scale": 1,
+    "notes": "Bottom frame tab, inactive (UIFrameTabs), 1x."
+  },
+  {
+    "name": "tab-active",
+    "file": "assets/sprites/controls/tab-active.png",
+    "w": 73,
+    "h": 42,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4707839,
+      "path": "Interface/FrameGeneral/UIFrameTabs.blp",
+      "atlas": [
+        "uiframe-activetab-left",
+        "_uiframe-activetab-center",
+        "uiframe-activetab-right"
+      ],
+      "rect": [
+        [
+          1,
+          127,
+          35,
+          42
+        ],
+        [
+          0,
+          1,
+          1,
+          42
+        ],
+        [
+          1,
+          83,
+          37,
+          42
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 37,
+      "bottom": 0,
+      "left": 35
+    },
+    "scale": 1,
+    "notes": "Bottom frame tab, active (6 px taller), 1x."
+  },
+  {
+    "name": "options-tab",
+    "file": "assets/sprites/controls/options-tab.png",
+    "w": 15,
+    "h": 23,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1318750,
+      "path": "Interface/OptionsFrame/Options.blp",
+      "atlas": [
+        "options_tab_left",
+        "options_tab_middle",
+        "options_tab_right"
+      ],
+      "rect": [
+        [
+          607,
+          52,
+          7,
+          23
+        ],
+        [
+          604,
+          24,
+          1,
+          23
+        ],
+        [
+          607,
+          105,
+          7,
+          23
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 7,
+      "bottom": 0,
+      "left": 7
+    },
+    "scale": 1,
+    "notes": "Settings top tab, inactive."
+  },
+  {
+    "name": "options-tab-active",
+    "file": "assets/sprites/controls/options-tab-active.png",
+    "w": 15,
+    "h": 26,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1318750,
+      "path": "Interface/OptionsFrame/Options.blp",
+      "atlas": [
+        "options_tab_active_left",
+        "options_tab_active_middle",
+        "options_tab_active_right"
+      ],
+      "rect": [
+        [
+          607,
+          24,
+          7,
+          26
+        ],
+        [
+          604,
+          49,
+          1,
+          26
+        ],
+        [
+          607,
+          77,
+          7,
+          26
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 7,
+      "bottom": 0,
+      "left": 7
+    },
+    "scale": 1,
+    "notes": "Settings top tab, active."
+  },
+  {
+    "name": "chat-tab",
+    "file": "assets/sprites/controls/chat-tab.png",
+    "w": 64,
+    "h": 32,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": [
+        374162,
+        374164,
+        374166
+      ],
+      "path": [
+        "Interface/ChatFrame/ChatFrameTab-BGLeft.blp",
+        "Interface/ChatFrame/ChatFrameTab-BGMid.blp",
+        "Interface/ChatFrame/ChatFrameTab-BGRight.blp"
+      ],
+      "rect": [
+        [
+          0,
+          0,
+          16,
+          32
+        ],
+        [
+          0,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          16,
+          32
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 16,
+      "bottom": 0,
+      "left": 16
+    },
+    "scale": 1,
+    "notes": "Classic ChatFrameTab pieces (still used by the modern chat frame)."
+  },
+  {
+    "name": "chat-tab-selected",
+    "file": "assets/sprites/controls/chat-tab-selected.png",
+    "w": 64,
+    "h": 32,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": [
+        374174,
+        374176,
+        374178
+      ],
+      "path": [
+        "Interface/ChatFrame/ChatFrameTab-SelectedLeft.blp",
+        "Interface/ChatFrame/ChatFrameTab-SelectedMid.blp",
+        "Interface/ChatFrame/ChatFrameTab-SelectedRight.blp"
+      ],
+      "rect": [
+        [
+          0,
+          0,
+          16,
+          32
+        ],
+        [
+          0,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          16,
+          32
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 16,
+      "bottom": 0,
+      "left": 16
+    },
+    "scale": 1,
+    "notes": "Classic ChatFrameTab pieces (still used by the modern chat frame). Additive glow in the game; black keyed to alpha here."
+  },
+  {
+    "name": "chat-tab-highlight",
+    "file": "assets/sprites/controls/chat-tab-highlight.png",
+    "w": 64,
+    "h": 32,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": [
+        374168,
+        374170,
+        374172
+      ],
+      "path": [
+        "Interface/ChatFrame/ChatFrameTab-HighlightLeft.blp",
+        "Interface/ChatFrame/ChatFrameTab-HighlightMid.blp",
+        "Interface/ChatFrame/ChatFrameTab-HighlightRight.blp"
+      ],
+      "rect": [
+        [
+          0,
+          0,
+          16,
+          32
+        ],
+        [
+          0,
+          0,
+          32,
+          32
+        ],
+        [
+          0,
+          0,
+          16,
+          32
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 16,
+      "bottom": 0,
+      "left": 16
+    },
+    "scale": 1,
+    "notes": "Classic ChatFrameTab pieces (still used by the modern chat frame). Additive glow in the game; black keyed to alpha here."
+  },
+  {
+    "name": "list-active",
+    "file": "assets/sprites/controls/list-active.png",
+    "w": 187,
+    "h": 21,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1318750,
+      "path": "Interface/OptionsFrame/Options.blp",
+      "atlas": [
+        "options_list_active"
+      ],
+      "rect": [
+        604,
+        1,
+        187,
+        21
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Settings list selected bar."
+  },
+  {
+    "name": "list-hover",
+    "file": "assets/sprites/controls/list-hover.png",
+    "w": 187,
+    "h": 21,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1318750,
+      "path": "Interface/OptionsFrame/Options.blp",
+      "atlas": [
+        "options_list_hover"
+      ],
+      "rect": [
+        793,
+        1,
+        187,
+        21
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Settings list hover bar."
+  },
+  {
+    "name": "recipe-active",
+    "file": "assets/sprites/controls/recipe-active.png",
+    "w": 267,
+    "h": 19,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4417031,
+      "path": "Interface/Professions/Professions.blp",
+      "atlas": [
+        "professions_recipe_active"
+      ],
+      "rect": [
+        1440,
+        284,
+        267,
+        19
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Professions list selected bar."
+  },
+  {
+    "name": "recipe-hover",
+    "file": "assets/sprites/controls/recipe-hover.png",
+    "w": 309,
+    "h": 21,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4417031,
+      "path": "Interface/Professions/Professions.blp",
+      "atlas": [
+        "professions_recipe_hover"
+      ],
+      "rect": [
+        1723,
+        279,
+        309,
+        21
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Professions list hover bar."
+  },
+  {
+    "name": "quest-glow",
+    "file": "assets/sprites/controls/quest-glow.png",
+    "w": 590,
+    "h": 100,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5684767,
+      "path": "Interface/QuestFrame/QuestlogFrame2x.blp",
+      "atlas": [
+        "questlog-quest-glow-yellow-2x"
+      ],
+      "rect": [
+        1,
+        698,
+        590,
+        100
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Modern quest log selected quest glow, 2x."
+  },
+  {
+    "name": "quest-header-glow",
+    "file": "assets/sprites/controls/quest-header-glow.png",
+    "w": 614,
+    "h": 40,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5684767,
+      "path": "Interface/QuestFrame/QuestlogFrame2x.blp",
+      "atlas": [
+        "questlog-header-glow-yellow-2x"
+      ],
+      "rect": [
+        217,
+        800,
+        614,
+        40
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Quest log header hover glow, 2x."
+  },
+  {
+    "name": "campaign-header-glow",
+    "file": "assets/sprites/controls/campaign-header-glow.png",
+    "w": 260,
+    "h": 58,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 904010,
+      "path": "Interface/QuestFrame/QuestMapLogAtlas.blp",
+      "atlas": [
+        "campaignheader_selectedglow"
+      ],
+      "rect": [
+        290,
+        933,
+        260,
+        58
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": ""
+  },
+  {
+    "name": "quest-highlight-classic",
+    "file": "assets/sprites/controls/quest-highlight-classic.png",
+    "w": 120,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 136809,
+      "path": "Interface/QuestFrame/UI-QuestLogTitleHighlight.blp",
+      "rect": [
+        3,
+        0,
+        120,
+        16
+      ],
+      "blend": "ADD in the game; black keyed to alpha here"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-QuestLogTitleHighlight: a white additive bar the game tints; black keyed to alpha here."
+  },
+  {
+    "name": "quest-title-highlight-classic",
+    "file": "assets/sprites/controls/quest-title-highlight-classic.png",
+    "w": 128,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 136810,
+      "path": "Interface/QuestFrame/UI-QuestTitleHighlight.blp",
+      "rect": [
+        0,
+        0,
+        128,
+        16
+      ],
+      "blend": "ADD in the game; black keyed to alpha here"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-QuestTitleHighlight (gold, additive in the game; black keyed to alpha here)."
+  },
+  {
+    "name": "recipe-header",
+    "file": "assets/sprites/controls/recipe-header.png",
+    "w": 29,
+    "h": 26,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 4417031,
+      "path": "Interface/Professions/Professions.blp",
+      "atlas": [
+        "professions-recipe-header-left",
+        "professions-recipe-header-middle",
+        "professions-recipe-header-right"
+      ],
+      "rect": [
+        [
+          458,
+          1127,
+          14,
+          26
+        ],
+        [
+          467,
+          714,
+          1,
+          26
+        ],
+        [
+          458,
+          1155,
+          14,
+          26
+        ]
+      ]
+    },
+    "kind": "threeslice",
+    "slice": {
+      "top": 0,
+      "right": 14,
+      "bottom": 0,
+      "left": 14
+    },
+    "scale": 1,
+    "notes": "Professions list category header bar."
+  },
+  {
+    "name": "divider-options",
+    "file": "assets/sprites/controls/divider-options.png",
+    "w": 630,
+    "h": 1,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1318750,
+      "path": "Interface/OptionsFrame/Options.blp",
+      "atlas": [
+        "options_horizontaldivider"
+      ],
+      "rect": [
+        1,
+        147,
+        630,
+        1
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Settings 1 px gold divider."
+  },
+  {
+    "name": "divider-questlog",
+    "file": "assets/sprites/controls/divider-questlog.png",
+    "w": 186,
+    "h": 30,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5684767,
+      "path": "Interface/QuestFrame/QuestlogFrame2x.blp",
+      "atlas": [
+        "questlog-frame-devider-2x"
+      ],
+      "rect": [
+        617,
+        178,
+        186,
+        30
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Modern quest log divider, 2x."
+  },
+  {
+    "name": "divider-quest-map",
+    "file": "assets/sprites/controls/divider-quest-map.png",
+    "w": 260,
+    "h": 37,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 904010,
+      "path": "Interface/QuestFrame/QuestMapLogAtlas.blp",
+      "atlas": [
+        "questlog_divider"
+      ],
+      "rect": [
+        579,
+        986,
+        260,
+        37
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Quest map log zone divider."
+  },
+  {
+    "name": "divider-dialog-classic",
+    "file": "assets/sprites/controls/divider-dialog-classic.png",
+    "w": 193,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 131074,
+      "path": "Interface/DialogFrame/UI-DialogBox-Divider.blp",
+      "rect": [
+        0,
+        0,
+        193,
+        16
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic UI-DialogBox-Divider."
+  },
+  {
+    "name": "divider-quest-classic",
+    "file": "assets/sprites/controls/divider-quest-classic.png",
+    "w": 209,
+    "h": 18,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 136783,
+      "path": "Interface/QuestFrame/UI-HorizontalBreak.blp",
+      "rect": [
+        23,
+        7,
+        209,
+        18
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic QuestFrame UI-HorizontalBreak."
+  },
+  {
+    "name": "divider-line",
+    "file": "assets/sprites/controls/divider-line.png",
+    "w": 411,
+    "h": 2,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1444665,
+      "path": null,
+      "atlas": [
+        "Glues-AnnouncementPopup-Line"
+      ],
+      "rect": [
+        1,
+        963,
+        411,
+        2
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": ""
+  },
+  {
+    "name": "filigree-questlog",
+    "file": "assets/sprites/controls/filigree-questlog.png",
+    "w": 96,
+    "h": 38,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 5684767,
+      "path": "Interface/QuestFrame/QuestlogFrame2x.blp",
+      "atlas": [
+        "questlog-frame-filigree-2x"
+      ],
+      "rect": [
+        617,
+        123,
+        96,
+        38
+      ]
+    },
+    "kind": "sprite",
+    "scale": 2,
+    "notes": "Small gold filigree, 2x."
+  },
+  {
+    "name": "book-line",
+    "file": "assets/sprites/controls/book-line.png",
+    "w": 411,
+    "h": 8,
+    "source": {
+      "site": "wago.tools",
+      "branch": "retail (current)",
+      "fileDataID": 1368285,
+      "path": "Interface/ItemTextFrame/Book.blp",
+      "atlas": [
+        "book-line"
+      ],
+      "rect": [
+        1,
+        497,
+        411,
+        8
+      ]
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Book page rule line."
+  }
+]

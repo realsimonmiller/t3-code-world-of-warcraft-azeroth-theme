@@ -29,7 +29,7 @@ Read from T3 0.1.11's own theme guide and client code:
 | --- | --- |
 | `css` holds 100,000 characters (50,000 on v0.1.10 and older) | We target 100,000, so the theme needs T3 0.1.11 or later. |
 | `url()` only takes `data:` or `#id`; no `@import`, `image-set()`, `src()` | Art must be inlined as data URIs or come from the one background file. |
-| Any rule with a backslash is dropped | No CSS escapes. The build fails on a backslash. |
+| A declaration with a backslash outside a quoted string is dropped | No CSS escapes outside strings. The build fails on one. |
 | One image file per theme: `<id>.jpg`, `.png` or `.webp`, up to 16 MB | See the atlas technique below. |
 | CSS can't reach terminal text, file tree or diff internals | Color roles only for those. |
 | The right panel's browser is a native view | No transforms or margins on that panel. |
@@ -179,7 +179,7 @@ Sub-agents run in parallel within a phase. Each owns its own files.
 
 - [x] Reference theme studied, T3 limits read from the app itself
 - [x] Atlas technique confirmed in T3's client code (`--theme-background-image` is a plain `url()` variable on `<html>`)
-- [ ] Phase 1: groundwork
+- [x] Phase 1: groundwork (harness, 508 sprites cut from current game files, wallpaper chosen: the Hallowfall concept painting, interface reference notes)
 - [ ] Phase 2: foundation
 - [ ] Phase 3: parts
 - [ ] Phase 4: state effects

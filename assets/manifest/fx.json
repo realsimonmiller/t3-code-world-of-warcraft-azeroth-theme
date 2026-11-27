@@ -1,0 +1,1654 @@
+[
+  {
+    "name": "low-health",
+    "file": "assets/sprites/fx/low-health.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 131140,
+      "path": "Interface/FullScreenTextures/LowHealth.blp"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/low-health-alpha.png",
+    "notes": "Full-screen red vignette, keep full size and stretch to the viewport."
+  },
+  {
+    "name": "out-of-control",
+    "file": "assets/sprites/fx/out-of-control.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 131141,
+      "path": "Interface/FullScreenTextures/OutOfControl.blp"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/out-of-control-alpha.png",
+    "notes": "Full-screen vignette shown while stunned/feared."
+  },
+  {
+    "name": "classic-levelup-tex",
+    "file": "assets/sprites/fx/classic-levelup-tex.png",
+    "w": 512,
+    "h": 512,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 397908,
+      "path": "Interface/LevelUp/LevelUpTex.blp"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Classic LevelUpTex sheet (gold lines, glow), uncut."
+  },
+  {
+    "name": "levelup-bar-gold",
+    "file": "assets/sprites/fx/levelup-bar-gold.png",
+    "w": 418,
+    "h": 7,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4000331,
+      "path": "Interface/LevelUp/LevelUpUI.BLP",
+      "atlas": "levelup-bar-gold",
+      "rect": {
+        "x": 513,
+        "y": 106,
+        "w": 418,
+        "h": 7
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "levelup-bar-white",
+    "file": "assets/sprites/fx/levelup-bar-white.png",
+    "w": 418,
+    "h": 7,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4000331,
+      "path": "Interface/LevelUp/LevelUpUI.BLP",
+      "atlas": "levelup-bar-white",
+      "rect": {
+        "x": 513,
+        "y": 124,
+        "w": 418,
+        "h": 7
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "levelup-glow-gold",
+    "file": "assets/sprites/fx/levelup-glow-gold.png",
+    "w": 224,
+    "h": 115,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4000331,
+      "path": "Interface/LevelUp/LevelUpUI.BLP",
+      "atlas": "levelup-glow-gold",
+      "rect": {
+        "x": 1,
+        "y": 299,
+        "w": 224,
+        "h": 115
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "levelup-dot-gold",
+    "file": "assets/sprites/fx/levelup-dot-gold.png",
+    "w": 21,
+    "h": 22,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4000331,
+      "path": "Interface/LevelUp/LevelUpUI.BLP",
+      "atlas": "levelup-dot-gold",
+      "rect": {
+        "x": 259,
+        "y": 339,
+        "w": 21,
+        "h": 22
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "levelup-shadow-upper",
+    "file": "assets/sprites/fx/levelup-shadow-upper.png",
+    "w": 326,
+    "h": 103,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4000331,
+      "path": "Interface/LevelUp/LevelUpUI.BLP",
+      "atlas": "levelup-shadow-upper",
+      "rect": {
+        "x": 287,
+        "y": 1,
+        "w": 326,
+        "h": 103
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "levelup-shadow-lower",
+    "file": "assets/sprites/fx/levelup-shadow-lower.png",
+    "w": 284,
+    "h": 296,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4000331,
+      "path": "Interface/LevelUp/LevelUpUI.BLP",
+      "atlas": "levelup-shadow-lower",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 284,
+        "h": 296
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-bgbanner-top",
+    "file": "assets/sprites/fx/bossbanner-bgbanner-top.png",
+    "w": 440,
+    "h": 112,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-BgBanner-Top",
+      "rect": {
+        "x": 1,
+        "y": 115,
+        "w": 440,
+        "h": 112
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-bgbanner-mid",
+    "file": "assets/sprites/fx/bossbanner-bgbanner-mid.png",
+    "w": 440,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-BgBanner-Mid",
+      "rect": {
+        "x": 1,
+        "y": 229,
+        "w": 440,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-bgbanner-bottom",
+    "file": "assets/sprites/fx/bossbanner-bgbanner-bottom.png",
+    "w": 440,
+    "h": 112,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-BgBanner-Bottom",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 440,
+        "h": 112
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-topfillagree",
+    "file": "assets/sprites/fx/bossbanner-topfillagree.png",
+    "w": 176,
+    "h": 74,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-TopFillagree",
+      "rect": {
+        "x": 125,
+        "y": 295,
+        "w": 176,
+        "h": 74
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-bottomfillagree",
+    "file": "assets/sprites/fx/bossbanner-bottomfillagree.png",
+    "w": 66,
+    "h": 28,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-BottomFillagree",
+      "rect": {
+        "x": 443,
+        "y": 161,
+        "w": 66,
+        "h": 28
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-leftfillagree",
+    "file": "assets/sprites/fx/bossbanner-leftfillagree.png",
+    "w": 72,
+    "h": 40,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-LeftFillagree",
+      "rect": {
+        "x": 303,
+        "y": 295,
+        "w": 72,
+        "h": 40
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-rightfillagree",
+    "file": "assets/sprites/fx/bossbanner-rightfillagree.png",
+    "w": 72,
+    "h": 40,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-RightFillagree",
+      "rect": {
+        "x": 377,
+        "y": 295,
+        "w": 72,
+        "h": 40
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-skullcircle",
+    "file": "assets/sprites/fx/bossbanner-skullcircle.png",
+    "w": 44,
+    "h": 44,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-SkullCircle",
+      "rect": {
+        "x": 443,
+        "y": 69,
+        "w": 44,
+        "h": 44
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-skullspikes",
+    "file": "assets/sprites/fx/bossbanner-skullspikes.png",
+    "w": 50,
+    "h": 66,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-SkullSpikes",
+      "rect": {
+        "x": 443,
+        "y": 1,
+        "w": 50,
+        "h": 66
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-redlightning",
+    "file": "assets/sprites/fx/bossbanner-redlightning.png",
+    "w": 122,
+    "h": 118,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-RedLightning",
+      "rect": {
+        "x": 1,
+        "y": 295,
+        "w": 122,
+        "h": 118
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "bossbanner-redflash",
+    "file": "assets/sprites/fx/bossbanner-redflash.png",
+    "w": 92,
+    "h": 92,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "BossBanner-RedFlash",
+      "rect": {
+        "x": 1,
+        "y": 415,
+        "w": 92,
+        "h": 92
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/bossbanner-redflash-alpha.png"
+  },
+  {
+    "name": "lootbanner-itembg",
+    "file": "assets/sprites/fx/lootbanner-itembg.png",
+    "w": 269,
+    "h": 41,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "LootBanner-ItemBg",
+      "rect": {
+        "x": 125,
+        "y": 371,
+        "w": 269,
+        "h": 41
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "lootbanner-iconglow",
+    "file": "assets/sprites/fx/lootbanner-iconglow.png",
+    "w": 40,
+    "h": 40,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1093802,
+      "path": "Interface/LevelUp/BossBanner.BLP",
+      "atlas": "LootBanner-IconGlow",
+      "rect": {
+        "x": 443,
+        "y": 229,
+        "w": 40,
+        "h": 40
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "banner-bgfiligree",
+    "file": "assets/sprites/fx/banner-bgfiligree.png",
+    "w": 249,
+    "h": 31,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1061073,
+      "path": "Interface/Scenarios/ScenarioParts.BLP",
+      "atlas": "Banner-BgFiligree",
+      "rect": {
+        "x": 1,
+        "y": 293,
+        "w": 249,
+        "h": 31
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "banner-filigreeshadow",
+    "file": "assets/sprites/fx/banner-filigreeshadow.png",
+    "w": 382,
+    "h": 35,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1061073,
+      "path": "Interface/Scenarios/ScenarioParts.BLP",
+      "atlas": "Banner-FiligreeShadow",
+      "rect": {
+        "x": 1,
+        "y": 256,
+        "w": 382,
+        "h": 35
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "banner-smallfiligree",
+    "file": "assets/sprites/fx/banner-smallfiligree.png",
+    "w": 61,
+    "h": 19,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1061073,
+      "path": "Interface/Scenarios/ScenarioParts.BLP",
+      "atlas": "Banner-SmallFiligree",
+      "rect": {
+        "x": 429,
+        "y": 1,
+        "w": 61,
+        "h": 19
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "scenariotrackertoast",
+    "file": "assets/sprites/fx/scenariotrackertoast.png",
+    "w": 243,
+    "h": 77,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1061073,
+      "path": "Interface/Scenarios/ScenarioParts.BLP",
+      "atlas": "ScenarioTrackerToast",
+      "rect": {
+        "x": 1,
+        "y": 177,
+        "w": 243,
+        "h": 77
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "scenariotrackertoast-finalfiligree",
+    "file": "assets/sprites/fx/scenariotrackertoast-finalfiligree.png",
+    "w": 235,
+    "h": 69,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1061073,
+      "path": "Interface/Scenarios/ScenarioParts.BLP",
+      "atlas": "ScenarioTrackerToast-FinalFiligree",
+      "rect": {
+        "x": 246,
+        "y": 177,
+        "w": 235,
+        "h": 69
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "toast-frame",
+    "file": "assets/sprites/fx/toast-frame.png",
+    "w": 311,
+    "h": 78,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1061073,
+      "path": "Interface/Scenarios/ScenarioParts.BLP",
+      "atlas": "Toast-Frame",
+      "rect": {
+        "x": 1,
+        "y": 97,
+        "w": 311,
+        "h": 78
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "toast-flash",
+    "file": "assets/sprites/fx/toast-flash.png",
+    "w": 327,
+    "h": 94,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1061073,
+      "path": "Interface/Scenarios/ScenarioParts.BLP",
+      "atlas": "Toast-Flash",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 327,
+        "h": 94
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "toast-iconbg",
+    "file": "assets/sprites/fx/toast-iconbg.png",
+    "w": 47,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1061073,
+      "path": "Interface/Scenarios/ScenarioParts.BLP",
+      "atlas": "Toast-IconBG",
+      "rect": {
+        "x": 330,
+        "y": 1,
+        "w": 47,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "majorfaction-celebration-toastbg",
+    "file": "assets/sprites/fx/majorfaction-celebration-toastbg.png",
+    "w": 275,
+    "h": 77,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4742693,
+      "path": "fileDataID 4742693",
+      "atlas": "majorfaction-celebration-toastbg",
+      "rect": {
+        "x": 238,
+        "y": 113,
+        "w": 275,
+        "h": 77
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "majorfaction-celebration-bottomglowline",
+    "file": "assets/sprites/fx/majorfaction-celebration-bottomglowline.png",
+    "w": 266,
+    "h": 19,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4742693,
+      "path": "fileDataID 4742693",
+      "atlas": "majorfaction-celebration-bottomglowline",
+      "rect": {
+        "x": 515,
+        "y": 140,
+        "w": 266,
+        "h": 19
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "loottoast-bg-questrewardupgrade",
+    "file": "assets/sprites/fx/loottoast-bg-questrewardupgrade.png",
+    "w": 276,
+    "h": 96,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1005293,
+      "path": "Interface/LootFrame/LootToastAtlas.BLP",
+      "atlas": "loottoast-bg-questrewardupgrade",
+      "rect": {
+        "x": 1,
+        "y": 318,
+        "w": 276,
+        "h": 96
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "loottoast-glow",
+    "file": "assets/sprites/fx/loottoast-glow.png",
+    "w": 285,
+    "h": 105,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1005293,
+      "path": "Interface/LootFrame/LootToastAtlas.BLP",
+      "atlas": "loottoast-glow",
+      "rect": {
+        "x": 284,
+        "y": 1,
+        "w": 285,
+        "h": 105
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "loottoast-sheen",
+    "file": "assets/sprites/fx/loottoast-sheen.png",
+    "w": 171,
+    "h": 75,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1005293,
+      "path": "Interface/LootFrame/LootToastAtlas.BLP",
+      "atlas": "loottoast-sheen",
+      "rect": {
+        "x": 839,
+        "y": 118,
+        "w": 171,
+        "h": 75
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/loottoast-sheen-alpha.png"
+  },
+  {
+    "name": "legendarytoast-background",
+    "file": "assets/sprites/fx/legendarytoast-background.png",
+    "w": 302,
+    "h": 119,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1372870,
+      "path": "fileDataID 1372870",
+      "atlas": "LegendaryToast-background",
+      "rect": {
+        "x": 203,
+        "y": 1,
+        "w": 302,
+        "h": 119
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "legendarytoast-orangestarglow",
+    "file": "assets/sprites/fx/legendarytoast-orangestarglow.png",
+    "w": 200,
+    "h": 202,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1372870,
+      "path": "fileDataID 1372870",
+      "atlas": "LegendaryToast-OrangeStarglow",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 200,
+        "h": 202
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "legendarytoast-particles1",
+    "file": "assets/sprites/fx/legendarytoast-particles1.png",
+    "w": 124,
+    "h": 170,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1372870,
+      "path": "fileDataID 1372870",
+      "atlas": "LegendaryToast-particles1",
+      "rect": {
+        "x": 203,
+        "y": 122,
+        "w": 124,
+        "h": 170
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Ember/spark particle cluster."
+  },
+  {
+    "name": "legendarytoast-particles2",
+    "file": "assets/sprites/fx/legendarytoast-particles2.png",
+    "w": 78,
+    "h": 147,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1372870,
+      "path": "fileDataID 1372870",
+      "atlas": "LegendaryToast-particles2",
+      "rect": {
+        "x": 329,
+        "y": 122,
+        "w": 78,
+        "h": 147
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "legendarytoast-particles3",
+    "file": "assets/sprites/fx/legendarytoast-particles3.png",
+    "w": 84,
+    "h": 163,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 1372870,
+      "path": "fileDataID 1372870",
+      "atlas": "LegendaryToast-particles3",
+      "rect": {
+        "x": 203,
+        "y": 294,
+        "w": 84,
+        "h": 163
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "activities-complete-diamond-sparkles",
+    "file": "assets/sprites/fx/activities-complete-diamond-sparkles.png",
+    "w": 490,
+    "h": 140,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4499236,
+      "path": "fileDataID 4499236",
+      "atlas": "activities-complete-diamond-sparkles",
+      "rect": {
+        "x": 1183,
+        "y": 174,
+        "w": 490,
+        "h": 140
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Sparkle burst."
+  },
+  {
+    "name": "questtracker-objfx-barglow",
+    "file": "assets/sprites/fx/questtracker-objfx-barglow.png",
+    "w": 374,
+    "h": 56,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5320674,
+      "path": "Interface/Questframe/QuestTracker2x.BLP",
+      "atlas": "ui-questtracker-objfx-barglow-2x",
+      "rect": {
+        "x": 561,
+        "y": 1,
+        "w": 374,
+        "h": 56
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "questtracker-objfx-lineglow",
+    "file": "assets/sprites/fx/questtracker-objfx-lineglow.png",
+    "w": 742,
+    "h": 12,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5320674,
+      "path": "Interface/Questframe/QuestTracker2x.BLP",
+      "atlas": "ui-questtracker-objfx_lineglow-2x",
+      "rect": {
+        "x": 1,
+        "y": 385,
+        "w": 742,
+        "h": 12
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "questtracker-objfx-shine",
+    "file": "assets/sprites/fx/questtracker-objfx-shine.png",
+    "w": 308,
+    "h": 46,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5320674,
+      "path": "Interface/Questframe/QuestTracker2x.BLP",
+      "atlas": "ui-questtracker-objfx-shine-2x",
+      "rect": {
+        "x": 561,
+        "y": 59,
+        "w": 308,
+        "h": 46
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "achievement-alert-background",
+    "file": "assets/sprites/fx/achievement-alert-background.png",
+    "w": 310,
+    "h": 101,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4035524,
+      "path": "Interface/AchievementFrame/AchievementToast.BLP",
+      "atlas": "ui-achievement-alert-background",
+      "rect": {
+        "x": 640,
+        "y": 174,
+        "w": 310,
+        "h": 101
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "achievement-alert-glow-glow",
+    "file": "assets/sprites/fx/achievement-alert-glow-glow.png",
+    "w": 400,
+    "h": 171,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4035524,
+      "path": "Interface/AchievementFrame/AchievementToast.BLP",
+      "atlas": "ui-achievement-alert-glow-glow",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 400,
+        "h": 171
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/achievement-alert-glow-glow-alpha.png"
+  },
+  {
+    "name": "achievement-alert-glow-shine",
+    "file": "assets/sprites/fx/achievement-alert-glow-shine.png",
+    "w": 67,
+    "h": 85,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4035524,
+      "path": "Interface/AchievementFrame/AchievementToast.BLP",
+      "atlas": "ui-achievement-alert-glow-shine",
+      "rect": {
+        "x": 1,
+        "y": 866,
+        "w": 67,
+        "h": 85
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/achievement-alert-glow-shine-alpha.png"
+  },
+  {
+    "name": "achievement-iconframe",
+    "file": "assets/sprites/fx/achievement-iconframe.png",
+    "w": 74,
+    "h": 74,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4035524,
+      "path": "Interface/AchievementFrame/AchievementToast.BLP",
+      "atlas": "ui-achievement-iconframe",
+      "rect": {
+        "x": 110,
+        "y": 518,
+        "w": 74,
+        "h": 74
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "achievement-bling",
+    "file": "assets/sprites/fx/achievement-bling.png",
+    "w": 107,
+    "h": 107,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4035524,
+      "path": "Interface/AchievementFrame/AchievementToast.BLP",
+      "atlas": "ui-achievement-bling",
+      "rect": {
+        "x": 1,
+        "y": 464,
+        "w": 107,
+        "h": 107
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-achievement-alert-background",
+    "file": "assets/sprites/fx/classic-achievement-alert-background.png",
+    "w": 310,
+    "h": 88,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 130650,
+      "path": "Interface/ACHIEVEMENTFRAME/UI-Achievement-Alert-Background.blp",
+      "rect": {
+        "x": 0,
+        "y": 1,
+        "w": 310,
+        "h": 88
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-achievement-alert-glow",
+    "file": "assets/sprites/fx/classic-achievement-alert-glow.png",
+    "w": 512,
+    "h": 256,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 235399,
+      "path": "Interface/ACHIEVEMENTFRAME/UI-Achievement-Alert-Glow.blp"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/classic-achievement-alert-glow-alpha.png"
+  },
+  {
+    "name": "actionbar-proc-loop-flipbook",
+    "file": "assets/sprites/fx/actionbar-proc-loop-flipbook.png",
+    "w": 505,
+    "h": 606,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4624242,
+      "path": "Interface/HUD/UIActionBarFXx2.BLP",
+      "atlas": "ui-hud-actionbar-proc-loop-flipbook-2x",
+      "rect": {
+        "x": 1278,
+        "y": 1,
+        "w": 505,
+        "h": 606
+      }
+    },
+    "kind": "strip",
+    "scale": 2,
+    "frames": {
+      "count": 30,
+      "columns": 5,
+      "rows": 6,
+      "w": 101,
+      "h": 101,
+      "duration": 1.0
+    },
+    "notes": "Proc glow loop (FlipBook 6 rows x 5 columns, 30 frames, 1 s, per ActionButtonSpellAlerts.xml). Frame box is larger than the button: centre it."
+  },
+  {
+    "name": "actionbar-proc-start-flipbook",
+    "file": "assets/sprites/fx/actionbar-proc-start-flipbook.png",
+    "w": 1275,
+    "h": 1530,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4624242,
+      "path": "Interface/HUD/UIActionBarFXx2.BLP",
+      "atlas": "ui-hud-actionbar-proc-start-flipbook-2x",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 1275,
+        "h": 1530
+      }
+    },
+    "kind": "strip",
+    "scale": 2,
+    "frames": {
+      "count": 30,
+      "columns": 5,
+      "rows": 6,
+      "w": 255,
+      "h": 255,
+      "duration": 0.7
+    },
+    "notes": "Proc glow burst before the loop (30 frames, 0.7 s)."
+  },
+  {
+    "name": "actionbar-casting-complete-glow",
+    "file": "assets/sprites/fx/actionbar-casting-complete-glow.png",
+    "w": 186,
+    "h": 186,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4624242,
+      "path": "Interface/HUD/UIActionBarFXx2.BLP",
+      "atlas": "ui-hud-actionbar-casting-complete-glow-2x",
+      "rect": {
+        "x": 1,
+        "y": 1533,
+        "w": 186,
+        "h": 186
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "actionbar-casting-innerglow",
+    "file": "assets/sprites/fx/actionbar-casting-innerglow.png",
+    "w": 86,
+    "h": 86,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4624242,
+      "path": "Interface/HUD/UIActionBarFXx2.BLP",
+      "atlas": "ui-hud-actionbar-casting-innerglow-2x",
+      "rect": {
+        "x": 189,
+        "y": 1919,
+        "w": 86,
+        "h": 86
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "actionbar-channel-complete-glow",
+    "file": "assets/sprites/fx/actionbar-channel-complete-glow.png",
+    "w": 186,
+    "h": 186,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 4624242,
+      "path": "Interface/HUD/UIActionBarFXx2.BLP",
+      "atlas": "ui-hud-actionbar-channel-complete-glow-2x",
+      "rect": {
+        "x": 1,
+        "y": 1721,
+        "w": 186,
+        "h": 186
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "classic-icon-alert-spark",
+    "file": "assets/sprites/fx/classic-icon-alert-spark.png",
+    "w": 78,
+    "h": 68,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 457293,
+      "path": "Interface/SpellActivationOverlay/IconAlert.blp",
+      "rect": {
+        "x": 1,
+        "y": 1,
+        "w": 78,
+        "h": 68
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "SpellActivationOverlay/IconAlert, Spark texcoords 0.0078-0.6172 x 0.0039-0.2695."
+  },
+  {
+    "name": "classic-icon-alert-glow",
+    "file": "assets/sprites/fx/classic-icon-alert-glow.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 457293,
+      "path": "Interface/SpellActivationOverlay/IconAlert.blp",
+      "rect": {
+        "x": 1,
+        "y": 71,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "SpellActivationOverlay/IconAlert, Inner/OuterGlow texcoords 0.0078-0.5078 x 0.2773-0.5273."
+  },
+  {
+    "name": "classic-icon-alert-ants",
+    "file": "assets/sprites/fx/classic-icon-alert-ants.png",
+    "w": 256,
+    "h": 256,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 457294,
+      "path": "Interface/SpellActivationOverlay/IconAlertAnts.blp"
+    },
+    "kind": "strip",
+    "scale": 1,
+    "frames": {
+      "count": 22,
+      "columns": 5,
+      "rows": 5,
+      "w": 48,
+      "h": 48,
+      "sheet": "256x256"
+    },
+    "notes": "Marching-ants border: AnimateTexCoords(256,256,48,48,22); frames left-to-right, top-to-bottom, 5 per row."
+  },
+  {
+    "name": "cooldown-star4",
+    "file": "assets/sprites/fx/cooldown-star4.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 131010,
+      "path": "Interface/Cooldown/star4.blp"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/cooldown-star4-alpha.png",
+    "notes": "Cooldown finish flash."
+  },
+  {
+    "name": "cooldown-edge",
+    "file": "assets/sprites/fx/cooldown-edge.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 131008,
+      "path": "Interface/Cooldown/edge.blp"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "notes": "Bright edge that sweeps with the cooldown spiral."
+  },
+  {
+    "name": "cooldown-edge-loc",
+    "file": "assets/sprites/fx/cooldown-edge-loc.png",
+    "w": 16,
+    "h": 16,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 666943,
+      "path": "Interface/Cooldown/edge-LoC.blp"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "cooldown-ping4",
+    "file": "assets/sprites/fx/cooldown-ping4.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 131009,
+      "path": "Interface/Cooldown/ping4.blp"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/cooldown-ping4-alpha.png"
+  },
+  {
+    "name": "cooldown-starburst",
+    "file": "assets/sprites/fx/cooldown-starburst.png",
+    "w": 128,
+    "h": 128,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 131011,
+      "path": "Interface/Cooldown/starburst.blp"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/cooldown-starburst-alpha.png"
+  },
+  {
+    "name": "classic-actionbutton-border",
+    "file": "assets/sprites/fx/classic-actionbutton-border.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 130739,
+      "path": "Interface/BUTTONS/UI-ActionButton-Border.blp"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/classic-actionbutton-border-alpha.png",
+    "notes": "Glow border around an action button (classic)."
+  },
+  {
+    "name": "classic-checkbutton-glow",
+    "file": "assets/sprites/fx/classic-checkbutton-glow.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 130723,
+      "path": "Interface/BUTTONS/CheckButtonGlow.blp"
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-panel-button-glow",
+    "file": "assets/sprites/fx/classic-panel-button-glow.png",
+    "w": 128,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 235424,
+      "path": "Interface/BUTTONS/UI-Panel-Button-Glow.blp"
+    },
+    "kind": "sprite",
+    "scale": 1,
+    "blend": "add",
+    "alphaFile": "assets/sprites/fx/classic-panel-button-glow-alpha.png"
+  },
+  {
+    "name": "raid-marker-skull",
+    "file": "assets/sprites/fx/raid-marker-skull.png",
+    "w": 52,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5524932,
+      "path": "fileDataID 5524932",
+      "atlas": "gm-raidmarker1-2x",
+      "rect": {
+        "x": 709,
+        "y": 1973,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "raid-marker-cross",
+    "file": "assets/sprites/fx/raid-marker-cross.png",
+    "w": 52,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5524932,
+      "path": "fileDataID 5524932",
+      "atlas": "gm-raidmarker2-2x",
+      "rect": {
+        "x": 1969,
+        "y": 1,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "raid-marker-square",
+    "file": "assets/sprites/fx/raid-marker-square.png",
+    "w": 52,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5524932,
+      "path": "fileDataID 5524932",
+      "atlas": "gm-raidmarker3-2x",
+      "rect": {
+        "x": 1969,
+        "y": 83,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "raid-marker-moon",
+    "file": "assets/sprites/fx/raid-marker-moon.png",
+    "w": 52,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5524932,
+      "path": "fileDataID 5524932",
+      "atlas": "gm-raidmarker4-2x",
+      "rect": {
+        "x": 1969,
+        "y": 165,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "raid-marker-triangle",
+    "file": "assets/sprites/fx/raid-marker-triangle.png",
+    "w": 52,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5524932,
+      "path": "fileDataID 5524932",
+      "atlas": "gm-raidmarker5-2x",
+      "rect": {
+        "x": 1641,
+        "y": 247,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "raid-marker-diamond",
+    "file": "assets/sprites/fx/raid-marker-diamond.png",
+    "w": 52,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5524932,
+      "path": "fileDataID 5524932",
+      "atlas": "gm-raidmarker6-2x",
+      "rect": {
+        "x": 1695,
+        "y": 247,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "raid-marker-circle",
+    "file": "assets/sprites/fx/raid-marker-circle.png",
+    "w": 52,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5524932,
+      "path": "fileDataID 5524932",
+      "atlas": "gm-raidmarker7-2x",
+      "rect": {
+        "x": 1749,
+        "y": 247,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "raid-marker-star",
+    "file": "assets/sprites/fx/raid-marker-star.png",
+    "w": 52,
+    "h": 52,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 5524932,
+      "path": "fileDataID 5524932",
+      "atlas": "gm-raidmarker8-2x",
+      "rect": {
+        "x": 1803,
+        "y": 247,
+        "w": 52,
+        "h": 52
+      }
+    },
+    "kind": "sprite",
+    "scale": 2
+  },
+  {
+    "name": "classic-raid-marker-star",
+    "file": "assets/sprites/fx/classic-raid-marker-star.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137009,
+      "path": "Interface/TARGETINGFRAME/UI-RaidTargetingIcons.blp",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-raid-marker-circle",
+    "file": "assets/sprites/fx/classic-raid-marker-circle.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137009,
+      "path": "Interface/TARGETINGFRAME/UI-RaidTargetingIcons.blp",
+      "rect": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-raid-marker-diamond",
+    "file": "assets/sprites/fx/classic-raid-marker-diamond.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137009,
+      "path": "Interface/TARGETINGFRAME/UI-RaidTargetingIcons.blp",
+      "rect": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-raid-marker-triangle",
+    "file": "assets/sprites/fx/classic-raid-marker-triangle.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137009,
+      "path": "Interface/TARGETINGFRAME/UI-RaidTargetingIcons.blp",
+      "rect": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-raid-marker-moon",
+    "file": "assets/sprites/fx/classic-raid-marker-moon.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137009,
+      "path": "Interface/TARGETINGFRAME/UI-RaidTargetingIcons.blp",
+      "rect": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-raid-marker-square",
+    "file": "assets/sprites/fx/classic-raid-marker-square.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137009,
+      "path": "Interface/TARGETINGFRAME/UI-RaidTargetingIcons.blp",
+      "rect": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-raid-marker-cross",
+    "file": "assets/sprites/fx/classic-raid-marker-cross.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137009,
+      "path": "Interface/TARGETINGFRAME/UI-RaidTargetingIcons.blp",
+      "rect": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-raid-marker-skull",
+    "file": "assets/sprites/fx/classic-raid-marker-skull.png",
+    "w": 64,
+    "h": 64,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137009,
+      "path": "Interface/TARGETINGFRAME/UI-RaidTargetingIcons.blp",
+      "rect": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "classic-targeting-skull",
+    "file": "assets/sprites/fx/classic-targeting-skull.png",
+    "w": 21,
+    "h": 30,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 137025,
+      "path": "Interface/TARGETINGFRAME/UI-TargetingFrame-Skull.blp",
+      "rect": {
+        "x": 5,
+        "y": 1,
+        "w": 21,
+        "h": 30
+      }
+    },
+    "kind": "sprite",
+    "scale": 1
+  },
+  {
+    "name": "clouds",
+    "file": "assets/sprites/fx/clouds.png",
+    "w": 1024,
+    "h": 1024,
+    "source": {
+      "site": "wago.tools",
+      "fileDataID": 131944,
+      "path": "Interface/GLUES/MODELS/UI_Human/MM_CLOUDS_03.BLP"
+    },
+    "kind": "surface",
+    "scale": 1,
+    "notes": "Glues/Models/UI_Human/MM_CLOUDS_03: soft cream login-screen clouds with alpha. Repeats horizontally (repeat-x) without a visible seam; not seamless vertically."
+  }
+]
