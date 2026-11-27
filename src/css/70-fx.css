@@ -14,7 +14,7 @@
 .messages-timeline-scroll::before{
   top:calc(22vh - 128px);width:256px;height:256px;margin:0 auto -256px;
   /* the scroller is an isolated group, so a blend mode adds onto nothing: the burst's brightness becomes its alpha */
-  background:#fff1c4;mask:%fit(vfx/starburst) luminance;
+  background:#fff1c4;mask:%fit(vfx/starburst) luminance,%fit(vfx/starburst) luminance;
   transition:filter .15s .3s,scale .6s ease-out .3s,opacity .8s .7s
 }
 .messages-timeline-scroll>div::before{
@@ -27,8 +27,10 @@
   &::before,&>div::before{opacity:1;filter:opacity(0);transition:none}
   &::before{scale:.3}
 }
-/* 4. A failed turn: the alert and the sidebar's Failed/Limited word cancel the release. Both fade-ins wait 0.3 s,
-   so a failure that lands with or just after the end of the turn snaps them to the hidden end state unseen. */
+/* 4. A failed turn: the error alert (and the sidebar's Failed/Limited word) cancel the release. Staged for real
+   (kill -9 of the agent): the alert arrived in the same frame the working row left, the Failed word 150 ms later and
+   gone again 100 ms after; the text never showed. Both fade-ins wait 0.3 s for margin. The alert clears with the
+   next turn, so a later good turn still gets its banner (seen). */
 :root:has([data-slot=alert][data-variant=error],[data-sidebar-row][aria-current=page]:is([aria-label*=", Failed"],[aria-label*=", Limited"])){
   & .messages-timeline-scroll::before,& .messages-timeline-scroll>div::before{transition:none}
   /* 2. Low health: the 1.12 texture stretched past the window so only its edge glow shows, added to what is
