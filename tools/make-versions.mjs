@@ -26,7 +26,7 @@ for (const name of names) {
   const wall = { ...art.wallpaper, ...cfg.wallpaper, ...v.wallpaper, file: v.file };
   fs.writeFileSync(path.join(src, "art.json"), JSON.stringify({ ...art, wallpaper: wall }, null, 1));
   const meta = read(path.join(src, "theme.json"));
-  fs.writeFileSync(path.join(src, "theme.json"), JSON.stringify({ ...meta, name: v.name }, null, 1));
+  fs.writeFileSync(path.join(src, "theme.json"), JSON.stringify({ ...meta, id: v.id, name: v.name }, null, 1));
   execFileSync("node", [P("tools/build.mjs"), "--src", src, "--out", out, "--id", id, "--quiet"], { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] });
   for (const ext of ["json", "webp"]) fs.copyFileSync(path.join(out, `${id}.${ext}`), P("theme", `${id}.${ext}`));
   console.log(`${name}: theme/${id}.json and .webp, ${(fs.statSync(P("theme", `${id}.webp`)).size / 1048576).toFixed(2)} MB`);

@@ -1,10 +1,31 @@
 {
- "_about": "Extra theme versions with another wallpaper (tools/make-versions.mjs): Blizzard's official WoW Classic launch press stills, 3840x2160, at the static theme's 3200x1800. 'wallpaper' overrides src/art.json's treatment: the stills are brighter and more saturated than Hallowfall.",
- "wallpaper": {"multiply": 0.6, "saturate": 0.85, "vignette": 0.5, "vignetteInner": 0.35},
+ "_about": "Extra theme versions with another wallpaper (tools/make-versions.mjs): Blizzard's official WoW Classic launch press stills, 3840x2160, at the static theme's 3200x1800. 'wallpaper' overrides src/art.json's treatment: the stills are brighter and more saturated than Hallowfall. Each keeps the id T3 gave it from its name, and all share the main theme's collection, so the newest T3 shows them on one card.",
+ "wallpaper": {
+  "multiply": 0.6,
+  "saturate": 0.85,
+  "vignette": 0.5,
+  "vignetteInner": 0.35
+ },
  "versions": {
-  "thousand-needles": {"name": "Azeroth: Thousand Needles", "file": "assets/wallpaper/vanilla/thousand-needles-3840.jpg"},
-  "westfall": {"name": "Azeroth: Westfall", "file": "assets/wallpaper/vanilla/westfall-3840.jpg"},
-  "andorhal": {"name": "Azeroth: Andorhal", "file": "assets/wallpaper/vanilla/andorhal-3840.jpg"},
-  "cthun": {"name": "Azeroth: C'Thun", "file": "assets/wallpaper/vanilla/cthun-3840.jpg"}
+  "thousand-needles": {
+   "id": "azeroth-thousand-needles",
+   "name": "Azeroth: Thousand Needles",
+   "file": "assets/wallpaper/vanilla/thousand-needles-3840.jpg"
+  },
+  "westfall": {
+   "id": "azeroth-westfall",
+   "name": "Azeroth: Westfall",
+   "file": "assets/wallpaper/vanilla/westfall-3840.jpg"
+  },
+  "andorhal": {
+   "id": "azeroth-andorhal",
+   "name": "Azeroth: Andorhal",
+   "file": "assets/wallpaper/vanilla/andorhal-3840.jpg"
+  },
+  "cthun": {
+   "id": "azeroth-c-thun",
+   "name": "Azeroth: C'Thun",
+   "file": "assets/wallpaper/vanilla/cthun-3840.jpg"
+  }
  }
 }

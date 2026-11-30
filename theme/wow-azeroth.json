@@ -1,9 +1,14 @@
 {
  "version": 1,
- "name": "Azeroth",
+ "id": "azeroth",
+ "name": "Azeroth: Hallowfall",
  "appearance": "dark",
  "canvas": "#12100e",
  "accent": "#620201",
+ "collection": {
+  "id": "wow-azeroth",
+  "label": "Azeroth"
+ },
  "colors": {
   "canvas": "#12100e",
   "chrome": "#0b0a09",

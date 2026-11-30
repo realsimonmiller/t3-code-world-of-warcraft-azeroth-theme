@@ -1,6 +1,11 @@
 {
-  "name": "Azeroth",
-  "appearance": "dark",
-  "canvas": "#12100e",
-  "accent": "#620201"
+ "id": "azeroth",
+ "name": "Azeroth: Hallowfall",
+ "appearance": "dark",
+ "canvas": "#12100e",
+ "accent": "#620201",
+ "collection": {
+  "id": "wow-azeroth",
+  "label": "Azeroth"
+ }
 }

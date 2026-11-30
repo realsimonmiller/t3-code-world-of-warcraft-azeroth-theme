@@ -91,5 +91,11 @@ ordinary build of `src/` at the same 3200×1800 with only the wallpaper and the 
 `tools/make-versions.mjs` from `src/versions.json`, whose treatment (darken 0.6, saturate 0.85, vignette 0.5) overrides
 `src/art.json`'s: the stills are brighter and more saturated than Hallowfall.
 
+All five theme files (the main one is "Azeroth: Hallowfall") carry a fixed `id` and `"collection": {"id": "wow-azeroth",
+"label": "Azeroth"}`. The T3 nightly of 30 November shows themes that share a collection on one card, named by what
+differs ("Hallowfall", "Westfall", ...), as it does Catppuccin. That works only for themes added under Add theme (JSON
+only, so without the picture); a theme published with its picture (`t3 theme set`, the only way a picture gets in)
+loses the collection on the way, so for now the five still show as five cards.
+
 These versions were animated for a while (a 5 s video clip per still, as an animated WebP). Simon didn't like them, so
 they are stills again; the clips and `tools/make-animated.mjs` are in git history (commit 2fe220b).
