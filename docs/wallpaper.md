@@ -81,3 +81,21 @@ Honourable mention: `pandaria-jade-forest-temple` frames the gaps well (temple l
 
 The Hallowfall original is 19 MB. It is above T3's 16 MB image limit, so the theme must use a downscaled and
 darkened derivative of it, not the original file.
+
+## Animated vanilla versions
+
+Four extra theme versions use a looping 5 s clip instead of the Hallowfall still: `theme/wow-azeroth-thousand-needles`,
+`-westfall`, `-andorhal` and `-cthun` (`.json` with its `.webp`). The clips (`assets/wallpaper/animated/*.mp4`, 1280×720)
+were made by Seedance 2.0 Fast, image to video, from Blizzard's official WoW Classic launch press screenshots, with the
+same still as first and last frame so they loop; the camera is locked and only weather, foliage and idle motion move.
+
+T3 gives a theme one image and CSS that loads only `data:` URIs, so a video can't play. The image may be an animated
+WebP, and the browser animates it wherever the CSS uses it; the atlas is that image. `tools/make-animated.mjs` builds
+the theme with the clip's first frame as a 1280×720 wallpaper, then writes the animated WebP itself: frame 1 is the
+whole atlas at the usual quality, frames 2 to 60 only the wallpaper's rectangle (lossy, quality 72, painted over, no
+blending), so the sprites are stored once and each file is 1.3 to 2.9 MB. 12 fps; the clip's last frame, a repeat of the
+first, is left out. Each frame gets the build's wallpaper treatment, set per clip in `src/animated.json`
+(darken 0.6, saturate 0.85, vignette 0.5: the stills are brighter and more saturated than Hallowfall).
+
+Limits: 720p is softer than the 4K still on a large screen, and an animated image can't be paused from CSS, so the
+reduced-motion setting does not stop it.
