@@ -7,8 +7,9 @@
    ever covered, moved, padded or transformed (the browser is a native view); only the tab bar is
    padded. Opaque content (the code inset) stops short of the rails instead. */
 [data-workspace-area=panel]{
-  /* the title bar is centred on T3's window buttons, which stand untouched in the top bar: --pt from the panel's top */
-  --pt:max(0px,calc(var(--workspace-controls-top,0px) + var(--workspace-topbar-height,52px)/2 - 13px));
+  /* the title bar sits on T3's window buttons (5 px under their centre line reads as centred in the desktop app), which
+     stand untouched in the top bar: --pt from the panel's top */
+  --pt:max(0px,calc(var(--workspace-controls-top,0px) + var(--workspace-topbar-height,52px)/2 - 8px));
   border:0!important;isolation:isolate;background:linear-gradient(#0e0d0b,#0e0d0b) 0 var(--pt)/100% 100% no-repeat!important;
   --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
   &::before,&::after{content:"";position:absolute;pointer-events:none;z-index:-1}
