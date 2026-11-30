@@ -74,6 +74,8 @@ button{
   &:hover svg,&[data-pressed] svg{color:#fff}
   &[class~=border-transparent]{background:none!important}
 }
+/* desktop app: art on a window drag area must not inherit the drag (it would lie over T3's clickable holes) */
+.drag-region::before,.drag-region::after{-webkit-app-region:initial}
 :is(button,a,[role=button],[role=switch],[role=tab]):focus-visible{outline:1px solid var(--g)!important;outline-offset:1px}
 svg.lucide{stroke-width:2.3px}
 

@@ -22,7 +22,10 @@
    along the top, the stone band behind the breadcrumb row under it. The tabs stand on the row's bottom edge */
 [data-right-panel-tabbar]{
   position:relative;
-  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:0;height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
+  /* the desktop app makes this row a window drag area, and a pseudo-element inherits that and lies after T3's clickable
+     hole for the window buttons: the title bar would swallow their top half, the band the breadcrumb row's buttons.
+     T3 resets the row's children to initial; the art gets the same */
+  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;-webkit-app-region:initial;left:0;right:0;top:0;height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
   &::before{left:8px;right:9px;top:calc(100% - 2px);height:42px;background:%tile(panels/band)}
 }
 /* window buttons: where T3 puts them, untouched; the panel toggle becomes the close button */
