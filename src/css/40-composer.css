@@ -23,7 +23,7 @@
 
 /* the chat edit box (ChatFrameEditBox), "Say:" header in the say colour, ChatFontNormal */
 [data-chat-composer-body]{
-  --cf:14px/22px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  --cf:14px/22px var(--fc);
   border:12px solid #0000!important;border-width:12px 16px!important;border-image:%9(vcontrols/chat-input 1 fill repeat)!important;background:#000c padding-box!important;
   padding:0 0 0 34px!important;margin-bottom:10px;
   &>div:last-child::before{content:"Say:";position:absolute;left:-34px;top:0;color:#fff;font:var(--cf)}
@@ -95,28 +95,30 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
    the middle of its line (a 9 px line in the 13 px bar): the font sits low in its line, and the game lifts the cast
    name too (CastingBarText, 16 px high, starts 5 px above the bar). The bar shows what the game's does, the name of
    the spell being cast: a new one from the list below with every cast, held through the green flash at the end.
-   The fill is a strip of the bar's texture as wide as --cw, so the name keeps the whole bar to stand centred in */
+   The fill is a strip of the bar's texture as wide as --cw, so the name keeps the whole bar to stand centred in. It lies
+   over the border, in the border's window (186 x 9 from 5 px in): under it, the window's inner shade darkened its top
+   row and the bar ran on under the frame's bottom and left. A cast takes 7 s */
 @property --cw{syntax:"<length>";inherits:false;initial-value:97px}
 [data-chat-composer-body]::after{
   content:var(--sn,"");position:absolute;left:50%;bottom:calc(100% - 8px);margin-left:-128px;width:256px;height:64px;box-sizing:border-box;
   border:solid #0000;border-width:28px 31px 23px 30px;font:12px/9px var(--f);text-align:center;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;z-index:1;
-  background:%fit(vfx/castbar-flash) border-box,%fit(vhud/castbar-border) border-box,%fit(vhud/castbar-fill-success) padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:screen,normal;
+  background:%fit(vfx/castbar-flash) border-box,%img(vhud/castbar-fill-success) 5px 0/186px 9px no-repeat padding-box,%fit(vhud/castbar-border) border-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:screen,normal,normal,normal;
 }
-[data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 114px);bottom:calc(100% + 5px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mask:%at(vhud/castbar-spark) luminance;image-rendering:auto;z-index:2}
+[data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 109px);bottom:calc(100% + 5px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mask:%at(vhud/castbar-spark) luminance;image-rendering:auto;z-index:2}
 [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]{
-  &::after{opacity:1;--sn:"Shadow Bolt";background:%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill) 0 0/var(--cw) 100% no-repeat padding-box,linear-gradient(#0008,#0008) padding-box}
-  &::before{display:block;translate:97px}
+  &::after{opacity:1;--sn:"Shadow Bolt";background:%img(vhud/castbar-fill) 5px 0/calc(var(--cw)*186/195) 9px no-repeat padding-box,%fit(vhud/castbar-border) border-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:normal}
+  &::before{display:block;translate:93px}
 }
 @media (prefers-reduced-motion:no-preference){
   /* the game: flash in 5 frames, then the whole bar fades in 20 */
   [data-chat-composer-body]::after{transition:opacity .33s linear .1s,content 0s .5s allow-discrete}
   [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]{
-    &::after{transition:none;animation:cast 10s linear infinite,spell 500s step-end infinite}
-    &::before{animation:spark 10s linear infinite}
+    &::after{transition:none;animation:cast 7s linear infinite,spell 350s step-end infinite}
+    &::before{animation:spark 7s linear infinite}
   }
 }
 @keyframes cast{from{--cw:0px}to{--cw:195px}}
-@keyframes spark{from{translate:0}to{translate:195px}}
+@keyframes spark{from{translate:0}to{translate:186px}}
 /* fifty spells with a cast time in 1.12, one per cast, classes mixed */
 @keyframes spell{
   0%{--sn:"Shadow Bolt"}2%{--sn:"Fireball"}4%{--sn:"Greater Heal"}6%{--sn:"Hearthstone"}8%{--sn:"Frostbolt"}10%{--sn:"Lightning Bolt"}12%{--sn:"Pyroblast"}14%{--sn:"Healing Touch"}16%{--sn:"Aimed Shot"}18%{--sn:"Polymorph"}

@@ -13,7 +13,7 @@
   --sh:1px 1px 0 #000;    /* the game's text shadow */
   --f:Friz,Azeroth,Optima,Palatino,Georgia,serif;
   --fq:Morpheus,Cinzel,"Trajan Pro",var(--f);                                  /* quest titles, letters */
-  --fc:"Arial Narrow","Liberation Sans Narrow","Nimbus Sans Narrow","Roboto Condensed",Arial,sans-serif; /* chat */
+  --fc:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif; /* chat: as the edit box, never Nimbus Sans Narrow */
   --font-sans:var(--f);
   /* 1.12 frames, as border-image (the background is in the picture) */
   --tip:%9(base/tip fill);

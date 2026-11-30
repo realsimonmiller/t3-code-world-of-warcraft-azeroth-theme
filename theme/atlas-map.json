@@ -2,7 +2,7 @@
  "atlas": {
   "width": 3804,
   "height": 2232,
-  "bytes": 1231916,
+  "bytes": 1231544,
   "gutter": 16
  },
  "wallpaper": {
@@ -853,14 +853,6 @@
    "edge": null,
    "density": 1
   },
-  "vhud/castbar-fill-success": {
-   "x": 949,
-   "y": 2146,
-   "w": 64,
-   "h": 8,
-   "edge": null,
-   "density": 1
-  },
   "vhud/castbar-spark": {
    "x": 1443,
    "y": 2088,
@@ -902,7 +894,7 @@
    "density": 1
   },
   "vhud/xpbar-fill": {
-   "x": 1029,
+   "x": 949,
    "y": 2146,
    "w": 64,
    "h": 8,
@@ -1167,28 +1159,33 @@
    "bytes": 954,
    "chars": 1300
   },
-  "vhud/castbar-fill": {
+  "vhud/castbar-fill-success": {
    "var": "--uo",
+   "bytes": 130,
+   "chars": 204
+  },
+  "vhud/castbar-fill": {
+   "var": "--up",
    "bytes": 228,
    "chars": 332
   },
   "panels/tmid": {
-   "var": "--up",
+   "var": "--uq",
    "bytes": 1002,
    "chars": 1364
   },
   "panels/band": {
-   "var": "--uq",
+   "var": "--ur",
    "bytes": 556,
    "chars": 772
   },
   "ov/box": {
-   "var": "--ur",
+   "var": "--us",
    "bytes": 256,
    "chars": 372
   },
   "fx/rim": {
-   "var": "--us",
+   "var": "--ut",
    "bytes": 234,
    "chars": 340
   }

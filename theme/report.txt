@@ -3,10 +3,10 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8714  of   9000  (286 left)
+  00-base.css                                                 8674  of   9000  (326 left)
   20-sidebar.css                                             10362  of  10500  (138 left)
   30-chat.css                                                 7926  of   9000  (1074 left)
-  40-composer.css                                            10756  of  11500  (744 left)
+  40-composer.css                                            10749  of  11500  (751 left)
   50-panels.css                                               6645  of   8000  (1355 left)
   60-overlays.css                                             8701  of   9000  (299 left)
   70-fx.css                                                   2808  of   4000  (1192 left)
@@ -38,17 +38,18 @@ Data URIs
   --ul vcontrols/chat-input (272x32, webp lossless)           2214
   --um cmp/xp-cell (51x10, webp lossless)                      362
   --un cmp/rec-m (40x43, webp lossless)                       1306
-  --uo vhud/castbar-fill (64x8, webp lossless)                 338
-  --up panels/tmid (64x25, webp lossless)                     1370
-  --uq panels/band (128x42, webp q80)                          778
-  --ur ov/box (48x48, webp lossless)                           378
-  --us fx/rim (46x46, webp lossless)                           346
+  --uo vhud/castbar-fill-success (64x8, webp lossless)         210
+  --up vhud/castbar-fill (64x8, webp lossless)                 338
+  --uq panels/tmid (64x25, webp lossless)                     1370
+  --ur panels/band (128x42, webp q80)                          778
+  --us ov/box (48x48, webp lossless)                           378
+  --ut fx/rim (46x46, webp lossless)                           346
   inline assets/fonts/azeroth-ui.woff2                       10088
-  data URIs in total                                         34267  of  38000  (3733 left)
+  data URIs in total                                         34477  of  38000  (3523 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        90179  of 100000  (9821 left)
+  css                                                        90342  of 100000  (9658 left)
   budgets add up to 100000 (files 61000, data 38000, spare 1000)
   overruns taken from the spare: 0 of 1000
 
@@ -56,7 +57,7 @@ Atlas
 ------------------------------------------------------------------------------------------
   theme/wow-azeroth.webp   3804x2232 px, 1203 KB (1.17 MB), quality 96
   decoded in memory: 32.4 MB (RGBA)
-  sprites: 129 (47 on the rim for T7), gutter 16 px
+  sprites: 128 (47 on the rim for T7), gutter 16 px
   wallpaper: 3200x1800 at 105,0 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
 
 Warnings
