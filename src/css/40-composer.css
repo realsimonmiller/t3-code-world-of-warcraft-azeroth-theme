@@ -96,18 +96,19 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
    name too (CastingBarText, 16 px high, starts 5 px above the bar). The bar shows what the game's does, the name of
    the spell being cast: a new one from the list below with every cast, held through the green flash at the end.
    The fill is a strip of the bar's texture as wide as --cw, so the name keeps the whole bar to stand centred in. It lies
-   over the border, in the border's window (186 x 9 from 4 px in); the spark's core rides on its end, on its middle row: under it, the window's inner shade darkened its top
+   under the border and fills its whole window, 1 px under the frame all round (190 x 11 from 3 px in, 1 px up): the frame
+   cuts its outline and the window's inner shade bevels its edges, as in the game. The spark's core rides on its end: under it, the window's inner shade darkened its top
    row and the bar ran on under the frame's bottom and left. A cast takes 7 s */
 @property --cw{syntax:"<length>";inherits:false;initial-value:97px}
 [data-chat-composer-body]::after{
   content:var(--sn,"");position:absolute;left:50%;bottom:calc(100% - 8px);margin-left:-128px;width:256px;height:64px;box-sizing:border-box;
   border:solid #0000;border-width:28px 31px 23px 30px;font:12px/9px var(--f);text-align:center;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;z-index:1;
-  background:%fit(vfx/castbar-flash) border-box,%img(vhud/castbar-fill-success) 4px 0/186px 9px no-repeat padding-box,%fit(vhud/castbar-border) border-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:screen,normal,normal,normal;
+  background:%fit(vfx/castbar-flash) border-box,%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill-success) 3px -1px/190px 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:screen,normal,normal,normal;
 }
-[data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 110px);bottom:calc(100% + 7px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mask:%at(vhud/castbar-spark) luminance;image-rendering:auto;z-index:2}
+[data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 111px);bottom:calc(100% + 7px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mask:%at(vhud/castbar-spark) luminance;image-rendering:auto;z-index:2}
 [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]{
-  &::after{opacity:1;--sn:"Shadow Bolt";background:%img(vhud/castbar-fill) 4px 0/calc(var(--cw)*186/195) 9px no-repeat padding-box,%fit(vhud/castbar-border) border-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:normal}
-  &::before{display:block;translate:93px}
+  &::after{opacity:1;--sn:"Shadow Bolt";background:%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill) 3px -1px/calc(var(--cw)*190/195) 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:normal}
+  &::before{display:block;translate:95px}
 }
 @media (prefers-reduced-motion:no-preference){
   /* the game: flash in 5 frames, then the whole bar fades in 20 */
@@ -118,7 +119,7 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
   }
 }
 @keyframes cast{from{--cw:0px}to{--cw:195px}}
-@keyframes spark{from{translate:0}to{translate:186px}}
+@keyframes spark{from{translate:0}to{translate:190px}}
 /* fifty spells with a cast time in 1.12, one per cast, classes mixed */
 @keyframes spell{
   0%{--sn:"Shadow Bolt"}2%{--sn:"Fireball"}4%{--sn:"Greater Heal"}6%{--sn:"Hearthstone"}8%{--sn:"Frostbolt"}10%{--sn:"Lightning Bolt"}12%{--sn:"Pyroblast"}14%{--sn:"Healing Touch"}16%{--sn:"Aimed Shot"}18%{--sn:"Polymorph"}
