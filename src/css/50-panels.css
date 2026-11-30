@@ -8,7 +8,7 @@
    padded. Opaque content (the code inset) stops short of the rails instead. */
 [data-workspace-area=panel]{
   /* the title bar sits where T3 centres its window buttons (--pt from the panel's top), so they stand in it untouched */
-  --pt:max(0px,calc(var(--workspace-controls-top,0px) + var(--workspace-topbar-height,52px)/2 - 13px));
+  --pt:max(0px,calc(var(--workspace-controls-top,0px) + var(--pd,0px) + var(--workspace-topbar-height,52px)/2 - 13px));
   border:0!important;isolation:isolate;background:linear-gradient(#0e0d0b,#0e0d0b) 0 var(--pt)/100% 100% no-repeat!important;
   --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
   &::before,&::after{content:"";position:absolute;pointer-events:none;z-index:-1}
@@ -26,8 +26,12 @@
   &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:var(--pt);height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
   &::before{left:8px;right:9px;top:calc(50px + var(--pt));height:42px;background:%tile(panels/band)}
 }
-/* window buttons stay where T3 puts them (its clickable hole in the desktop app's drag area is there); the panel toggle
-   becomes the close button */
+/* window buttons stay where T3 puts them in the browser; the panel toggle becomes the close button. In the desktop app
+   they take clicks only some 20 px under the window's top edge, so there they, T3's clickable hole in the panel's drag
+   area and the panel's top all move down --pd */
+.wco{--pd:24px}
+[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:calc(var(--workspace-controls-top,0px) + var(--pd,0px))}
+span[aria-hidden][class~=w-28][class*=no-drag]{top:calc(var(--workspace-controls-top,0px) + var(--pd,0px))!important}
 /* no surface open: no breadcrumb row, so no stone band for it */
 [data-workspace-area=panel]:not(:has([data-surface-subheader])) [data-right-panel-tabbar]::before{display:none}
 
