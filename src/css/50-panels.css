@@ -7,25 +7,27 @@
    ever covered, moved, padded or transformed (the browser is a native view); only the tab bar is
    padded. Opaque content (the code inset) stops short of the rails instead. */
 [data-workspace-area=panel]{
-  border:0!important;isolation:isolate;background:#0e0d0b!important;
+  /* the title bar is centred on T3's window buttons, which stand untouched in the top bar: --pt from the panel's top */
+  --pt:max(0px,calc(var(--workspace-controls-top,0px) + var(--workspace-topbar-height,52px)/2 - 13px));
+  border:0!important;isolation:isolate;background:linear-gradient(#0e0d0b,#0e0d0b) 0 var(--pt)/100% 100% no-repeat!important;
   --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
   &::before,&::after{content:"";position:absolute;pointer-events:none;z-index:-1}
   /* rails from under the title bar to the foot */
-  &::before{inset:20px 0 0;background:%lft(panels/rail-l),%rgt(panels/rail-r)}
+  &::before{inset:calc(20px + var(--pt)) 0 0;background:%lft(panels/rail-l),%rgt(panels/rail-r)}
   /* the foot, over the rails' ends */
   &::after{inset:auto 0 0;height:14px;background:%h3(panels/foot)}
   & :is(.diff-render-surface,.file-preview-virtualizer){--code-background:#0000;background:linear-gradient(var(--nv),var(--nv)) 0 0/calc(100% - 9px) calc(100% - 14px) no-repeat}
   & aside{border-color:#0000!important;background:#0000!important}
 }
-/* the tab row keeps T3's own height, padding and alignment: in the desktop app T3's window buttons live in it (and its
-   clickable hole in the window's drag area), so nothing here moves them. The art only lies behind it: the title bar
-   along the top, the stone band behind the breadcrumb row under it. The tabs stand on the row's bottom edge */
+/* the tab row keeps T3's padding and alignment and nothing moves T3's window buttons or their clickable hole; it is only
+   taller, so the tabs, standing on its bottom edge, come under the title bar. The art lies behind it: the title bar
+   (centred on the buttons), the stone band behind the breadcrumb row under it */
 [data-right-panel-tabbar]{
-  position:relative;
+  position:relative;height:calc(52px + var(--pt))!important;min-height:calc(52px + var(--pt))!important;
   /* the desktop app makes this row a window drag area, and a pseudo-element inherits that and lies after T3's clickable
      hole for the window buttons: the title bar would swallow their top half, the band the breadcrumb row's buttons.
      T3 resets the row's children to initial; the art gets the same */
-  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;-webkit-app-region:initial;left:0;right:0;top:0;height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
+  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;-webkit-app-region:initial;left:0;right:0;top:var(--pt);height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
   &::before{left:8px;right:9px;top:calc(100% - 2px);height:42px;background:%tile(panels/band)}
 }
 /* window buttons: where T3 puts them, untouched; the panel toggle becomes the close button */
