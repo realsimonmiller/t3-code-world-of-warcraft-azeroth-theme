@@ -20,7 +20,7 @@
    drawn at four tenths as an icon */
 [data-environment-identification]{
   height:28px!important;padding:0 32px 3px 12px!important;border:0!important;background:%h3(sb/plate)!important;font:12px var(--f)!important;color:var(--g)!important;
-  &::after{content:"";position:absolute;right:6px;top:4px;%spr(sb/moon .4);image-rendering:auto}
+  &::after{content:"";position:absolute;right:4.5px;top:4px;%spr(sb/moon .4);image-rendering:auto}
 }
 
 [data-app-sidebar]{

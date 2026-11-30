@@ -1112,73 +1112,83 @@
    "bytes": 260,
    "chars": 376
   },
-  "sb/rrt": {
+  "vcontrols/scroll-up-disabled": {
    "var": "--ud",
+   "bytes": 228,
+   "chars": 332
+  },
+  "vcontrols/scroll-down-disabled": {
+   "var": "--ue",
+   "bytes": 208,
+   "chars": 308
+  },
+  "sb/rrt": {
+   "var": "--uf",
    "bytes": 442,
    "chars": 620
   },
   "sb/rr": {
-   "var": "--ue",
+   "var": "--ug",
    "bytes": 1532,
    "chars": 2072
   },
   "sb/rl": {
-   "var": "--uf",
+   "var": "--uh",
    "bytes": 552,
    "chars": 764
   },
   "chat/rim": {
-   "var": "--ug",
+   "var": "--ui",
    "bytes": 210,
    "chars": 308
   },
   "chat/fill": {
-   "var": "--uh",
+   "var": "--uj",
    "bytes": 2876,
    "chars": 3864
   },
   "chat/log": {
-   "var": "--ui",
+   "var": "--uk",
    "bytes": 250,
    "chars": 364
   },
   "vcontrols/chat-input": {
-   "var": "--uj",
+   "var": "--ul",
    "bytes": 1634,
    "chars": 2208
   },
   "cmp/xp-cell": {
-   "var": "--uk",
+   "var": "--um",
    "bytes": 244,
    "chars": 356
   },
   "cmp/rec-m": {
-   "var": "--ul",
+   "var": "--un",
    "bytes": 954,
    "chars": 1300
   },
   "vhud/castbar-fill": {
-   "var": "--um",
+   "var": "--uo",
    "bytes": 228,
    "chars": 332
   },
   "panels/tmid": {
-   "var": "--un",
+   "var": "--up",
    "bytes": 1002,
    "chars": 1364
   },
   "panels/band": {
-   "var": "--uo",
+   "var": "--uq",
    "bytes": 556,
    "chars": 772
   },
   "ov/box": {
-   "var": "--up",
+   "var": "--ur",
    "bytes": 256,
    "chars": 372
   },
   "fx/rim": {
-   "var": "--uq",
+   "var": "--us",
    "bytes": 234,
    "chars": 340
   }

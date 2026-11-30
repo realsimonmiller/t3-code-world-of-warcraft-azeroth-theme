@@ -3,8 +3,8 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8788  of   9000  (212 left)
-  20-sidebar.css                                             10357  of  10500  (143 left)
+  00-base.css                                                 8714  of   9000  (286 left)
+  20-sidebar.css                                             10359  of  10500  (141 left)
   30-chat.css                                                 7908  of   9000  (1092 left)
   40-composer.css                                            10756  of  11500  (744 left)
   50-panels.css                                               6524  of   8000  (1476 left)
@@ -27,26 +27,28 @@ Data URIs
   --ua base/div#r (12x16, webp lossless)                       318
   --ub vcontrols/horizontal-break (256x32, webp lossless)     1346
   --uc vcontrols/scroll-knob (16x16, webp lossless)            382
-  --ud sb/rrt (31x24, webp lossless)                           626
-  --ue sb/rr (31x206, webp lossless)                          2078
-  --uf sb/rl (11x206, webp lossless)                           770
-  --ug chat/rim (32x32, webp lossless)                         314
-  --uh chat/fill (128x128, webp q80)                          3870
-  --ui chat/log (48x93, webp lossless)                         370
-  --uj vcontrols/chat-input (272x32, webp lossless)           2214
-  --uk cmp/xp-cell (51x10, webp lossless)                      362
-  --ul cmp/rec-m (40x43, webp lossless)                       1306
-  --um vhud/castbar-fill (64x8, webp lossless)                 338
-  --un panels/tmid (64x25, webp lossless)                     1370
-  --uo panels/band (128x42, webp q80)                          778
-  --up ov/box (48x48, webp lossless)                           378
-  --uq fx/rim (46x46, webp lossless)                           346
+  --ud vcontrols/scroll-up-disabled (16x16, webp lossless)     338
+  --ue vcontrols/scroll-down-disabled (16x16, webp lossles     314
+  --uf sb/rrt (31x24, webp lossless)                           626
+  --ug sb/rr (31x206, webp lossless)                          2078
+  --uh sb/rl (11x206, webp lossless)                           770
+  --ui chat/rim (32x32, webp lossless)                         314
+  --uj chat/fill (128x128, webp q80)                          3870
+  --uk chat/log (48x93, webp lossless)                         370
+  --ul vcontrols/chat-input (272x32, webp lossless)           2214
+  --um cmp/xp-cell (51x10, webp lossless)                      362
+  --un cmp/rec-m (40x43, webp lossless)                       1306
+  --uo vhud/castbar-fill (64x8, webp lossless)                 338
+  --up panels/tmid (64x25, webp lossless)                     1370
+  --uq panels/band (128x42, webp q80)                          778
+  --ur ov/box (48x48, webp lossless)                           378
+  --us fx/rim (46x46, webp lossless)                           346
   inline assets/fonts/azeroth-ui.woff2                       10088
-  data URIs in total                                         33615  of  38000  (4385 left)
+  data URIs in total                                         34267  of  38000  (3733 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        89457  of 100000  (10543 left)
+  css                                                        90037  of 100000  (9963 left)
   budgets add up to 100000 (files 61000, data 38000, spare 1000)
   overruns taken from the spare: 0 of 1000
 
