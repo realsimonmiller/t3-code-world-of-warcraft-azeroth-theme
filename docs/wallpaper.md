@@ -91,7 +91,11 @@ ordinary build of `src/` at the same 3200×1800 with only the wallpaper and the 
 `tools/make-versions.mjs` from `src/versions.json`, whose treatment (darken 0.6, saturate 0.85, vignette 0.5) overrides
 `src/art.json`'s: the stills are brighter and more saturated than Hallowfall.
 
-All five theme files (the main one is "Azeroth: Hallowfall") carry a fixed `id` and `"collection": {"id": "wow-azeroth",
+"Azeroth: Imperial Chamber" (`theme/wow-azeroth-imperial-chamber`) uses the Lordaeron throne room screenshot from
+warcraft.wiki.gg (File:Throneroom.jpg, 1920×1080, `assets/wallpaper/imperial-chamber-1920.jpg`), kept at its own size
+rather than enlarged, and darkened less (0.8) since it is a dark picture already.
+
+All theme files (the main one is "Azeroth: Hallowfall") carry a fixed `id` and `"collection": {"id": "wow-azeroth",
 "label": "Azeroth"}`. The T3 nightly of 30 November shows themes that share a collection on one card, named by what
 differs ("Hallowfall", "Westfall", ...), as it does Catppuccin. That works only for themes added under Add theme (JSON
 only, so without the picture); a theme published with its picture (`t3 theme set`, the only way a picture gets in)

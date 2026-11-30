@@ -26,6 +26,18 @@
    "id": "azeroth-c-thun",
    "name": "Azeroth: C'Thun",
    "file": "assets/wallpaper/vanilla/cthun-3840.jpg"
+  },
+  "imperial-chamber": {
+   "id": "azeroth-imperial-chamber",
+   "name": "Azeroth: Imperial Chamber",
+   "file": "assets/wallpaper/imperial-chamber-1920.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.8,
+    "saturate": 0.9,
+    "vignette": 0.45
+   }
   }
  }
 }
