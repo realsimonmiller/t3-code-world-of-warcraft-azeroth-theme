@@ -46,8 +46,9 @@
     /* search and tools end with the list, clear of the column that holds the X and the scroll bar. They stand 78 px
        down whatever the height of T3's top bar (52 px in the browser, 40 in the desktop app) */
     &>:nth-child(2){margin:calc(78px - var(--workspace-topbar-height,52px)) 39px 0 70px;width:auto!important}
-    /* the list starts and ends where the game's scroll frames do (frame rows 75 and 436), which stands the arrows in their sockets */
-    &>:nth-child(3){margin:13px 9px 0 18px;width:auto!important}
+    /* the list starts and ends where the game's scroll frames do (frame rows 75 and 436), which stands the arrows in their sockets;
+       1 px higher at the top, 2 px at the bottom and 2 px left of that, which reads as centred on the screens it is used on */
+    &>:nth-child(3){margin:12px 11px 2px 18px;width:auto!important}
   }
 }
 & [data-slot=sidebar-rail]::after{opacity:0}

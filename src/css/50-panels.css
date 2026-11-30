@@ -7,29 +7,27 @@
    ever covered, moved, padded or transformed (the browser is a native view); only the tab bar is
    padded. Opaque content (the code inset) stops short of the rails instead. */
 [data-workspace-area=panel]{
-  border:0!important;isolation:isolate;background:#0e0d0b!important;
+  /* the title bar sits where T3 centres its window buttons (--pt from the panel's top), so they stand in it untouched */
+  --pt:max(0px,calc(var(--workspace-controls-top,0px) + var(--workspace-topbar-height,52px)/2 - 13px));
+  border:0!important;isolation:isolate;background:linear-gradient(#0e0d0b,#0e0d0b) 0 var(--pt)/100% 100% no-repeat!important;
   --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
   &::before,&::after{content:"";position:absolute;pointer-events:none;z-index:-1}
   /* rails from under the title bar to the foot */
-  &::before{inset:20px 0 0;background:%lft(panels/rail-l),%rgt(panels/rail-r)}
+  &::before{inset:calc(20px + var(--pt)) 0 0;background:%lft(panels/rail-l),%rgt(panels/rail-r)}
   /* the foot, over the rails' ends */
   &::after{inset:auto 0 0;height:14px;background:%h3(panels/foot)}
   & :is(.diff-render-surface,.file-preview-virtualizer){--code-background:#0000;background:linear-gradient(var(--nv),var(--nv)) 0 0/calc(100% - 9px) calc(100% - 14px) no-repeat}
   & aside{border-color:#0000!important;background:#0000!important}
 }
 /* title bar across the top, the stone band behind the breadcrumb row */
-/* 52 px in the desktop app too (its top bar is 40 there), or the tabs ride up into the title bar */
+/* 52 px under the title bar in the desktop app too (its top bar is 40 there), or the tabs ride up into the title bar */
 [data-right-panel-tabbar]{
-  position:relative;align-items:flex-end!important;padding:20px 0 0 10px!important;height:52px!important;min-height:52px!important;
-  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:0;height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
-  &::before{left:8px;right:9px;top:50px;height:42px;background:%tile(panels/band)}
+  position:relative;align-items:flex-end!important;padding:calc(20px + var(--pt)) 0 0 10px!important;height:calc(52px + var(--pt))!important;min-height:calc(52px + var(--pt))!important;
+  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:var(--pt);height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
+  &::before{left:8px;right:9px;top:calc(50px + var(--pt));height:42px;background:%tile(panels/band)}
 }
-/* window buttons sit in the title bar; the panel toggle becomes the close button in its socket */
-[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:calc(var(--workspace-controls-top,0px) + 14px - var(--workspace-topbar-height,52px)/2);right:calc(var(--workspace-controls-right,12px) - 15px)}
-/* desktop app: the panel's top row drags the window, and T3 cuts a clickable hole (a 112 px no-drag span) only where its
-   buttons usually stand, 12 px in from the edge. The hole goes where the buttons stand here, or the close button and the
-   tops of the others drag the window instead of taking the click */
-span[aria-hidden][class~=w-28][class*=no-drag]{top:0!important;right:calc(var(--workspace-controls-right,12px) - 15px)!important;width:124px!important;height:max(52px,var(--workspace-topbar-height,52px))!important}
+/* window buttons stay where T3 puts them (its clickable hole in the desktop app's drag area is there); the panel toggle
+   becomes the close button */
 /* no surface open: no breadcrumb row, so no stone band for it */
 [data-workspace-area=panel]:not(:has([data-surface-subheader])) [data-right-panel-tabbar]::before{display:none}
 
