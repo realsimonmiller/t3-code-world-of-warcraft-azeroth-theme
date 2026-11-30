@@ -135,7 +135,16 @@
 
 /* timeline odds and ends */
 [data-scroll-to-end]{height:22px;background:var(--btn)!important;border:solid #0000!important;border-width:0 4px!important;color:var(--g)!important;font:12px var(--f);backdrop-filter:none!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
-[data-assistant-citation-chip]{background:#7d590d3d!important;color:var(--ink)!important}
+/* a cited bit of a reply (composer, say bubble): a chat link as the game writes them, [gold text] with no box, white
+   when hovered; on the parchment it keeps the ink */
+[data-assistant-citation-chip]{
+  background:none!important;color:var(--g)!important;text-shadow:var(--sh);
+  & a{gap:0!important;&>svg{display:none}&::before{content:"["}&::after{content:"]"}&:hover{color:#fff}}
+  & [data-slot=context-chip-label]{text-decoration:none!important}
+  & button svg{color:var(--g)!important}
+  & button:hover svg{color:#fff!important}
+}
+.chat-markdown [data-assistant-citation-chip]{color:var(--ink)!important;text-shadow:none}
 [data-inline=true]{
   & h1{font-family:var(--fq);color:var(--g);text-shadow:var(--sh)}
   & [data-draft-project-trigger]{color:#fff;text-decoration:underline dotted 1px}
