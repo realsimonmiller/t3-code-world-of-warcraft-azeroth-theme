@@ -18,13 +18,16 @@
   & aside{border-color:#0000!important;background:#0000!important}
 }
 /* title bar across the top, the stone band behind the breadcrumb row */
+/* 52 px in the desktop app too (its top bar is 40 there), or the tabs ride up into the title bar */
 [data-right-panel-tabbar]{
-  position:relative;align-items:flex-end!important;padding:20px 0 0 10px!important;
+  position:relative;align-items:flex-end!important;padding:20px 0 0 10px!important;height:52px!important;min-height:52px!important;
   &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:0;height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
   &::before{left:8px;right:9px;top:50px;height:42px;background:%tile(panels/band)}
 }
 /* window buttons sit in the title bar; the panel toggle becomes the close button in its socket */
-[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:-12px;right:-3px}
+[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:calc(14px - var(--workspace-topbar-height,52px)/2);right:-3px}
+/* no surface open: no breadcrumb row, so no stone band for it */
+[data-workspace-area=panel]:not(:has([data-surface-subheader])) [data-right-panel-tabbar]::before{display:none}
 
 /* Terminal drawer: the chat frame, its dark wash and its tab */
 aside[data-thread-terminal-drawer]{
@@ -83,7 +86,8 @@ aside[data-thread-terminal-drawer]{
   &:hover{color:#fff!important}
 }
 [data-active-tab=true]{color:#fff!important;background:%h3(vcontrols/tab-active)!important}
-[aria-label="Add panel surface"]{
+/* button[…]: base's borderless-button rule (button[class~=border-transparent]) would strip the art */
+[data-right-panel-tab-list] button[aria-label="Add panel surface"]{
   background:%mid(vcontrols/plus-up)!important;
   & svg{opacity:0}
   &:hover{background:%mid(vcontrols/plus-highlight-alpha),%mid(vcontrols/plus-up)!important}

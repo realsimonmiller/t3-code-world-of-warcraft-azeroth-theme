@@ -235,6 +235,9 @@ Both matched during a real turn (frames in `proof/turn/`). The second stopped ma
 - `position:fixed` pseudo-elements on `html`, `body`, `#root`, `[data-slot="sidebar-wrapper"]`,
   `[data-slot="sidebar-inset"]`, `[data-chat-column]`, `[data-chat-canvas]` and
   `[data-chat-header]` all drew at viewport coordinates and were not clipped.
+- `00-base.css` clears the background of every borderless button (`button[class~=border-transparent]`,
+  specificity 0,1,1). A sprite on such a button needs at least that much: write `button[aria-label=…]`,
+  not `[aria-label=…]`, or the art never shows (T3's "Add panel surface" button was invisible this way).
 - An invalid value is dropped by the browser before T3's filter, and the harness's drop report
   cannot see it. Check with `getComputedStyle` (`tools/demo.mjs eval`).
 - The top bar is not always 52 px. In the desktop app `<html>` has the class `wco` and
