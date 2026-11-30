@@ -21,7 +21,7 @@
 [data-environment-identification]{
   /* the end pieces' widths as clear side borders: the stretched middle stays between them, not under their cut corners */
   height:28px!important;padding:0 0 3px!important;border:solid #0000!important;border-width:0 32px 0 12px!important;background:%h3(sb/plate)!important;font:12px var(--f)!important;color:var(--g)!important;
-  &::after{content:"";position:absolute;right:-27.5px;top:4px;%spr(sb/moon .4);image-rendering:auto}
+  &::after{content:"";position:absolute;right:-25.5px;top:3.5px;%spr(sb/moon .4);image-rendering:auto}
 }
 
 [data-app-sidebar]{
