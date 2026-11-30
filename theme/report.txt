@@ -8,7 +8,7 @@ CSS characters after minifying (data URIs counted apart)
   30-chat.css                                                 8276  of   9000  (724 left)
   40-composer.css                                             9239  of   9500  (261 left)
   45-cast-spells.css                                          5391  of   5500  (109 left)
-  50-panels.css                                               6636  of   7200  (564 left)
+  50-panels.css                                               6637  of   7200  (563 left)
   60-overlays.css                                             8732  of   9000  (268 left)
   70-fx.css                                                   2808  of   3000  (192 left)
 
@@ -51,7 +51,7 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        95268  of 100000  (4732 left)
+  css                                                        95269  of 100000  (4731 left)
   budgets add up to 100000 (files 63000, data 36000, spare 1000)
   overruns taken from the spare: 0 of 1000
 
