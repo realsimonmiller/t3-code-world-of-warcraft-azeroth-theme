@@ -58,9 +58,10 @@
 
 /* user message: the say bubble with its tail hanging from the bottom rim, 36 px from the right, or centred under a
    bubble too narrow for that ("go") */
+/* position: T3's automation bubble is not positioned, and the tail would hang from a taller box around it */
 [data-user-message-bubble]{
-  color:#fff;overflow:visible!important;
-  &::after{content:"";position:absolute;right:min(36px,calc(50% - 16px));bottom:-36px;%spr(vframes/chat-bubble-tail);pointer-events:none}
+  position:relative;color:#fff;overflow:visible!important;
+  &::after{content:"";position:absolute;right:min(36px,calc(50% - 16px));bottom:-32px;%spr(vframes/chat-bubble-tail);pointer-events:none}
 }
 [data-user-message-attribution] [data-user-message-bubble]{
   & span{color:#fff}
