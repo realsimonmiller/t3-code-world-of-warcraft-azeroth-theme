@@ -39,7 +39,7 @@
     background:%tile(cmp/xp-cell) padding-box,%lft(vhud/xpbar-frame-tile#l) border-box,%rgt(vhud/xpbar-frame-tile#r) border-box,%fit(vhud/xpbar-fill) content-box,linear-gradient(#0008,#0008) padding-box}
   /* the 12-slot section, cut to as many pockets as fit, ending in the page section */
   &>div:first-child{--n:6;width:calc(46px + var(--n)*42px)!important;height:43px!important;margin:0!important;padding-left:8px;background:%rgt(vhud/actionbar-page),%at(vhud/actionbar-slots12)!important}
-  & span:has(>button[type=submit]){width:auto!important;height:auto!important;display:block}
+  & span:has(>button:is([type=submit],[aria-label="Resume thread"])){width:auto!important;height:auto!important;display:block}
 }
 @container cs (width<730px){[data-chat-composer-footer]>div:first-child{--n:4}}
 @container cs (width<640px){[data-chat-composer-footer]>div:first-child{--n:2}}
@@ -63,7 +63,7 @@
 
 /* controls in real pockets: 36x36 button at y3 of the 42x43 slot tile, a real 1.12 icon,
    hover and pressed from the game's own button textures, T3's glyph as the hotkey mark */
-form [data-chat-composer-footer] :is(button[aria-label="Attach files"],button[aria-label*=oice],button[type=submit],button[aria-label="More composer controls"],button[aria-label^=Stop]){
+form [data-chat-composer-footer] :is(button[aria-label="Attach files"],button[aria-label*=oice],button[type=submit],button[aria-label="Resume thread"],button[aria-label="More composer controls"],button[aria-label^=Stop]){
   --i:%fit(vicons/horn);
   width:42px!important;height:43px!important;padding:3px 6px 4px 0!important;display:grid!important;place-items:end center;position:relative;border:0!important;opacity:1!important;
   transition:none!important;scale:none!important;transform:none!important;image-rendering:auto;color:#fff!important;font:10px/1 var(--f)!important;text-shadow:0 0 2px #000,1px 1px 0 #000;
@@ -75,7 +75,8 @@ form [data-chat-composer-footer] :is(button[aria-label="Attach files"],button[ar
 }
 form [data-chat-composer-footer] button{
   &[aria-label="Attach files"]{--i:%fit(vicons/attach-note)}
-  &[type=submit]{--i:%fit(vicons/send-letter)}
+  /* a paused thread swaps send for "Resume thread" (type button, a play glyph): the same letter */
+  &:is([type=submit],[aria-label="Resume thread"]){--i:%fit(vicons/send-letter)}
   &[aria-label^=Stop]{--i:%fit(vicons/stop-x)}
   &[aria-label="More composer controls"]{--i:%fit(vicons/gear)}
 }

@@ -56,10 +56,11 @@
 :is([data-language=js],[data-language=javascript])::before{content:"JavaScript"!important}
 :is([data-language=sh],[data-language=bash],[data-language=shell])::before{content:"Shell"!important}
 
-/* user message: the say bubble with its tail hanging from the bottom rim */
+/* user message: the say bubble with its tail hanging from the bottom rim, 36 px from the right, or centred under a
+   bubble too narrow for that ("go") */
 [data-user-message-bubble]{
   color:#fff;overflow:visible!important;
-  &::after{content:"";position:absolute;right:36px;bottom:-36px;%spr(vframes/chat-bubble-tail);pointer-events:none}
+  &::after{content:"";position:absolute;right:min(36px,calc(50% - 16px));bottom:-36px;%spr(vframes/chat-bubble-tail);pointer-events:none}
 }
 [data-user-message-attribution] [data-user-message-bubble]{
   & span{color:#fff}
