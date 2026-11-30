@@ -38,7 +38,8 @@
   &:hover{background:var(--xh),var(--x)!important}
   &:active{background:var(--xp)!important}
 }
-[data-slot=toast-close]{translate:-11px 3px}
+/* no frosted glass behind it (T3 blurs a disc there): it would cover the toast's border */
+[data-slot=toast-close]{translate:-11px 3px;backdrop-filter:none!important}
 /* T3's own glass sheet under the slash and mention lists; the model search's focus line (the edit box is the field) */
 [data-composer-command-drawer]::before{display:none}
 [data-model-picker-content] :has(>div>[data-slot=input-control]){border-color:#0000!important}
