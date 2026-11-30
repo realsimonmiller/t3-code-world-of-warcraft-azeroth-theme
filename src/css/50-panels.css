@@ -7,31 +7,25 @@
    ever covered, moved, padded or transformed (the browser is a native view); only the tab bar is
    padded. Opaque content (the code inset) stops short of the rails instead. */
 [data-workspace-area=panel]{
-  /* the title bar sits where T3 centres its window buttons (--pt from the panel's top), so they stand in it untouched */
-  --pt:max(0px,calc(var(--workspace-controls-top,0px) + var(--pd,0px) + var(--workspace-topbar-height,52px)/2 - 13px));
-  border:0!important;isolation:isolate;background:linear-gradient(#0e0d0b,#0e0d0b) 0 var(--pt)/100% 100% no-repeat!important;
+  border:0!important;isolation:isolate;background:#0e0d0b!important;
   --background:#0000;--trees-selected-bg-override:#4c3c10;--trees-hover-bg-override:#ffd10014;--trees-selected-fg-override:#fff;
   &::before,&::after{content:"";position:absolute;pointer-events:none;z-index:-1}
   /* rails from under the title bar to the foot */
-  &::before{inset:calc(20px + var(--pt)) 0 0;background:%lft(panels/rail-l),%rgt(panels/rail-r)}
+  &::before{inset:20px 0 0;background:%lft(panels/rail-l),%rgt(panels/rail-r)}
   /* the foot, over the rails' ends */
   &::after{inset:auto 0 0;height:14px;background:%h3(panels/foot)}
   & :is(.diff-render-surface,.file-preview-virtualizer){--code-background:#0000;background:linear-gradient(var(--nv),var(--nv)) 0 0/calc(100% - 9px) calc(100% - 14px) no-repeat}
   & aside{border-color:#0000!important;background:#0000!important}
 }
-/* title bar across the top, the stone band behind the breadcrumb row */
-/* 52 px under the title bar in the desktop app too (its top bar is 40 there), or the tabs ride up into the title bar */
+/* the tab row keeps T3's own height, padding and alignment: in the desktop app T3's window buttons live in it (and its
+   clickable hole in the window's drag area), so nothing here moves them. The art only lies behind it: the title bar
+   along the top, the stone band behind the breadcrumb row under it. The tabs stand on the row's bottom edge */
 [data-right-panel-tabbar]{
-  position:relative;align-items:flex-end!important;padding:calc(20px + var(--pt)) 0 0 10px!important;height:calc(52px + var(--pt))!important;min-height:calc(52px + var(--pt))!important;
-  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:var(--pt);height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
-  &::before{left:8px;right:9px;top:calc(50px + var(--pt));height:42px;background:%tile(panels/band)}
+  position:relative;
+  &::before,&::after{content:"";position:absolute;z-index:-1;pointer-events:none;left:0;right:0;top:0;height:25px;padding:0 30px 0 6px;background:%lft(panels/title#l),%rgt(panels/title#r),%tile(panels/tmid) content-box}
+  &::before{left:8px;right:9px;top:calc(100% - 2px);height:42px;background:%tile(panels/band)}
 }
-/* window buttons stay where T3 puts them in the browser; the panel toggle becomes the close button. In the desktop app
-   they take clicks only some 20 px under the window's top edge, so there they, T3's clickable hole in the panel's drag
-   area and the panel's top all move down --pd */
-.wco{--pd:24px}
-[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:calc(var(--workspace-controls-top,0px) + var(--pd,0px))}
-span[aria-hidden][class~=w-28][class*=no-drag]{top:calc(var(--workspace-controls-top,0px) + var(--pd,0px))!important}
+/* window buttons: where T3 puts them, untouched; the panel toggle becomes the close button */
 /* no surface open: no breadcrumb row, so no stone band for it */
 [data-workspace-area=panel]:not(:has([data-surface-subheader])) [data-right-panel-tabbar]::before{display:none}
 
@@ -83,10 +77,11 @@ aside[data-thread-terminal-drawer]{
 }
 
 /* ---- right panel inside ---- */
-[data-right-panel-tab-list] [class~=items-center]{align-items:flex-end}
+[data-right-panel-tab-list] [class~=items-center]:not([data-active-tab]){align-items:flex-end}
 /* tabs: the generic 1.12 top tab, native 32 high, standing on the band */
 [data-active-tab]{
-  height:32px;padding:7px 14px 0 10px;border:0!important;color:var(--g)!important;font-size:12px;
+  /* the label in the middle of the tab's body (the art's top 6 rows are clear) */
+  height:32px;padding:6px 14px 0 10px;align-items:center!important;border:0!important;color:var(--g)!important;font-size:12px;
   background:%h3(vcontrols/tab-inactive)!important;
   /* hover lights the label; the game's tab highlight is additive art and turns into a blue block here */
   &:hover{color:#fff!important}
