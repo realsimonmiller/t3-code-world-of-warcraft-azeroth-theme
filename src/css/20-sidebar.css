@@ -69,7 +69,8 @@
 & [data-slot=sidebar-group]:not([role]){
   position:relative;z-index:auto!important;padding:0!important;
   /* the search box; its clear button sits inside it so a narrow log keeps room to type */
-  & div:has(>[data-slot=input-control]){position:relative;height:20px;&>svg{display:none}&>button{position:absolute;right:2px}&:has(>button) input{padding-right:16px!important}}
+  /* no padding or fill of its own (T3 tints it while searching), so the edit box spans it; the clear X inside the box's end */
+  & div:has(>[data-slot=input-control]){position:relative;height:20px;padding:0!important;background:none!important;&>svg{display:none}&>button{position:absolute;right:6px;top:2px;width:16px;height:16px;border:0}&:has(>button) input{padding-right:16px!important}}
   & [data-slot=input-control]{height:20px}
   & input{height:20px!important;line-height:20px!important;font-size:12px!important}
   & input::placeholder{color:#808080}
