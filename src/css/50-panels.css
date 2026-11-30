@@ -25,7 +25,11 @@
   &::before{left:8px;right:9px;top:50px;height:42px;background:%tile(panels/band)}
 }
 /* window buttons sit in the title bar; the panel toggle becomes the close button in its socket */
-[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:calc(14px - var(--workspace-topbar-height,52px)/2);right:-3px}
+[data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]){top:calc(var(--workspace-controls-top,0px) + 14px - var(--workspace-topbar-height,52px)/2);right:calc(var(--workspace-controls-right,12px) - 15px)}
+/* desktop app: the panel's top row drags the window, and T3 cuts a clickable hole (a 112 px no-drag span) only where its
+   buttons usually stand, 12 px in from the edge. The hole goes where the buttons stand here, or the close button and the
+   tops of the others drag the window instead of taking the click */
+span[aria-hidden][class~=w-28][class*=no-drag]{top:0!important;right:calc(var(--workspace-controls-right,12px) - 15px)!important;width:124px!important;height:max(52px,var(--workspace-topbar-height,52px))!important}
 /* no surface open: no breadcrumb row, so no stone band for it */
 [data-workspace-area=panel]:not(:has([data-surface-subheader])) [data-right-panel-tabbar]::before{display:none}
 
