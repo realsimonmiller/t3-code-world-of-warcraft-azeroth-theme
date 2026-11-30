@@ -4,12 +4,13 @@ built from src/ by tools/build.mjs
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
   00-base.css                                                 8674  of   9000  (326 left)
-  20-sidebar.css                                             10405  of  10500  (95 left)
+  20-sidebar.css                                             10407  of  10500  (93 left)
   30-chat.css                                                 8276  of   9000  (724 left)
-  40-composer.css                                            10757  of  11500  (743 left)
-  50-panels.css                                               6922  of   8000  (1078 left)
+  40-composer.css                                             9239  of   9500  (261 left)
+  45-cast-spells.css                                          5391  of   5500  (109 left)
+  50-panels.css                                               6922  of   7500  (578 left)
   60-overlays.css                                             8732  of   9000  (268 left)
-  70-fx.css                                                   2808  of   4000  (1192 left)
+  70-fx.css                                                   2808  of   3000  (192 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
@@ -39,25 +40,26 @@ Data URIs
   --um cmp/xp-cell (51x10, webp lossless)                      362
   --un cmp/rec-m (40x43, webp lossless)                       1306
   --uo vhud/castbar-fill-success (64x8, webp lossless)         210
-  --up vhud/castbar-fill (64x8, webp lossless)                 338
-  --uq panels/tmid (64x25, webp lossless)                     1370
-  --ur panels/band (128x42, webp q80)                          778
-  --us ov/box (48x48, webp lossless)                           378
-  --ut fx/rim (46x46, webp lossless)                           346
+  --up vhud/castbar-spark (32x32, webp lossless)               474
+  --uq vhud/castbar-fill (64x8, webp lossless)                 338
+  --ur panels/tmid (64x25, webp lossless)                     1370
+  --us panels/band (128x42, webp q80)                          778
+  --ut ov/box (48x48, webp lossless)                           378
+  --uu fx/rim (46x46, webp lossless)                           346
   inline assets/fonts/azeroth-ui.woff2                       10088
-  data URIs in total                                         34477  of  38000  (3523 left)
+  data URIs in total                                         34951  of  36000  (1049 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        91051  of 100000  (8949 left)
-  budgets add up to 100000 (files 61000, data 38000, spare 1000)
+  css                                                        95400  of 100000  (4600 left)
+  budgets add up to 100000 (files 63000, data 36000, spare 1000)
   overruns taken from the spare: 0 of 1000
 
 Atlas
 ------------------------------------------------------------------------------------------
-  theme/wow-azeroth.webp   3804x2232 px, 1203 KB (1.17 MB), quality 96
+  theme/wow-azeroth.webp   3804x2232 px, 1202 KB (1.17 MB), quality 96
   decoded in memory: 32.4 MB (RGBA)
-  sprites: 128 (47 on the rim for T7), gutter 16 px
+  sprites: 127 (47 on the rim for T7), gutter 16 px
   wallpaper: 3200x1800 at 105,0 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
 
 Warnings

@@ -94,39 +94,27 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
 /* the cast bar (CastingBarFrame): border 256x64 over the 195x13 status bar, spark, flash. The name stands 2 px above
    the middle of its line (a 9 px line in the 13 px bar): the font sits low in its line, and the game lifts the cast
    name too (CastingBarText, 16 px high, starts 5 px above the bar). The bar shows what the game's does, the name of
-   the spell being cast: a new one from the list below with every cast, held through the green flash at the end.
-   The fill is a strip of the bar's texture as wide as --cw, so the name keeps the whole bar to stand centred in. It lies
-   under the border and fills its whole window, 1 px under the frame all round (190 x 11 from 3 px in, 1 px up): the frame
-   cuts its outline and the window's inner shade bevels its edges, as in the game. The spark's core rides on its end: under it, the window's inner shade darkened its top
-   row and the bar ran on under the frame's bottom and left. A cast takes 7 s */
-@property --cw{syntax:"<length>";inherits:false;initial-value:97px}
+   the spell being cast, one after another with each spell's own 1.12 cast or channel time (45-cast-spells, generated).
+   A cast fills the bar left to right (--cw) and, done, turns full green (--gw) as the spark leaves; a channel starts full
+   and drains right to left in the same colour (1.12 has no channel colour). The fill lies under the border and fills its
+   whole window, 1 px under the frame all round (190 x 11 from 3 px in, 1 px up): the frame cuts its outline and the
+   window's inner shade bevels its edges. The spark is the top layer, screened on like the game's additive glow, its
+   core on the fill's end; the green pushes it out of the bar */
+@property --cw{syntax:"<length>";inherits:false;initial-value:95px}
+@property --gw{syntax:"<length>";inherits:false;initial-value:0px}
 [data-chat-composer-body]::after{
   content:var(--sn,"");position:absolute;left:50%;bottom:calc(100% - 8px);margin-left:-128px;width:256px;height:64px;box-sizing:border-box;
   border:solid #0000;border-width:28px 31px 23px 30px;font:12px/9px var(--f);text-align:center;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;z-index:1;
   background:%fit(vfx/castbar-flash) border-box,%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill-success) 3px -1px/190px 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:screen,normal,normal,normal;
 }
-[data-chat-composer-body]::before{content:"";position:absolute;left:calc(50% - 111px);bottom:calc(100% + 7px);%spr(vhud/castbar-spark);pointer-events:none;display:none;mask:%at(vhud/castbar-spark) luminance;image-rendering:auto;z-index:2}
-[data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]{
-  &::after{opacity:1;--sn:"Shadow Bolt";background:%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill) 3px -1px/calc(var(--cw)*190/195) 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;background-blend-mode:normal}
-  &::before{display:block;translate:95px}
+[data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]::after{
+  opacity:1;--sn:"Shadow Bolt";background-blend-mode:screen,normal;
+  background:%img(vhud/castbar-spark) calc(var(--cw) + 2*var(--gw) - 13px) -11px/32px 32px no-repeat padding-box,%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill) 3px -1px/var(--cw) 11px no-repeat padding-box,%img(vhud/castbar-fill-success) 3px -1px/var(--gw) 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;
 }
 @media (prefers-reduced-motion:no-preference){
   /* the game: flash in 5 frames, then the whole bar fades in 20 */
   [data-chat-composer-body]::after{transition:opacity .33s linear .1s,content 0s .5s allow-discrete}
-  [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]{
-    &::after{transition:none;animation:cast 7s linear infinite,spell 350s step-end infinite}
-    &::before{animation:spark 7s linear infinite}
-  }
-}
-@keyframes cast{from{--cw:0px}to{--cw:195px}}
-@keyframes spark{from{translate:0}to{translate:190px}}
-/* fifty spells with a cast time in 1.12, one per cast, classes mixed */
-@keyframes spell{
-  0%{--sn:"Shadow Bolt"}2%{--sn:"Fireball"}4%{--sn:"Greater Heal"}6%{--sn:"Hearthstone"}8%{--sn:"Frostbolt"}10%{--sn:"Lightning Bolt"}12%{--sn:"Pyroblast"}14%{--sn:"Healing Touch"}16%{--sn:"Aimed Shot"}18%{--sn:"Polymorph"}
-  20%{--sn:"Holy Light"}22%{--sn:"Mind Blast"}24%{--sn:"Summon Imp"}26%{--sn:"Starfire"}28%{--sn:"Chain Lightning"}30%{--sn:"Arcane Missiles"}32%{--sn:"Mining"}34%{--sn:"Flash Heal"}36%{--sn:"Soul Fire"}38%{--sn:"Wrath"}
-  40%{--sn:"Resurrection"}42%{--sn:"Blizzard"}44%{--sn:"Tame Beast"}46%{--sn:"Chain Heal"}48%{--sn:"Fishing"}50%{--sn:"Drain Soul"}52%{--sn:"Entangling Roots"}54%{--sn:"Conjure Water"}56%{--sn:"Smite"}58%{--sn:"Ritual of Summoning"}
-  60%{--sn:"Healing Wave"}62%{--sn:"Scorch"}64%{--sn:"Mind Control"}66%{--sn:"Herb Gathering"}68%{--sn:"Rebirth"}70%{--sn:"Flamestrike"}72%{--sn:"Redemption"}74%{--sn:"Rain of Fire"}76%{--sn:"Ghost Wolf"}78%{--sn:"Holy Fire"}
-  80%{--sn:"Evocation"}82%{--sn:"Pick Lock"}84%{--sn:"Create Healthstone"}86%{--sn:"Hurricane"}88%{--sn:"Portal: Ironforge"}90%{--sn:"Ancestral Spirit"}92%{--sn:"Skinning"}94%{--sn:"Mind Flay"}96%{--sn:"Summon Felsteed"}98%{--sn:"First Aid"}
+  [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]::after{transition:none}
 }
 
 /* the question banner: a static pop-up like the approval (dialog border); fx draws its glow outside it */

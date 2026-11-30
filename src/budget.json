@@ -1,11 +1,12 @@
 {
-  "data": 38000,
+  "data": 36000,
   "00-base": 9000,
   "20-sidebar": 10500,
   "30-chat": 9000,
-  "40-composer": 11500,
-  "50-panels": 8000,
+  "40-composer": 9500,
+  "45-cast-spells": 5500,
+  "50-panels": 7500,
   "60-overlays": 9000,
-  "70-fx": 4000,
+  "70-fx": 3000,
   "spare": 1000
 }

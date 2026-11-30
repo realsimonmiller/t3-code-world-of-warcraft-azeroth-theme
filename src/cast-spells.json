@@ -1,0 +1,256 @@
+{
+ "_about": "1.12 cast and channel times (highest 1.12 rank, no talents), from classicdb.ch and Wowhead Classic. Mind Control and Ritual of Summoning: the cast part only. First Aid: Heavy Runecloth Bandage. Run tools/make-cast-spells.mjs after editing.",
+ "hold": 0.5,
+ "spells": [
+  {
+   "name": "Shadow Bolt",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Fireball",
+   "type": "cast",
+   "seconds": 3.5
+  },
+  {
+   "name": "Greater Heal",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Hearthstone",
+   "type": "cast",
+   "seconds": 10
+  },
+  {
+   "name": "Frostbolt",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Lightning Bolt",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Pyroblast",
+   "type": "cast",
+   "seconds": 6
+  },
+  {
+   "name": "Healing Touch",
+   "type": "cast",
+   "seconds": 3.5
+  },
+  {
+   "name": "Aimed Shot",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Polymorph",
+   "type": "cast",
+   "seconds": 1.5
+  },
+  {
+   "name": "Holy Light",
+   "type": "cast",
+   "seconds": 2.5
+  },
+  {
+   "name": "Mind Blast",
+   "type": "cast",
+   "seconds": 1.5
+  },
+  {
+   "name": "Summon Imp",
+   "type": "cast",
+   "seconds": 10
+  },
+  {
+   "name": "Starfire",
+   "type": "cast",
+   "seconds": 3.5
+  },
+  {
+   "name": "Chain Lightning",
+   "type": "cast",
+   "seconds": 2.5
+  },
+  {
+   "name": "Arcane Missiles",
+   "type": "channel",
+   "seconds": 5
+  },
+  {
+   "name": "Mining",
+   "type": "cast",
+   "seconds": 3.2
+  },
+  {
+   "name": "Flash Heal",
+   "type": "cast",
+   "seconds": 1.5
+  },
+  {
+   "name": "Soul Fire",
+   "type": "cast",
+   "seconds": 6
+  },
+  {
+   "name": "Wrath",
+   "type": "cast",
+   "seconds": 2
+  },
+  {
+   "name": "Resurrection",
+   "type": "cast",
+   "seconds": 10
+  },
+  {
+   "name": "Blizzard",
+   "type": "channel",
+   "seconds": 8
+  },
+  {
+   "name": "Tame Beast",
+   "type": "channel",
+   "seconds": 20
+  },
+  {
+   "name": "Chain Heal",
+   "type": "cast",
+   "seconds": 2.5
+  },
+  {
+   "name": "Fishing",
+   "type": "channel",
+   "seconds": 30
+  },
+  {
+   "name": "Drain Soul",
+   "type": "channel",
+   "seconds": 15
+  },
+  {
+   "name": "Entangling Roots",
+   "type": "cast",
+   "seconds": 1.5
+  },
+  {
+   "name": "Conjure Water",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Smite",
+   "type": "cast",
+   "seconds": 2.5
+  },
+  {
+   "name": "Ritual of Summoning",
+   "type": "cast",
+   "seconds": 5
+  },
+  {
+   "name": "Healing Wave",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Scorch",
+   "type": "cast",
+   "seconds": 1.5
+  },
+  {
+   "name": "Mind Control",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Herb Gathering",
+   "type": "cast",
+   "seconds": 5
+  },
+  {
+   "name": "Rebirth",
+   "type": "cast",
+   "seconds": 2
+  },
+  {
+   "name": "Flamestrike",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Redemption",
+   "type": "cast",
+   "seconds": 10
+  },
+  {
+   "name": "Rain of Fire",
+   "type": "channel",
+   "seconds": 8
+  },
+  {
+   "name": "Ghost Wolf",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Holy Fire",
+   "type": "cast",
+   "seconds": 3.5
+  },
+  {
+   "name": "Evocation",
+   "type": "channel",
+   "seconds": 8
+  },
+  {
+   "name": "Pick Lock",
+   "type": "cast",
+   "seconds": 5
+  },
+  {
+   "name": "Create Healthstone",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Hurricane",
+   "type": "channel",
+   "seconds": 10
+  },
+  {
+   "name": "Portal: Ironforge",
+   "type": "cast",
+   "seconds": 10
+  },
+  {
+   "name": "Ancestral Spirit",
+   "type": "cast",
+   "seconds": 10
+  },
+  {
+   "name": "Skinning",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "Mind Flay",
+   "type": "channel",
+   "seconds": 3
+  },
+  {
+   "name": "Summon Felsteed",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
+   "name": "First Aid",
+   "type": "channel",
+   "seconds": 8
+  }
+ ]
+}
