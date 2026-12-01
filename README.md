@@ -30,7 +30,6 @@ Close up, at the size a 2x screen shows it:
 | Replies | Quest text on parchment in the tooltip border, headings in the quest title face |
 | Your messages | Say bubbles |
 | Code blocks | Game tooltips |
-| Changed files | Quest reward slots |
 | Approval requests | The game's pop-up with the warning sign and red buttons |
 | Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
 | Right panel | A book window with the game's tabs |
