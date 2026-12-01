@@ -3,8 +3,8 @@
 // Run: node tools/demo.mjs eval <theme.json> tools/probes/survey.js <view> --instance <name>
 const BY_VALUE = new Set([
   "data-slot", "data-testid", "data-timeline-row-kind", "data-workspace-area", "data-message-role", "data-v2-item-type",
-  "data-sidebar", "data-side", "data-variant", "data-size", "data-orientation", "data-state", "data-changed-files-state",
-  "data-active-tab", "data-right-panel-surface-kind", "data-kind", "data-status", "data-panel-layout-controls", "data-tone",
+  "data-sidebar", "data-side", "data-variant", "data-size", "data-orientation", "data-state",
+  "data-active-tab", "data-status", "data-panel-layout-controls", "data-environment-identification",
 ]);
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
 const box = (el) => {

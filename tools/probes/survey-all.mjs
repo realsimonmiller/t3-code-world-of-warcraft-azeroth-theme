@@ -1,5 +1,5 @@
 // Runs survey.js, pseudo.js, opaque.js and states.js in every view and writes one text file
-// per view and probe. This is how docs/hooks.md was made; rerun it after a T3 update.
+// per view and probe. This made the first docs/hooks.md survey (T3 0.1.11); rerun it after a T3 update.
 // Run: node tools/demo.mjs run <theme.json> tools/probes/survey-all.mjs --instance <name> --out <dir> --scale 1
 import fs from "node:fs";
 import path from "node:path";
