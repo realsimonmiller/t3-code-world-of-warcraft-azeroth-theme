@@ -1,17 +1,8 @@
 /* 30-chat: header, messages, work log, code blocks, approval requests, in the 1.12 art. */
 
-/* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
-/* chat header: the breadcrumb on the dialog title plate (UI-DialogBox-Header cut to its art); the plate's middle is flat, so it stretches */
-[data-chat-header] ol{width:max-content;max-width:100%;height:40px;border:solid #0000;border-width:0 24px;padding:0 6px 1px;background:%h3(vframes/dialog-header-3);font:12px var(--f)}
-/* messages: a quest pane and the say bubble. The pane is the 1.12 parchment tile at native size, repeating, recoloured to the
-   quest log's light tan and laid thin over that tan (one soft lossy picture), inside the tooltip's border with its fill left
-   out (lossless). Nothing is scaled or stretched, so it holds at every height. */
-[data-message-role=assistant] .chat-markdown{border:5px solid #0000!important;border-image:%9(chat/rim repeat)!important;background:%tile(chat/fill) padding-box,#d1a564 padding-box!important;padding:11px 17px 13px;color:#1f1408;text-shadow:none}
-[data-user-message-bubble]{border:8px solid #0000!important;border-image:var(--bub)!important;background:none!important}
-/* ---- end of moved structure ---- */
-
-/* header */
+/* header: the breadcrumb on the dialog title plate (UI-DialogBox-Header cut to its art); the plate's middle is flat, so it stretches */
 [data-chat-header]{
+  & ol{width:max-content;max-width:100%;height:40px;border:solid #0000;border-width:0 24px;padding:0 6px 1px;background:%h3(vframes/dialog-header-3);font:12px var(--f)}
   & li{color:#b3b3b3}
   & li button{color:inherit;&:hover{color:#fff}}
   & li:nth-child(2){color:#8c7a4a}
@@ -19,8 +10,12 @@
   & [data-thread-title-chevron]{color:var(--g)}
 }
 
-/* assistant message: quest text on the page (QuestFont ink, QuestTitleFont headings) */
+/* assistant message: quest text on the page (QuestFont ink, QuestTitleFont headings). The pane is the 1.12 parchment
+   tile at native size, repeating, recoloured to the quest log's light tan and laid thin over that tan (one soft lossy
+   picture), inside the tooltip's border with its fill left out (lossless). Nothing is scaled or stretched, so it holds
+   at every height. */
 [data-message-role=assistant] .chat-markdown{
+  border:5px solid #0000!important;border-image:%9(chat/rim repeat)!important;background:%tile(chat/fill) padding-box,#d1a564 padding-box!important;padding:11px 17px 13px;color:#1f1408;text-shadow:none;
   & :is(h1,h2,h3,h4,th){font-family:var(--fq);color:#000!important;font-weight:400;font-variant:small-caps;line-height:1.2}
   & :is(h1,h2,h3,h4){margin:.8em 0 .3em}
   & h1{font-size:28px}
@@ -58,7 +53,7 @@
    bubble too narrow for that ("go") */
 /* position: T3's automation bubble is not positioned, and the tail would hang from a taller box around it */
 [data-user-message-bubble]{
-  position:relative;color:#fff;overflow:visible!important;
+  border:8px solid #0000!important;border-image:var(--bub)!important;background:none!important;position:relative;color:#fff;overflow:visible!important;
   &::after{content:"";position:absolute;right:min(36px,calc(50% - 16px));bottom:-32px;%spr(vframes/chat-bubble-tail);pointer-events:none}
 }
 [data-user-message-attribution] [data-user-message-bubble]{

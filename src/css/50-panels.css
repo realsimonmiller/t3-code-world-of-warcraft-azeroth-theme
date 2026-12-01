@@ -42,6 +42,16 @@ aside[data-thread-terminal-drawer]{
   &::after{content:attr(aria-label);position:absolute;top:0;left:10px;height:32px;padding:13px 16px 0;font-size:10px;color:var(--g);pointer-events:none;background:%h3(vcontrols/chat-tab)}
   &>div:last-child{padding:28px 9px 7px 5px}
   &>div:nth-child(2){top:2px;right:10px}
+  /* terminal tools and tabs */
+  & [data-slot=popover-trigger]{width:21px!important;height:21px!important;padding:4px!important;margin-left:2px;&+div{display:none}}
+  & :is([class~=border],[class*=border-b]):not(button){border-color:#0000!important;background:none!important}
+  /* the terminal list: chat tabs, the selected one whole and white, the others faint */
+  & [class*="group/tab"]{
+    position:relative;isolation:isolate;color:var(--g)!important;background:none!important;
+    &::before{content:"";position:absolute;inset:-8px 0 0;z-index:-1;opacity:.35;background:%h3(vcontrols/chat-tab)}
+    &:hover::before{opacity:.7}
+    &[class~=bg-accent]{color:#fff!important;&::before{opacity:1}}
+  }
 }
 /* ---- end of moved structure ---- */
 
@@ -110,17 +120,4 @@ aside[data-thread-terminal-drawer]{
   & li:last-child *{color:#fff}
   & button:disabled svg{color:gray}
   & [data-slot=toggle-group],& [data-slot=separator]{background:none!important}
-}
-
-/* ---- terminal tools and tabs ---- */
-aside[data-thread-terminal-drawer]{
-  & [data-slot=popover-trigger]{width:21px!important;height:21px!important;padding:4px!important;margin-left:2px;&+div{display:none}}
-  & :is([class~=border],[class*=border-b]):not(button){border-color:#0000!important;background:none!important}
-  /* the terminal list: chat tabs, the selected one whole and white, the others faint */
-  & [class*="group/tab"]{
-    position:relative;isolation:isolate;color:var(--g)!important;background:none!important;
-    &::before{content:"";position:absolute;inset:-8px 0 0;z-index:-1;opacity:.35;background:%h3(vcontrols/chat-tab)}
-    &:hover::before{opacity:.7}
-    &[class~=bg-accent]{color:#fff!important;&::before{opacity:1}}
-  }
 }

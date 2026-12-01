@@ -33,7 +33,7 @@
 
 /* the main bar, 43 px: slots + page section | recess | slots + right end */
 [data-chat-composer-footer]{
-  position:relative;isolation:isolate;height:43px!important;padding:0!important;gap:0!important;align-items:flex-start!important;background:none!important;
+  position:relative;isolation:isolate;height:43px!important;padding:0!important;gap:0!important;align-items:flex-start!important;background:none!important;anchor-name:--xp;
   /* experience bar on the bar's top edge: frame cells over the purple fill on the game's 50% black. Decoration only. */
   &::after{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;box-sizing:border-box;border:solid #0000;border-width:0 6px;padding-right:38%;pointer-events:none;
     background:%tile(cmp/xp-cell) padding-box,%lft(vhud/xpbar-frame-tile#l) border-box,%rgt(vhud/xpbar-frame-tile#r) border-box,var(--xf,%fit(vhud/xpbar-fill)) content-box,linear-gradient(#0008,#0008) padding-box}
@@ -44,7 +44,6 @@
 /* the experience bar shows the thread's context window when T3 draws it (thread details: Context window): T3's meter
    moves onto the bar, twice the bar's width and its first half shown, so up to half the window fills it with the XP
    purple and the second half with the rested blue over it, from the left (a 1M window: 500k purple, 1M all blue) */
-[data-chat-composer-footer]{anchor-name:--xp}
 :root:has([aria-label^="Context: "]){--xf:none}
 /* (the details card would hold it: its paint containment, backdrop filter, isolation and its list's fade mask keep a
    fixed child inside, and its aside, a layer like the composer's but earlier, would lay it under the bar) */

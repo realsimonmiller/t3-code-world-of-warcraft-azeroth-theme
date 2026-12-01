@@ -54,20 +54,18 @@
 }
 & [data-slot=sidebar-rail]::after{opacity:0}
 /* wider than the art (351 px): native copies of the frame's middle (124 px), never stretched.
-   Each box holds three, one per background box (border, padding, content), sized from --sidebar-width so nothing spills. */
-& [data-slot=sidebar-group]:not([role]){--fm:%lft(sb/ftm);--fl:192px}
-& [data-slot=sidebar-footer]{--fm:%lft(sb/fbm);--fl:262px;& li:first-child{--fl:245px;--fb:-7px}}
+   Each box holds three, one per background box (border, padding, content), sized from --sidebar-width so nothing spills.
+   The piece (--fm), where the copies start (--fl) and each box's offset (--fo) are set in the strip's and the footer's rules below. */
 & [data-slot=sidebar-group]:not([role]),& [data-slot=sidebar-group]:not([role])>div,& [data-slot=sidebar-footer] :is(ul,li:first-child){&::before,&::after{content:"";position:absolute;top:-38px;height:72px;--fw:calc(var(--sidebar-width) - 352px - var(--fo));left:calc(var(--fl) + var(--fo));width:clamp(0px,var(--fw),372px);border-left:clamp(0px,var(--fw),124px) solid #0000;padding-left:clamp(0px,var(--fw) - 124px,124px);z-index:-1;background:var(--fm) border-box,var(--fm) padding-box,var(--fm) content-box;pointer-events:none}}
 & [data-slot=sidebar-footer] :is(ul,li:first-child){&::before,&::after{top:auto;bottom:var(--fb,0px);height:63px}}
-& [data-slot=sidebar-group]:not([role]){&::before{--fo:0px}&::after{--fo:372px}&>div::before{--fo:744px}&>div::after{--fo:1116px}}
-& [data-slot=sidebar-footer]{& ul::before{--fo:0px}& ul::after{--fo:372px}& li:first-child::before{--fo:744px}& li:first-child::after{--fo:1116px}}
 /* ---- end of window structure ---- */
 
 & a[aria-label="T3 Code home"] *{color:var(--g)!important}
 
 /* the stone strip under the title bar: search box and the three tools */
 & [data-slot=sidebar-group]:not([role]){
-  position:relative;z-index:auto!important;padding:0!important;
+  position:relative;z-index:auto!important;padding:0!important;--fm:%lft(sb/ftm);--fl:192px;
+  &::before{--fo:0px}&::after{--fo:372px}&>div::before{--fo:744px}&>div::after{--fo:1116px}
   /* the search box; its clear button sits inside it so a narrow log keeps room to type */
   /* no padding or fill of its own (T3 tints it while searching), so the edit box spans it; the clear X inside the box's end */
   & div:has(>[data-slot=input-control]){position:relative;height:20px;padding:0!important;background:none!important;&>svg{display:none}&>button{position:absolute;right:6px;top:2px;width:16px;height:16px;border:0}&:has(>button) input{padding-right:16px!important}}
@@ -155,7 +153,9 @@
    from showing through the clear margin of its end pieces. T3's update button, when it has one, is the game's Exit:
    a red panel button of its own, 77 wide, over the last socket */
 & [data-slot=sidebar-footer]{
-  padding:0 0 0 17px!important;
+  padding:0 0 0 17px!important;--fm:%lft(sb/fbm);--fl:262px;
+  & li:first-child{--fl:245px;--fb:-7px}
+  & ul::before{--fo:0px}& ul::after{--fo:372px}& li:first-child::before{--fo:744px}& li:first-child::after{--fo:1116px}
   &::before{content:"";position:absolute;left:0;right:0;bottom:0;height:63px;border-right:24px solid #0000;z-index:-1;background:%rgt(sb/fbr) border-box,%lft(sb/fbl) padding-box;pointer-events:none}
   & ul{gap:0;width:125px}
   & li{flex:1;height:22px;&+li{margin-left:-5px}}
@@ -167,10 +167,10 @@
     &:active{--mf:var(--btnp);& svg{translate:1px 1px}}
   }
 }
-}
 
 /* the pin on a pinned thread: the epic item colour (ITEM_QUALITY_COLORS[4], a335ee); white while hovered (unpin) */
-[data-app-sidebar] :is([role=img][aria-label=Pinned],button[aria-label="Unpin thread"]){color:#a335ee!important;& svg{color:inherit!important}&:hover{color:#fff!important}}
+& :is([role=img][aria-label=Pinned],button[aria-label="Unpin thread"]){color:#a335ee!important;& svg{color:inherit!important}&:hover{color:#fff!important}}
+}
 
 @media (prefers-reduced-motion:no-preference){
   [data-app-sidebar] [data-sidebar-row][aria-label]{
