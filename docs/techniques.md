@@ -199,7 +199,7 @@ and what counts is the value as the browser re-serialises it.
 | `@font-face`, `@property`, `@keyframes`, `@media`, `@supports`, `@layer`, `@container`, `@scope`, `@starting-style`, `@position-try`, `@page`, nested rules (`&:hover`) | Kept |
 | `::-webkit-scrollbar{width:14px}`, `::-webkit-scrollbar-thumb{background:…!important}` | Kept and applied (measured on `.messages-timeline-scroll`) |
 
-PLAN.md's "any rule with a backslash is dropped" is too strict for 0.1.11: `content:"\A"` works.
+A backslash in a rule is fine: `content:"\A"` works (0.1.11).
 Older T3 versions were not tested.
 
 ## Fonts
