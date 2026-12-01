@@ -227,6 +227,36 @@ ASCII only.
 Both matched during a real turn (frames in `proof/turn/`). The second stopped matching within
 0.1 s of the turn ending. See `docs/hooks.md` for the state words.
 
+## Moving a T3 element onto the theme's art (anchor positioning)
+
+The experience bar follows T3's context meter, which lives in the thread details panel. The composer
+footer is an anchor (`anchor-name:--xp`) and the meter's track becomes `position:fixed;
+position-anchor:--xp`, placed with `anchor()` and `anchor-size()` over the bar. A fixed child only
+escapes its panel when nothing above it makes a containing block or a clip: the details card has
+`contain:paint`, a backdrop filter and `isolation:isolate`, and its list a fade `mask`; all four are
+switched off with `:has()` on the ancestors of the meter only. The card's aside has the composer
+overlay's `z-index` (20) and comes earlier, so it is raised to 21. The track is twice the bar's width,
+clipped to its first half, with `container-type:inline-size`, so the fill's `::after` can draw the
+part past half (`width:calc(100% - 50cqw)`, negative is nothing) in the rested blue.
+
+## A one-shot effect an agent asks for (75-milestones)
+
+A fenced code block in an assistant message is the trigger and the canvas at once. T3 renders it as
+`.chat-markdown-codeblock[data-language=…]`, so `fx-levelup` etc. can be matched. The message row carries an
+inline `contain: layout style paint` (the virtual list); lifting it with `contain:none!important` on the row that
+holds the block lets the block go `position:fixed` over the whole window. The code text sits in `pre.diffs`, whose
+background T3 clears at (0,3,0) specificity and whose spans carry inline colours, so the rules use `pre.diffs` and
+`!important`.
+
+The clock is one registered number, `--t`, transitioned 0 → 1 when the working row goes; every layer computes its
+opacity, scale and position from it. Transitions never run on first render, so opening the thread later shows
+nothing. For "only the new block": while working, the block is held at `--t:0` and gets
+`animation:fxs 1s 2s infinite` (keyframes pinning `--t` to 1). In its 2 s delay the animation holds nothing, so a
+block that arrived just before the turn ended transitions; a block that has been there longer is held by the
+animation when the turn ends, and Chrome starts no transition on a property an animation holds (measured: same
+release, 300 ms in plays, 2.5 s in does not). Claude's replies in T3 do not stream: the whole message arrives
+about 0.6 s before the working row goes.
+
 ## Gotchas
 
 - The theme is an adopted stylesheet, after the app's own CSS. Every proof that restyled an app

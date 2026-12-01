@@ -80,6 +80,39 @@ cp theme/wow-azeroth.json theme/wow-azeroth.webp ~/.t3/userdata/themes/
 cp theme/wow-azeroth*.json theme/wow-azeroth*.webp ~/.t3/userdata/themes/
 ```
 
+### The experience bar as the context window
+
+The experience bar above the action bar shows how much of the thread's context window is used, once T3
+draws that meter: open the thread details panel, then **Choose what to show → Context window** (it
+comes with Usage limits; T3 shows both only when usage details are turned on). Up to half the window
+fills the bar with the game's purple experience; past half, the rested blue fills over the purple from
+the left, so a full window is a full blue bar (a 1M window: 500k purple, 1M blue). With the panel
+closed or the item hidden, the bar stays the plain decoration. Hovering the bar shows T3's own tooltip
+(beside the details panel).
+
+### Milestone effects an agent can play
+
+Besides Quest Complete at the end of every turn, the theme has three big effects an agent plays on
+purpose, for a milestone. The agent ends its last reply with a fenced code block whose language names
+the effect and whose one line names the milestone:
+
+````
+```fx-levelup
+Tests all green
+```
+````
+
+| Language | Effect |
+| --- | --- |
+| `fx-levelup` | gold flash, the burst turning behind, a pillar of light, **Level Up!** over the level-up bars |
+| `fx-bosskill` | the window flashes red and shakes, the boss banner's skull on red lightning, **Victory!** |
+| `fx-legendary` | orange flash, the legendary star glow, **Legendary!** and the dragon toast with the milestone as the item |
+
+The block itself is not shown; the effect runs for 6 seconds over the window when the turn ends. It
+plays once: not when the thread is opened later, and not again on later turns. It must be in the last
+reply, at most 2 seconds before the turn ends (an agent that keeps working after writing it gets none).
+Other themes show the block as a small code block.
+
 ## Fonts
 
 The game uses Friz Quadrata for its interface and Morpheus for quest titles. Both are used when
