@@ -72,14 +72,14 @@ aside[data-thread-terminal-drawer]{
 /* ---- toggles (window buttons, panel toolbar): gold icons, a soft gold glow when on ---- */
 :is([data-panel-layout-controls],[data-workspace-titlebar-controls]>span,[data-surface-subheader]) button:is([data-slot=toggle],[aria-pressed]),[data-thread-terminal-drawer] [data-slot=popover-trigger]{
   background:none!important;border:0!important;
-  &[aria-pressed=true]{background:%fit(vcontrols/quest-title-highlight-alpha)!important;image-rendering:auto}
+  &[aria-pressed=true]{background:var(--mhl)!important;image-rendering:auto}
   &:active{translate:1px 1px}
 }
 [data-workspace-titlebar-controls]:has(~[data-workspace-area=panel]) button[data-right-panel-toggle][aria-pressed]{
-  width:32px!important;height:32px!important;background:%fit(vcontrols/close-up)!important;image-rendering:pixelated;
+  width:32px!important;height:32px!important;background:var(--x)!important;image-rendering:pixelated;
   & svg{opacity:0}
-  &:hover{background:%fit(vcontrols/close-highlight-alpha),%fit(vcontrols/close-up)!important}
-  &:active{translate:none;background:%fit(vcontrols/close-down)!important}
+  &:hover{background:var(--xh),var(--x)!important}
+  &:active{translate:none;background:var(--xp)!important}
 }
 
 /* ---- right panel inside ---- */

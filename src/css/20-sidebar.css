@@ -106,7 +106,7 @@
 & :is([data-sidebar-row],[role=option])[aria-label]{
   --tc:var(--g);--sl:%fit(sb/sel);--bt:8px;color:var(--gy)!important;font-size:11px;background:none!important;
   /* hover is the faint highlight, selection the strong one, in the title's colour as the game tints it (--sl) */
-  &:hover{--tc:#fff;--bo:.3;--band:%fit(vcontrols/quest-title-highlight-alpha)}
+  &:hover{--tc:#fff;--bo:.3;--band:var(--mhl)}
   &[aria-current=page]{--tc:#fff;--bo:1;--band:var(--sl)}
   & :is(div,span){color:inherit!important}
   /* the quest mark: gossip ! and ?, a grey ? for unfinished, the skull for failed */
@@ -130,7 +130,7 @@
 & [role=option][aria-label]{
   position:relative;--bt:10px;
   &:has(>span>span+span){--bt:6px}
-  &[aria-selected=true]:not([aria-current]){--tc:#fff;--bo:.3;--band:%fit(vcontrols/quest-title-highlight-alpha)}
+  &[aria-selected=true]:not([aria-current]){--tc:#fff;--bo:.3;--band:var(--mhl)}
   & .font-medium{font-size:12px;color:var(--tc)!important}
 }
 /* card rows: title first, project and branch under it like objectives */
@@ -161,10 +161,10 @@
   & li{flex:1;height:22px;&+li{margin-left:-5px}}
   & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
   & :is([data-sidebar=menu-button],li:not(:has(>[data-sidebar]))>*){
-    --mf:%h3(vcontrols/red-button-up);
+    --mf:var(--btn);
     width:100%!important;height:22px!important;padding:0!important;border:solid #0000;border-width:0 4px;border-radius:0!important;justify-content:center;background:var(--mf)!important;
-    &:hover{background:%h3(vcontrols/red-button-highlight-alpha),var(--mf)!important}
-    &:active{--mf:%h3(vcontrols/red-button-down);& svg{translate:1px 1px}}
+    &:hover{background:var(--btnh),var(--mf)!important}
+    &:active{--mf:var(--btnp);& svg{translate:1px 1px}}
   }
 }
 }
