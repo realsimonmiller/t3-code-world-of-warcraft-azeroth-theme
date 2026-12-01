@@ -56,6 +56,8 @@ code,pre,kbd,[data-language],[data-inline-code],.xterm{font-family:var(--font-mo
 ::selection{background:#6d5c0f;color:#fff}
 /* the game has no rounded cards and no soft shadows; a part that wants either says so with !important */
 *{border-radius:0!important;box-shadow:none!important}
+/* except the account badge on a provider icon: T3's own round tag (rounded-full), a circle, a pill for two letters */
+.absolute.rounded-full.text-4xs{border-radius:9999px!important}
 
 /* T3 draws soft inner rims with ::before on these */
 [data-slot=popover-popup]::before,[data-slot=tooltip-popup]::before,[data-slot=composer-shell]::before,[data-slot=input-control]::before{display:none}

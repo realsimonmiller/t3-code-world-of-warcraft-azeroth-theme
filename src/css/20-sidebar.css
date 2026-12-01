@@ -169,6 +169,9 @@
 }
 }
 
+/* the pin on a pinned thread: the epic item colour (ITEM_QUALITY_COLORS[4], a335ee); white while hovered (unpin) */
+[data-app-sidebar] :is([role=img][aria-label=Pinned],button[aria-label="Unpin thread"]){color:#a335ee!important;& svg{color:inherit!important}&:hover{color:#fff!important}}
+
 @media (prefers-reduced-motion:no-preference){
   [data-app-sidebar] [data-sidebar-row][aria-label]{
     &:is([aria-label*=", Working,"],[aria-label*=", Connecting,"])::before{animation:sbp 1.4s ease-in-out infinite alternate}
