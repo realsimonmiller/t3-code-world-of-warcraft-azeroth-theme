@@ -43,7 +43,7 @@ sprite may be defined in one file only.
   then travels from one arrow to the other and the arrow at the end it has reached is greyed.
   Every scroll step restyles that scroller's children, so not for the conversation.
 - Custom properties named `--u` plus one or two characters (`--u0` … `--ua` …) are the build's
-  data URIs. Do not name your own that way.
+  data URIs, and `--A` and `--R` its atlas aliases. Do not name your own that way.
 - `00-base` sets two global rules: `*{border-radius:0!important;box-shadow:none!important}`. The
   game has no rounded cards and no soft shadows. When you do want a radius or a glow, write it
   with `!important`; any selector of yours outranks `*`.
@@ -123,7 +123,8 @@ stored once.
 | `--fq` | Morpheus if installed, then Cinzel, Trajan Pro, then `--f` | quest titles, letters and books (QuestTitleFont, ItemTextFontNormal) |
 | `--fc` | Arial Narrow, then Liberation Sans Narrow, Nimbus Sans Narrow, Roboto Condensed, Arial | chat, combat log, edit boxes, numbers (ChatFontNormal) |
 | `--font-mono` | the app's own | code; `code, pre, kbd, [data-language], [data-inline-code], .xterm` are pinned to it |
-| `--A` | `var(--theme-background-image,none)` | the atlas; what every atlas macro expands to |
+| `--A` | `var(--theme-background-image,none)` | the atlas picture (the wallpaper's `background-image`) |
+| `--R` | `var(--A) no-repeat` | what every atlas layer starts with: `var(--R) position/size` |
 
 Content text is white, from the colour roles in `src/colors.json`; terminal, file tree and diff
 take their colours from the roles only. Sizes for chrome come from `docs/classic-pass.md`;

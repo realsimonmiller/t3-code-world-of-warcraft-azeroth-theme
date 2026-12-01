@@ -889,19 +889,20 @@ async function main() {
   }
 
   // pass 2: expand
-  const A = "var(--A)";
+  const A = "var(--A)"; // the atlas image alone: the wallpaper's longhands
+  const R = "var(--R)"; // the atlas image with no-repeat: every atlas layer starts with it, so none spells no-repeat out
   const place = (a, role, where) => {
     const it = placeOf.get(`${a.key}#${a.part}@${role}`);
     if (!it) die(`${where}: no atlas place for ${a.key}#${a.part}@${role}; this is a build bug.`);
     return it;
   };
   const layer = {
-    at: (p, k) => `${A} ${px(-p.x * k)} ${px(-p.y * k)}/${px(W * k)} auto no-repeat`,
-    fit: (p) => `${A} ${pcPos(p.x / (W - p.w), W / p.w)} ${pcPos(p.y / (H - p.h), H / p.h)}/${pc(W / p.w)} ${pc(H / p.h)} no-repeat`,
-    top: (p, k) => `${A} ${pcPos(p.x / (W - p.w), W / p.w)} ${px(-(H - p.h) * k)}/${pc(W / p.w)} ${px(H * k)} no-repeat`,
-    bot: (p, k) => `${A} ${pcPos(p.x / (W - p.w), W / p.w)} calc(100% + ${px((H - p.h) * k)})/${pc(W / p.w)} ${px(H * k)} no-repeat`,
-    lft: (p, k) => `${A} ${px(-(W - p.w) * k)} ${pcPos(p.y / (H - p.h), H / p.h)}/${px(W * k)} ${pc(H / p.h)} no-repeat`,
-    rgt: (p, k) => `${A} calc(100% + ${px((W - p.w) * k)}) ${pcPos(p.y / (H - p.h), H / p.h)}/${px(W * k)} ${pc(H / p.h)} no-repeat`,
+    at: (p, k) => `${R} ${px(-p.x * k)} ${px(-p.y * k)}/${px(W * k)} auto`,
+    fit: (p) => `${R} ${pcPos(p.x / (W - p.w), W / p.w)} ${pcPos(p.y / (H - p.h), H / p.h)}/${pc(W / p.w)} ${pc(H / p.h)}`,
+    top: (p, k) => `${R} ${pcPos(p.x / (W - p.w), W / p.w)} ${px(-(H - p.h) * k)}/${pc(W / p.w)} ${px(H * k)}`,
+    bot: (p, k) => `${R} ${pcPos(p.x / (W - p.w), W / p.w)} calc(100% + ${px((H - p.h) * k)})/${pc(W / p.w)} ${px(H * k)}`,
+    lft: (p, k) => `${R} ${px(-(W - p.w) * k)} ${pcPos(p.y / (H - p.h), H / p.h)}/${px(W * k)} ${pc(H / p.h)}`,
+    rgt: (p, k) => `${R} calc(100% + ${px((W - p.w) * k)}) ${pcPos(p.y / (H - p.h), H / p.h)}/${px(W * k)} ${pc(H / p.h)}`,
   };
   const four = (v, f) => {
     const s = v.map(f);
@@ -962,7 +963,7 @@ async function main() {
       case "mid": {
         // centred at its own size; only for boxes no larger than the sprite (plus the gutter)
         const p = place(a, "free", where);
-        return `${A} calc(50% + ${px((W / 2 - p.x - p.w / 2) * k)}) calc(50% + ${px((H / 2 - p.y - p.h / 2) * k)})/${px(W * k)} auto no-repeat`;
+        return `${R} calc(50% + ${px((W / 2 - p.x - p.w / 2) * k)}) calc(50% + ${px((H / 2 - p.y - p.h / 2) * k)})/${px(W * k)} auto`;
       }
       case "fit":
         return layer.fit(place(a, "free", where));
@@ -1048,7 +1049,7 @@ async function main() {
   }
   if (errors.length) return;
 
-  const prelude = `:root{--A:var(--theme-background-image,none)${[...uris.values()].map((u) => `;${u.name}:${u.url}`).join("")}}`;
+  const prelude = `:root{--A:var(--theme-background-image,none);--R:var(--A) no-repeat${[...uris.values()].map((u) => `;${u.name}:${u.url}`).join("")}}`;
   const css = prelude + chunks.join("");
 
   // checks on the final text
@@ -1067,7 +1068,7 @@ async function main() {
 
   // budgets
   const dataRows = [
-    { label: "atlas alias --A and :root wrapper", chars: prelude.length - [...uris.values()].reduce((n, u) => n + u.name.length + u.url.length + 2, 0) },
+    { label: "atlas aliases --A, --R and :root wrapper", chars: prelude.length - [...uris.values()].reduce((n, u) => n + u.name.length + u.url.length + 2, 0) },
     ...[...uris].map(([key, u]) => ({ label: `${u.name} ${key} (${u.size}, ${u.enc.format ?? "webp"}${u.enc.format === "png" ? "" : u.enc.lossless ?? u.enc.quality === undefined ? " lossless" : ` q${u.enc.quality}`})`, chars: u.name.length + u.url.length + 2 })),
     ...inlineData.map((d) => ({ label: `inline ${d.label}`, chars: d.chars })),
   ];

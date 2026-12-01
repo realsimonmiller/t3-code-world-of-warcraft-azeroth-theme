@@ -342,8 +342,12 @@ X{background:<left> border-box,<right> border-box,<middle T3> padding-box;border
 `--theme-background-image` does not exist until the image has loaded, and a declaration that
 uses a missing variable is invalid at computed-value time: the whole `background` falls back,
 including a colour in the same shorthand. The build defines
-`:root{--A:var(--theme-background-image,none)}` and every macro uses `var(--A)`, so before the
+`:root{--A:var(--theme-background-image,none)}` and every macro uses it, so before the
 image arrives each layer is `none` and the fallback colour in the same declaration still paints.
+Atlas layers are written `var(--R) position/size`, where `--R` is `var(--A) no-repeat`: a layer's
+parts may stand in any order, so the alias carries the `no-repeat` every layer needs and none
+spells it out (10 characters a layer, about 1,400 in all). Only the wallpaper, which is set with
+longhands, uses `var(--A)` itself. Never add a repeat keyword after an atlas macro.
 On this box T3 set the variable about 2 s after the page started loading.
 
 ## AVIF with alpha in a data URI
