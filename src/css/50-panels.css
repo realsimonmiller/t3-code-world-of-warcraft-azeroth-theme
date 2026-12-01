@@ -47,7 +47,7 @@ aside[data-thread-terminal-drawer]{
 
 /* ---- thread details card: quest-watch text, no box ---- */
 [data-thread-details-card]{
-  border:0!important;border-image:none!important;border-radius:0!important;
+  border:0!important;
   background:linear-gradient(90deg,#0000,#0008 25%)!important;
   font-size:12px;
   & section{
@@ -59,7 +59,7 @@ aside[data-thread-terminal-drawer]{
   & button{
     padding-left:20px;color:var(--g)!important;
     &:hover{color:#fff!important}
-    &:disabled{filter:none;color:#808080!important;& svg{color:#808080}}
+    &:disabled{filter:none;color:gray!important;& svg{color:gray}}
     &[aria-haspopup=menu]{padding:0;width:28px}
   }
   /* values are the white objective lines */
@@ -108,7 +108,7 @@ aside[data-thread-terminal-drawer]{
   border:0!important;background:none!important;
   & nav *{color:var(--g)}
   & li:last-child *{color:#fff}
-  & button:disabled svg{color:#808080}
+  & button:disabled svg{color:gray}
   & [data-slot=toggle-group],& [data-slot=separator]{background:none!important}
 }
 

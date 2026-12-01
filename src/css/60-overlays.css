@@ -49,7 +49,7 @@
 :is([data-slot=menu-item],[data-slot=menu-checkbox-item],[data-slot=menu-radio-item],[data-slot=menu-sub-trigger],[data-slot=select-item],[data-slot=combobox-item],[data-slot=autocomplete-item],[data-slot=command-item],[data-context-menu] [role=menuitem],[data-effort-row]){
   min-height:24px;font-size:13px;color:#fff!important;
   &:is([data-highlighted],[data-active=true],[data-popup-open],:hover){background:var(--mhl)!important}
-  &:is([data-disabled],[aria-disabled=true],:disabled){color:#808080!important}
+  &:is([data-disabled],[aria-disabled=true],:disabled){color:gray!important}
 }
 /* the drop-down's check (UI-CheckBox-Check), drawn whole: 32 px of art round a 16 px slot; a select list keeps
    the check's place on every entry, as the game does */
@@ -95,7 +95,7 @@
     height:23px!important;min-width:128px;border:0!important;background:var(--dbu)!important;color:var(--g)!important;font:12px var(--f)!important;
     &:hover{background:%fit(vcontrols/dialog-button-highlight-alpha),var(--dbu)!important;color:#fff!important}
     &:active{background:%h3(vcontrols/dialog-button-down)!important}
-    &:disabled{background:%h3(vcontrols/dialog-button-disabled)!important;color:#808080!important}
+    &:disabled{background:%h3(vcontrols/dialog-button-disabled)!important;color:gray!important}
   }
 }
 [data-slot=alert-dialog-popup]{
@@ -113,7 +113,7 @@
 [data-app-modal]{
   &::before{content:"Settings";pointer-events:none;z-index:1}
   & header{border:0!important;background:var(--div);
-    & li{color:#808080;font-size:12px}
+    & li{color:gray;font-size:12px}
     & li[aria-current]{color:var(--g);font-size:16px}
     /* "Restore defaults" is the options frame's Defaults button: a panel button */
     & [data-slot=button]:not([aria-label]){height:22px;padding:0 8px;border:solid #0000;border-width:0 4px;background:var(--btn)!important;color:var(--g)!important;&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
@@ -129,8 +129,6 @@
    coloured 0.4, the background 0.15 at 50 % over the dialog's black */
 [data-slot=settings-group],[data-app-modal] nav[data-workspace-area]{background:#26262680 padding-box!important;border:5px solid #0000!important;border-image:var(--box)!important}
 [data-slot=settings-group]>*{border-color:#0000!important}
-/* a drop-down's value is read, not a tag: 12 px (the base's select-trigger rule says 10) */
-[data-slot=select-trigger]{font-size:12px}
 [data-slot=collapsible-trigger]{color:var(--g)!important;&:hover{color:#fff!important}}
 /* appearance: mode and theme cards are darker boxes in the same quiet border; the full tooltip frame is the hover */
 :is([aria-label="Appearance mode"] button,[data-theme-library-card]){

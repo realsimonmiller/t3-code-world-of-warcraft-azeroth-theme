@@ -73,7 +73,7 @@
   & div:has(>[data-slot=input-control]){position:relative;height:20px;padding:0!important;background:none!important;&>svg{display:none}&>button{position:absolute;right:6px;top:2px;width:16px;height:16px;border:0}&:has(>button) input{padding-right:16px!important}}
   & [data-slot=input-control]{height:20px}
   & input{height:20px!important;line-height:20px!important;font-size:12px!important}
-  & input::placeholder{color:#808080}
+  & input::placeholder{color:gray}
   & [data-sidebar=menu-button]{
     width:22px!important;height:24px!important;background:none!important;
     &:is(:hover,[data-popup-open]){background:%fit(vcontrols/mouse-highlight-alpha)!important;image-rendering:auto}
@@ -142,7 +142,7 @@
 /* drafts: the chat bubble mark instead of T3's pencil */
 & [data-testid=sidebar-draft-row]{--qm:%at(vquest/gossip-chat);&>div>div>svg:first-child{display:none}}
 /* settled rows: grey like the game's trivial quests */
-& [data-testid=sidebar-row-slim][aria-label]{--bt:10px;--tc:#808080;&:hover{--tc:#fff}&>div>span:nth-child(2){font-size:12px;color:var(--tc)!important}}
+& [data-testid=sidebar-row-slim][aria-label]{--bt:10px;--tc:gray;&:hover{--tc:#fff}&>div>span:nth-child(2){font-size:12px;color:var(--tc)!important}}
 & [data-testid=sidebar-row-folder]{
   --bt:10px;padding-left:30px!important;
   &:has(>div:nth-child(2)){--bt:8px}
@@ -162,7 +162,7 @@
   & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
   & :is([data-sidebar=menu-button],li:not(:has(>[data-sidebar]))>*){
     --mf:var(--btn);
-    width:100%!important;height:22px!important;padding:0!important;border:solid #0000;border-width:0 4px;border-radius:0!important;justify-content:center;background:var(--mf)!important;
+    width:100%!important;height:22px!important;padding:0!important;border:solid #0000;border-width:0 4px;justify-content:center;background:var(--mf)!important;
     &:hover{background:var(--btnh),var(--mf)!important}
     &:active{--mf:var(--btnp);& svg{translate:1px 1px}}
   }

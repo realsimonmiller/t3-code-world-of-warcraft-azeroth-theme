@@ -28,7 +28,7 @@
   padding:0 0 0 34px!important;margin-bottom:10px;
   &>div:last-child::before{content:"Say:";position:absolute;left:-34px;top:0;color:#fff;font:var(--cf)}
   & [data-testid=composer-editor]{color:#fff!important;font:var(--cf)!important;padding-left:0!important}
-  & div:has(>[data-testid=composer-editor])+div{color:#808080!important;font:var(--cf)!important;padding:0!important}
+  & div:has(>[data-testid=composer-editor])+div{color:gray!important;font:var(--cf)!important;padding:0!important}
 }
 
 /* the main bar, 43 px: slots + page section | recess | slots + right end */
@@ -102,7 +102,7 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
   color:var(--g)!important;font:12px/22px var(--f)!important;text-shadow:var(--sh);
   &:hover{--pb:var(--btnh),var(--btn);color:#fff!important}
   &:active{--pb:var(--btnp)}
-  &:disabled{--pb:var(--btnd);color:#808080!important}
+  &:disabled{--pb:var(--btnd);color:gray!important}
 }
 
 /* the cast bar (CastingBarFrame): border 256x64 over the 195x13 status bar, spark, flash. The name stands 2 px above

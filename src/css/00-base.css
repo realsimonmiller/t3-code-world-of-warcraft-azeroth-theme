@@ -65,7 +65,7 @@ button:is([class~=bg-primary],[class~=border-input],[class~=bg-destructive]):not
   background:var(--btn)!important;border:solid #0000!important;border-width:0 4px!important;color:var(--g)!important;font:12px var(--f)!important;
   &:is(:hover,:focus-visible){background:var(--btnh),var(--btn)!important;color:#fff!important}
   &:active{background:var(--btnp)!important;padding:2px 7px 0 11px!important}
-  &:disabled{background:var(--btnd)!important;color:#808080!important;opacity:1!important;& svg{color:inherit}}
+  &:disabled{background:var(--btnd)!important;color:gray!important;opacity:1!important;& svg{color:inherit}}
 }
 button{
   & svg{color:var(--g)}
