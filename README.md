@@ -81,13 +81,29 @@ cp theme/wow-azeroth*.json theme/wow-azeroth*.webp ~/.t3/userdata/themes/
 
 ### The experience bar as the context window
 
-The experience bar above the action bar shows how much of the thread's context window is used, once T3
-draws that meter: open the thread details panel, then **Choose what to show → Context window** (it
-comes with Usage limits; T3 shows both only when usage details are turned on). Up to half the window
-fills the bar with the game's purple experience; past half, the rested blue fills over the purple from
-the left, so a full window is a full blue bar (a 1M window: 500k purple, 1M blue). With the panel
-closed or the item hidden, the bar stays the plain decoration. Hovering the bar shows T3's own tooltip
-(beside the details panel).
+The experience bar above the action bar can show how much of the thread's context window is used.
+Up to half the window fills it with the game's purple experience; past half, the rested blue fills
+over the purple from the left, so a full window is a full blue bar (with a 1M window: purple up to
+500k, blue up to 1M). Hover the bar to see T3's own count ("Context: 5% used, 52,707 of 1,000,000
+tokens"; the tooltip opens beside the details panel).
+
+![The experience bar at 5%, 30%, 80% of the window, and with the meter off](screenshots/xp-bar.png)
+
+The theme reads T3's own context meter, which T3 only draws in the thread details panel. To turn it on
+(T3 0.1.13 and the 0.1.14 nightlies):
+
+1. Open the thread details panel: the first of the three buttons at the top right of a thread
+   (**Toggle thread details panel**).
+2. Right-click anywhere in the panel. A menu **Show in thread details** opens.
+3. Tick **Context window**.
+
+<img src="screenshots/xp-guide-menu.png" alt="The Show in thread details menu with Context window" width="240">
+
+Keep the panel open: the bar follows the context only while T3 draws the meter. With the panel
+closed, or Context window unticked, the bar is the plain decoration it always was. T3 remembers the
+setting, so this is a one-time step per computer. While the meter is shown, its row in the panel keeps
+its label and "53k / 1m" with a gap where the small meter was, and the panel loses its blurred
+background (the meter has to leave the panel to sit on the bar).
 
 ### Milestone effects an agent can play
 
