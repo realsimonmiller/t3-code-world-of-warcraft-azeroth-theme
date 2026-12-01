@@ -11,7 +11,7 @@
 div:has(>.messages-timeline-row-frame [data-language^=fx-]){contain:none!important}
 .chat-markdown [data-language^=fx-]{
   --t:1;--in:min(var(--t)*16,1);
-  position:fixed!important;inset:0;z-index:60;margin:0!important;border:0!important;background:radial-gradient(#0006,#000c)!important;pointer-events:none;
+  position:fixed!important;inset:0;z-index:60;margin:0!important;border:0!important;background:radial-gradient(#0006,#000c)!important;pointer-events:none;image-rendering:auto;
   display:grid;place-content:center;opacity:clamp(0,min(var(--t)*12,(1 - var(--t))*4),1);
   & .chat-markdown-codeblock-header{position:absolute;inset:50%;padding:0!important;&>*{display:none}}
   &::before,&::after,& pre.diffs::after,& .chat-markdown-codeblock-header::before,& .chat-markdown-codeblock-header::after{content:""!important;position:absolute;z-index:-1;left:0;top:0;translate:-50% -50%}

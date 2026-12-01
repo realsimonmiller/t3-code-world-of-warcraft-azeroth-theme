@@ -11,7 +11,7 @@ CSS characters after minifying (data URIs counted apart)
   50-panels.css                                               6111  of   6111  (0 left)
   60-overlays.css                                             8409  of   8409  (0 left)
   70-fx.css                                                   2549  of   2549  (0 left)
-  75-milestones.css                                           4125  of   4251  (126 left)
+  75-milestones.css                                           4146  of   4291  (145 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
@@ -52,9 +52,9 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        94905  of 100000  (5095 left)
-  budgets add up to 100000 (files 60166, data 34974, spare 4860)
-  overruns taken from the spare: 0 of 4860
+  css                                                        94926  of 100000  (5074 left)
+  budgets add up to 100000 (files 60206, data 34974, spare 4820)
+  overruns taken from the spare: 0 of 4820
 
 Atlas
 ------------------------------------------------------------------------------------------
