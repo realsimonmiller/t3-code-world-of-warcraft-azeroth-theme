@@ -25,9 +25,10 @@ The base and all parts are re-skinned at the same time, so ownership is strict.
   check boxes and scrollbars, and the shared tokens. Its author is moving these to 1.12 art
   while you work.
 - **Shared tokens keep their names:** `--tip --dlg --bub --btn --btnp --btnh --drop --edit --chk
-  --chkd --tab --taba --sel --hov --div --thumb --track`. Use them by name; they turn classic
-  under you (panel button 22 px high, edit box 20 px, tooltip border 16 px, dialog border
-  32 px). `docs/build.md` gets the final table when the base lands.
+  --chkd --sel --hov --div --thumb --track` (`--tab` and `--taba` were dropped later; nothing read
+  them). Use them by name; they turn classic under you (panel button 22 px high, edit box 20 px,
+  tooltip border 16 px, dialog border 32 px). `docs/build.md` gets the final table when the base
+  lands.
 - **`--metal --inset --rock --marble --parch` are modern leftovers.** Stop using them. They are
   deleted when the parts are joined. Declare the 1.12 fill or frame you need in your own file;
   a sprite used by two parts is stored once.
@@ -109,7 +110,7 @@ here all day.
 | User message | The chat bubble backdrop with its tail |
 | Code block | A game tooltip: the tooltip border and background |
 | Work log | Chat frame lines on the chat frame's dark wash, combat log colours |
-| Changed files | Quest reward items: the item name frame with a real icon in a slot |
+| Changed files | (dropped: T3 no longer renders that card; dropped in the trim of 1 December) |
 | Approval request | A static pop-up: the dialog box border and background, the alert icon, panel buttons |
 | Composer | The chat edit box over the one-piece stone main bar: real slot tiles, the gryphon end caps, the experience bar; real 1.12 icons in the slots |
 | Cast bar | The cast bar border, spark and flash over the status bar fill |

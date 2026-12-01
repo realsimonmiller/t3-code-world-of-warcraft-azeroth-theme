@@ -1,9 +1,9 @@
 # The demo harness
 
-A private copy of T3 Code 0.1.11 on this box, driven by headless Chrome, so an agent can see a
-theme. It never touches the box's own T3 (`~/.t3`, port 3773): every T3 command runs the real
-binary `/usr/local/libexec/t3` with `T3CODE_HOME=<demo home>` and `--base-dir <demo home>`, and
-the code refuses any home outside `/home/agent/work/t3-wow-demo`.
+A private copy of T3 Code (the box's own build, 0.1.13 at present), driven by headless Chrome, so an
+agent can see a theme. It never touches the box's own T3 (`~/.t3`, port 3773): every T3 command runs
+the real binary `/usr/local/libexec/t3` with `T3CODE_HOME=<demo home>` and `--base-dir <demo home>`,
+and the code refuses any home outside `/home/agent/work/t3-wow-demo`.
 
 Run everything from the repo root. Give every agent its own `--instance` name.
 
@@ -51,7 +51,7 @@ The theme id is the JSON file's basename. The image sits beside it as
 | View | Shows | Files |
 | --- | --- | --- |
 | `new` | New-thread screen | `new` |
-| `thread` | "Add a Celsius option": user bubble, work log fold, reply with inline code and a code block, changed-files card, details card | `thread` |
+| `thread` | "Add a Celsius option": user bubble, work log fold, reply with inline code and a code block, details card | `thread` |
 | `rich` | "Forecast style guide": h2, h3, bullets with a nested one, numbered list, table, blockquote, link, bold, italic, code block | `rich` (top), `rich-end` |
 | `plain` | Short thread: two questions, two one-line replies | `plain` |
 | `failed` | Failed thread: error alert, reasoning row, command row, provider error | `failed` |
@@ -97,7 +97,7 @@ export default async ({ page, views, shot, fakeState, openThread, setPanel, thre
 | File | Prints |
 | --- | --- |
 | `survey.js` | every `data-*` hook and `aria-label` with counts and the first box |
-| `selectors.js` | counts for the hooks the theme guide and reference.md name |
+| `selectors.js` | counts for the hooks the theme's CSS relies on (0 where the part is on screen: the hook is gone) |
 | `skeleton.js` | the element tree under the main hooks, without Tailwind classes |
 | `pseudo.js` | elements that already draw `::before` or `::after` |
 | `opaque.js` | large layers that paint a background (they hide a wallpaper) |
@@ -123,7 +123,7 @@ separate warning for that).
   template/            seeded once by setup: home/ (T3 data), ironforge-weather/ (git repo), threads.json
   inst-<name>/         a copy of the template with its own home/, project, server.log, run.json (pid, port)
   shots/<name>/<id>/   default output
-  proof/, survey/      evidence for docs/techniques.md and docs/hooks.md
+  proof/, survey/      evidence for docs/techniques.md and the first docs/hooks.md survey (0.1.11)
 ```
 
 - An instance is created on first use (copy, then the project path is rewritten in its sqlite)

@@ -69,8 +69,8 @@ Budget (`src/budget.json`): 61,000 characters for rules, 38,000 for data URIs, 1
   a commercial typeface, so it is not embedded. The theme uses it when it is installed and falls
   back to Optima, Palatino and Georgia.
 
-`assets/sprites/` holds the cropped pieces the theme uses, and `assets/manifest.json` records
-where each came from. Bulk downloads stay out of git (`assets/raw/`).
+`assets/sprites/` holds the cropped pieces the theme uses, and `assets/manifest/<group>.json`
+records where each came from. Bulk downloads stay out of git (`assets/raw/`).
 
 This is a non-commercial fan project. World of Warcraft and its art are © Blizzard Entertainment.
 The README carries that notice, and the repo is not affiliated with or endorsed by Blizzard.
@@ -90,7 +90,7 @@ The README carries that notice, and the repo is not affiliated with or endorsed 
 | User message | A chat bubble ("say") | Chat bubble nine-slice and tail | T4 |
 | Work log rows | Combat log lines | Colour and small icons | CSS |
 | Code block | An item tooltip: dark panel, gold-white border, language as the item name | Tooltip nine-slice | T4 |
-| Changed files card | Quest rewards: "Rewards" heading and item slots | Item slot border | T4 |
+| ~~Changed files card~~ | Dropped: T3 no longer renders that card; dropped in the trim of 1 December | | |
 | Approval request | A gossip dialog with Accept and Decline | Gold dialog frame, red buttons | T4 |
 | Composer | Chat edit box over the main action bar, gryphons at both ends, buttons in action slots | Action bar, gryphons, slot frames | T3, T2 |
 | Under the composer | Experience bar | XP bar art | T3 |
