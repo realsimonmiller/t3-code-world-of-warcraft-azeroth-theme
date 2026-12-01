@@ -11,6 +11,7 @@ texture, drawn at its original size and pixel-exact on high-density screens.
 | ![A new thread](screenshots/new.jpg) | ![A long reply](screenshots/rich.jpg) |
 | ![Right panel and terminal](screenshots/panels.jpg) | ![An approval request while the agent works](screenshots/approval.jpg) |
 | ![A question from the agent](screenshots/input.jpg) | ![Settings](screenshots/settings.jpg) |
+| ![The cast bar while the agent works](screenshots/working.jpg) | ![The moment a turn finishes](screenshots/quest-complete.jpg) |
 
 Close up, at the size a 2x screen shows it:
 
@@ -43,24 +44,40 @@ Close up, at the size a 2x screen shows it:
 | --- | --- | --- |
 | Working | Grey `?` | A cast bar fills above the composer, naming a spell from the game with every cast |
 | Finished while you watch | Gold `?`, the title in the quest log's green | "Quest Complete" appears as the game's zone text, with a star flash |
+| Pinned | The pin in the purple of an epic item | |
 | Needs approval or an answer | Gold `!` | The request, in the game's dialog frame, gets a pulsing gold rim |
 | Failed | Skull | The game's low-health red glow pulses at the window edges |
 
 All motion respects the reduced-motion setting.
 
-![The moment a turn finishes](screenshots/quest-complete.jpg)
+## Versions
+
+The same interface over six backgrounds. Hallowfall is the main theme; the others use Blizzard's
+World of Warcraft Classic launch art (3840x2160, scaled to the theme's 3200x1800) and the throne
+room of the Imperial Chamber.
+
+| | | |
+| --- | --- | --- |
+| ![Hallowfall](screenshots/versions/hallowfall.jpg) **Azeroth: Hallowfall** | ![Thousand Needles](screenshots/versions/thousand-needles.jpg) **Azeroth: Thousand Needles** | ![Westfall](screenshots/versions/westfall.jpg) **Azeroth: Westfall** |
+| ![Andorhal](screenshots/versions/andorhal.jpg) **Azeroth: Andorhal** | ![C'Thun](screenshots/versions/cthun.jpg) **Azeroth: C'Thun** | ![Imperial Chamber](screenshots/versions/imperial-chamber.jpg) **Azeroth: Imperial Chamber** |
+
+Each version is its own pair of files in `theme/`: `wow-azeroth.json` (Hallowfall),
+`wow-azeroth-thousand-needles.json`, `-westfall`, `-andorhal`, `-cthun` and `-imperial-chamber`,
+each with the `.webp` of the same name.
 
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is about 85,000 characters of CSS; older versions stop
+Needs T3 Code 0.1.11 or later (the theme is about 96,000 characters of CSS; older versions stop
 at 50,000).
 
-Copy the two files in `theme/` into T3's themes folder and pick **Azeroth** in Settings,
-Appearance:
+Copy a version's two files from `theme/` into T3's themes folder and pick it in Settings,
+Appearance (**Azeroth: Hallowfall** for the main one):
 
 ```sh
 mkdir -p ~/.t3/userdata/themes
 cp theme/wow-azeroth.json theme/wow-azeroth.webp ~/.t3/userdata/themes/
+# or every version:
+cp theme/wow-azeroth*.json theme/wow-azeroth*.webp ~/.t3/userdata/themes/
 ```
 
 ## Fonts
