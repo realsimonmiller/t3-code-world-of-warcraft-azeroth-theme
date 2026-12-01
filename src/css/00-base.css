@@ -114,7 +114,7 @@ div[class~=border-input]:not([data-slot]){border:5px solid #0000!important;borde
    not the atlas: Chrome resolves var() in keyframes once, before T3 has set the atlas, and keeps the empty result */
 @property --kp{syntax:"<percentage>";inherits:true;initial-value:50%}
 @keyframes sbk{0%{--kp:0%;--au:%img(vcontrols/scroll-up-disabled) 50% 50%/16px no-repeat}.2%,99.8%{--au:initial;--ad:initial}to{--kp:100%;--ad:%img(vcontrols/scroll-down-disabled) 50% 50%/16px no-repeat}}
-::-webkit-scrollbar-thumb:horizontal{background:%img(vcontrols/scroll-knob) 50% 50%/16px 16px no-repeat!important}
+::-webkit-scrollbar-thumb:horizontal{background:var(--thumb)!important}
 
 /* 1.12 art is drawn for 1x: on whole-number screen densities show its pixels exactly; pictures and video stay smooth */
 @media (resolution:2dppx),(resolution:3dppx){
