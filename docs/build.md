@@ -119,7 +119,6 @@ stored once.
 | `--gy` | `#b3b3b3` | quiet text |
 | `--ink` | `#2e1f0f` | text on parchment |
 | `--nv` | `#11141d` | tooltip navy |
-| `--dk` | `#0b0b0b` | near-black panel |
 | `--sh` | `1px 1px 0 #000` | the game's text shadow |
 | `--f` | Friz Quadrata if installed, else the embedded face, then Optima, Palatino, Georgia | interface font (also `--font-sans`) |
 | `--fq` | Morpheus if installed, then Cinzel, Trajan Pro, then `--f` | quest titles, letters and books (QuestTitleFont, ItemTextFontNormal) |
@@ -155,7 +154,6 @@ width; your `border` width only says where the content starts.
 | `--rd` `--dot` | `vcontrols/radio-normal`, `radio-checked`: 16×16, centred | `width:16px;height:16px;background:var(--rd)`; checked `background:var(--dot)` |
 | `--x` `--xp` `--xh` | `vcontrols/close-up`, `close-down`, `close-highlight-alpha`: 32×32, centred | `width:32px;height:32px;background:var(--x)`; hover `var(--xh),var(--x)`; pressed `var(--xp)` |
 | `--sldt` | `vcontrols/slider-thumb`: 32×32 (12×19 drawn), centred | the thumb of a range input; box at most 32×32 |
-| `--tab` `--taba` `--tabh` | `vcontrols/tab-inactive`, `tab-active` (64×32, caps 16), `tab-highlight-alpha` (stretched) | `height:32px;border:solid #0000;border-width:0 1px;background:var(--tab)`; selected `var(--taba)`; hover `var(--tabh),var(--tab)`. `--tabh` is blue: it is the game's own tab glow (`UI-Character-Tab-Highlight`, used by every 1.12 tab). Bottom tabs of a book window: `vcontrols/char-tab-*`, yours to declare. |
 | `--sel` | `vcontrols/listbox-highlight-alpha`: gold, 128×16, stretched over the box | a selected row; add `image-rendering:auto` to the row when it is much longer than 128 px |
 | `--hov` | `vcontrols/questlog-title-highlight-alpha`: white, 128×16, stretched | a hovered row (the quest log tints it by difficulty: lay a colour over it if you want that) |
 | `--div` | `vcontrols/dialog-divider` art (193×16, caps 8 and 12, middle repeats) on the box's bottom edge | `background:var(--div)` on any box; the 16 px strip sits on its bottom edge |

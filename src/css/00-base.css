@@ -9,7 +9,6 @@
   --gy:#b3b3b3;           /* quiet text */
   --ink:#2e1f0f;          /* text on parchment */
   --nv:#11141d;           /* tooltip navy */
-  --dk:#0b0b0b;           /* near-black panel */
   --sh:1px 1px 0 #000;    /* the game's text shadow */
   --f:Friz,Azeroth,Optima,Palatino,Georgia,serif;
   --fq:Morpheus,Cinzel,"Trajan Pro",var(--f);                                  /* quest titles, letters */
@@ -36,9 +35,6 @@
   --xp:%mid(vcontrols/close-down);
   --xh:%mid(vcontrols/close-highlight-alpha);
   --sldt:%mid(vcontrols/slider-thumb);
-  --tab:%h3(vcontrols/tab-inactive);
-  --taba:%h3(vcontrols/tab-active);
-  --tabh:%fit(vcontrols/tab-highlight-alpha);
   --sel:%fit(vcontrols/listbox-highlight-alpha);
   --hov:%fit(vcontrols/questlog-title-highlight-alpha);
   --div:%x3(base/div bottom);
