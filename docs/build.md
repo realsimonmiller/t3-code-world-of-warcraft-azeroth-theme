@@ -100,9 +100,8 @@ scrollbars. To build a private variant without touching `theme/`:
 
 ### Budget
 
-`src/budget.json` holds the plan, in characters after minifying: data URIs 34,000; `00-base`
-9,000; `20-sidebar` 9,000; `30-chat` 11,000; `40-composer` 9,000; `50-panels` 8,000;
-`60-overlays` 11,000; `70-fx` 6,000; spare 3,000. Going over your number is a build warning, not
+`src/budget.json` holds the plan, in characters after minifying: one number for the data URIs,
+one per CSS file, and a spare. Going over your number is a build warning, not
 an error; over 100,000 in total is an error. `theme/report.txt` shows where you stand after every
 build (it is written on a failed build too).
 
@@ -159,9 +158,6 @@ width; your `border` width only says where the content starts.
 | `--div` | `vcontrols/dialog-divider` art (193×16, caps 8 and 12, middle repeats) on the box's bottom edge | `background:var(--div)` on any box; the 16 px strip sits on its bottom edge |
 | `--brk` | `vcontrols/horizontal-break`: 256×32, centred, the parchment ornament | `height:32px;background:var(--brk)` |
 | `--thumb` `--track` | `vcontrols/scroll-knob` (16×16) centred in the thumb; a dark wash (1.12 draws no track) | applied by the base to every scrollbar |
-
-Modern leftovers, still defined until the parts are joined, **do not use**: `--metal --inset
---rock --marble --parch`.
 
 **Applied by `00-base`** (restyle through your own file, do not copy): the fonts; the wallpaper
 and the cleared layers; the panel button on `button` with class `bg-primary`, `border-input` or
