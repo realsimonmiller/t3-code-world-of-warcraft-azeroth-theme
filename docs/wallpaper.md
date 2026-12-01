@@ -101,11 +101,6 @@ differs ("Hallowfall", "Westfall", ...), as it does Catppuccin. That works only 
 only, so without the picture); a theme published with its picture (`t3 theme set`, the only way a picture gets in)
 loses the collection on the way, so for now the five still show as five cards.
 
-Andorhal and C'Thun are animated again, from 4K clips (Seedance 2.0 at 3840×2160, 5 s, made from the 4K still as first
-frame; `assets/wallpaper/animated/*-4k.mp4`). `tools/make-animated.mjs` (configured in `src/animated.json`; those versions
-are left out of `tools/make-versions.mjs`) scales the clip to the wallpaper's 3200 px, aligns and colour-matches it to the
-still, and writes an animated WebP whose first frame is the whole theme with the sharp still and whose other frames
-repaint only what moves (12 fps, 60 frames; Andorhal 12.5 MB at quality 82 to stay under 16 MB, C'Thun 8.2 MB at 88).
-Thousand Needles and Westfall stay stills until their 4K clips are made. The first animated round (720p clips, which
-Simon found too soft) is in git history (commit 2fe220b). An animated image can't be paused from CSS, so the
-reduced-motion setting does not stop it.
+Andorhal and C'Thun were animated for a while, from 4K clips (Seedance 2.0 at 3840×2160): `tools/make-animated.mjs`,
+`src/animated.json` and the clips are in git history (commit 797992b). Simon dropped them (1 December): all five versions
+are stills again, and no clips are planned for Thousand Needles and Westfall.

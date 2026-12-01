@@ -15,8 +15,7 @@ const art = read(P("src/art.json"));
 const want = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const bad = want.filter((n) => !cfg.versions[n]);
 if (bad.length) throw new Error(`unknown version: ${bad.join(", ")}`);
-const animated = fs.existsSync(P("src/animated.json")) ? Object.keys(read(P("src/animated.json")).variants) : [];
-const names = Object.keys(cfg.versions).filter((n) => !animated.includes(n) && (!want.length || want.includes(n)));
+const names = Object.keys(cfg.versions).filter((n) => !want.length || want.includes(n));
 
 for (const name of names) {
   const v = cfg.versions[name], id = `wow-azeroth-${name}`;
