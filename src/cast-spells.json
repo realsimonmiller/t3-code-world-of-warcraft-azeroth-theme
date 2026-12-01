@@ -138,6 +138,11 @@
    "seconds": 1.5
   },
   {
+   "name": "Conjure Water",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
    "name": "Smite",
    "type": "cast",
    "seconds": 2.5
@@ -163,14 +168,34 @@
    "seconds": 3
   },
   {
+   "name": "Herb Gathering",
+   "type": "cast",
+   "seconds": 5
+  },
+  {
+   "name": "Rebirth",
+   "type": "cast",
+   "seconds": 2
+  },
+  {
    "name": "Flamestrike",
    "type": "cast",
    "seconds": 3
   },
   {
+   "name": "Redemption",
+   "type": "cast",
+   "seconds": 10
+  },
+  {
    "name": "Rain of Fire",
    "type": "channel",
    "seconds": 8
+  },
+  {
+   "name": "Ghost Wolf",
+   "type": "cast",
+   "seconds": 3
   },
   {
    "name": "Holy Fire",
@@ -183,6 +208,16 @@
    "seconds": 8
   },
   {
+   "name": "Pick Lock",
+   "type": "cast",
+   "seconds": 5
+  },
+  {
+   "name": "Create Healthstone",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
    "name": "Hurricane",
    "type": "channel",
    "seconds": 10
@@ -193,8 +228,23 @@
    "seconds": 10
   },
   {
+   "name": "Ancestral Spirit",
+   "type": "cast",
+   "seconds": 10
+  },
+  {
+   "name": "Skinning",
+   "type": "cast",
+   "seconds": 3
+  },
+  {
    "name": "Mind Flay",
    "type": "channel",
+   "seconds": 3
+  },
+  {
+   "name": "Summon Felsteed",
+   "type": "cast",
    "seconds": 3
   },
   {

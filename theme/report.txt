@@ -7,7 +7,7 @@ CSS characters after minifying (data URIs counted apart)
   20-sidebar.css                                              9413  of   9413  (0 left)
   30-chat.css                                                 6180  of   6180  (0 left)
   40-composer.css                                             9749  of   9749  (0 left)
-  45-cast-spells.css                                          4300  of   4300  (0 left)
+  45-cast-spells.css                                          5391  of   5500  (109 left)
   50-panels.css                                               6111  of   6111  (0 left)
   60-overlays.css                                             8409  of   8409  (0 left)
   70-fx.css                                                   2549  of   2549  (0 left)
@@ -52,9 +52,9 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        93814  of 100000  (6186 left)
-  budgets add up to 100000 (files 58966, data 34974, spare 6060)
-  overruns taken from the spare: 0 of 6060
+  css                                                        94905  of 100000  (5095 left)
+  budgets add up to 100000 (files 60166, data 34974, spare 4860)
+  overruns taken from the spare: 0 of 4860
 
 Atlas
 ------------------------------------------------------------------------------------------
