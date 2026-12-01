@@ -7,22 +7,24 @@
    switching threads shows nothing. filter:opacity() fades in, opacity fades out.
    The star is the scroller's ::before, the text its content container's ::before (later in the tree, so on top);
    both sticky in the scroller, centred in the upper third of the conversation, below every popup. */
-.messages-timeline-scroll::before,.messages-timeline-scroll>div::before{
-  content:"";display:block;position:sticky;z-index:20;pointer-events:none;image-rendering:auto;
-  opacity:0;filter:opacity(1);scale:1
-}
-.messages-timeline-scroll::before{
-  top:calc(22vh - 128px);width:256px;height:256px;margin:0 auto -256px;
-  /* the scroller is an isolated group, so a blend mode adds onto nothing: the burst's brightness becomes its alpha */
-  background:#fff1c4;mask:%fit(vfx/starburst) luminance,%fit(vfx/starburst) luminance;
-  transition:filter .15s .3s,scale .6s ease-out .3s,opacity .8s .7s
-}
-.messages-timeline-scroll>div::before{
-  content:"Quest Complete";top:calc(22vh - 40px);height:80px;margin-bottom:-80px;
-  font:52px/80px var(--f);text-align:center;color:#ffedc2;
-  /* the soft black halo lifts the lettering off whatever row it crosses (a bubble's rim, parchment, the work log) */
-  -webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000,0 0 10px #000,0 0 10px #000;
-  transition:filter .5s .3s,opacity 2s 1.8s
+.messages-timeline-scroll{
+  &::before,&>div::before{
+    content:"";display:block;position:sticky;z-index:20;pointer-events:none;image-rendering:auto;
+    opacity:0;filter:opacity(1);scale:1
+  }
+  &::before{
+    top:calc(22vh - 128px);width:256px;height:256px;margin:0 auto -256px;
+    /* the scroller is an isolated group, so a blend mode adds onto nothing: the burst's brightness becomes its alpha */
+    background:#fff1c4;mask:%fit(vfx/starburst) luminance,%fit(vfx/starburst) luminance;
+    transition:filter .15s .3s,scale .6s ease-out .3s,opacity .8s .7s
+  }
+  &>div::before{
+    content:"Quest Complete";top:calc(22vh - 40px);height:80px;margin-bottom:-80px;
+    font:52px/80px var(--f);text-align:center;color:#ffedc2;
+    /* the soft black halo lifts the lettering off whatever row it crosses (a bubble's rim, parchment, the work log) */
+    -webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000,0 0 10px #000,0 0 10px #000;
+    transition:filter .5s .3s,opacity 2s 1.8s
+  }
 }
 .messages-timeline-scroll:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])){
   &::before,&>div::before{opacity:1;filter:opacity(0);transition:none}
@@ -33,7 +35,7 @@
    gone again 100 ms after; the text never showed. Both fade-ins wait 0.3 s for margin. The alert clears with the
    next turn, so a later good turn still gets its banner (seen). */
 :root:has([data-slot=alert][data-variant=error],[data-sidebar-row][aria-current=page]:is([aria-label*=", Failed"],[aria-label*=", Limited"])){
-  & .messages-timeline-scroll::before,& .messages-timeline-scroll>div::before{transition:none}
+  & .messages-timeline-scroll{&::before,&>div::before{transition:none}}
   /* 2. Low health: the 1.12 texture stretched past the window so only its edge glow shows, added to what is
      under it, over the windows and below popups; peaks three times, then rests as a faint rim */
   & [data-slot=sidebar-wrapper]::after{
@@ -60,8 +62,7 @@
 }
 @media (prefers-reduced-motion:reduce){
   /* no motion: the text appears and goes in one step each, the star stays off */
-  .messages-timeline-scroll::before{transition:none}
-  .messages-timeline-scroll>div::before{transition:filter 0s .3s,opacity 0s 3.3s}
+  .messages-timeline-scroll{&::before{transition:none}&>div::before{transition:filter 0s .3s,opacity 0s 3.3s}}
 }
 @keyframes fxlh{from{opacity:1}to{opacity:.3}}
 @keyframes fxpg{from{opacity:1}to{opacity:.4}}

@@ -95,9 +95,9 @@
   &:hover{color:#fff!important;--ph:%at(vcontrols/plus-highlight-alpha)}
   & span{color:inherit!important}
   &>svg{display:none}
+  & [data-slot=project-monogram],&::before{width:16px;height:16px;flex:none;background:var(--ph,none),var(--pm)}
+  & [data-slot=project-monogram] svg{opacity:0}
 }
-& [data-testid=sidebar-project-folder]>button [data-slot=project-monogram],& li[data-testid$=-header]>button::before{width:16px;height:16px;flex:none;background:var(--ph,none),var(--pm)}
-& [data-testid=sidebar-project-folder]>button [data-slot=project-monogram] svg{opacity:0}
 & li[data-testid$=-header]>button{gap:6px;&::before{content:""}& span[aria-hidden]{background:#b3b3b340}}
 
 /* quests (and search hits): gold GameFontNormal titles, white when hovered or selected, the real title highlight */

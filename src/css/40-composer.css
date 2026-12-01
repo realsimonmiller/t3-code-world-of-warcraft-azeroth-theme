@@ -12,7 +12,7 @@
   &::before{%spr(vhud/gryphon-left);left:-96px}
   &::after{%spr(vhud/gryphon-right);right:-96px}
 }
-@container cl (width<940px){[data-chat-composer-surface]::before,[data-chat-composer-surface]::after{display:none}}
+@container cl (width<940px){[data-chat-composer-surface]{&::before,&::after{display:none}}}
 /* the bar stands on the bottom edge (MainMenuBar is anchored BOTTOM, y 0): no safe-area spacer, no gap; the new-thread screen too */
 /* (the nightly centres the new-thread composer with a column and a spacer in front of it, 0.1.13 with a row) */
 [data-chat-composer-overlay]{align-items:flex-end!important;justify-content:flex-end!important;&::before{display:none!important}}
@@ -76,7 +76,7 @@ aside:has([aria-label^="Context: "]){z-index:21!important}
 
 /* controls in real pockets: 36x36 button at y3 of the 42x43 slot tile, a real 1.12 icon,
    hover and pressed from the game's own button textures, T3's glyph as the hotkey mark */
-form [data-chat-composer-footer] :is(button[aria-label="Attach files"],button[aria-label*=oice],button[type=submit],button[aria-label="Resume thread"],button[aria-label="More composer controls"],button[aria-label^=Stop]){
+form [data-chat-composer-footer] button:is([aria-label="Attach files"],[aria-label*=oice],[type=submit],[aria-label="Resume thread"],[aria-label="More composer controls"],[aria-label^=Stop]){
   --i:%fit(vicons/horn);--as:%at(vhud/actionbar-slot);
   width:42px!important;height:43px!important;padding:3px 6px 4px 0!important;display:grid!important;place-items:end center;position:relative;border:0!important;opacity:1!important;
   transition:none!important;scale:none!important;transform:none!important;image-rendering:auto;color:#fff!important;font:10px/1 var(--f)!important;text-shadow:0 0 2px #000,1px 1px 0 #000;
