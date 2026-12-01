@@ -1,7 +1,5 @@
 {
   "chat/fill": {"from": "vframes/parchment-tile", "saturate": 0.75, "darken": 1.27, "tint": "#fff6ff", "opacity": 0.5, "kind": "tile", "uri": {"format": "webp", "quality": 80}},
   "chat/rim": {"from": "vframes/tooltip", "trim": {"top": 8, "right": 8, "bottom": 8, "left": 8}},
-  "chat/log": {"from": "vframes/chat-frame", "trim": {"top": 8, "right": 8, "bottom": 8, "left": 8}},
-  "chat/slot": {"from": "vquest/reward-slot", "crop": [12, 12, 39, 39]},
-  "chat/name": {"from": "vquest/quest-item-name-frame", "crop": [11, 11, 106, 42], "slice": {"top": 0, "right": 14, "bottom": 0, "left": 14}}
+  "chat/log": {"from": "vframes/chat-frame", "trim": {"top": 8, "right": 8, "bottom": 8, "left": 8}}
 }

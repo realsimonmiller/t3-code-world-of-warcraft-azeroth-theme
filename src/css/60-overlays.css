@@ -72,9 +72,9 @@
 [data-effort-row]{&::before{content:"";flex:none;width:16px;height:16px;background:var(--rd)}&[aria-checked=true]::before{background:var(--dot),var(--rd)}& svg{display:none}}
 /* sub-menu arrow */
 :is(svg[data-context-menu-chevron],[data-slot=menu-sub-trigger]>svg:last-child){background:%mid(vcontrols/expand-arrow);color:#0000!important;opacity:1!important}
-:is([data-context-menu-separator],[data-slot=menu-separator],[data-slot=select-separator],[data-slot=command-separator]){height:1px!important;background:#fff3!important}
+:is([data-context-menu-separator],[data-slot=menu-separator]){height:1px!important;background:#fff3!important}
 /* list titles are gold (the drop-down's isTitle entries) */
-:is([data-slot=menu-label],[data-slot=menu-group-label],[data-slot=select-group-label],[data-slot=combobox-group-label],[data-slot=command-group-label],[data-slot=autocomplete-group-label]),[data-model-picker-effort]>div:first-child span{color:var(--g)!important;font-size:12px}
+:is([data-slot=menu-label],[data-slot=select-group-label],[data-slot=command-group-label],[data-slot=autocomplete-group-label]),[data-model-picker-effort]>div:first-child span{color:var(--g)!important;font-size:12px}
 /* key names: the game prints a binding as plain small text */
 :is([data-slot$=-popup],[data-composer-command-drawer]) kbd{font:12px/1 var(--fc)!important;color:#ccc!important;background:none!important;border:0!important}
 [data-command-palette] [data-slot=command-footer]{background:none!important;border-color:#0000!important;color:#999}

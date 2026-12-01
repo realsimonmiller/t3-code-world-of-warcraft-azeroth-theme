@@ -1,4 +1,4 @@
-/* 30-chat: header, messages, work log, code blocks, changed files, approval requests, in the 1.12 art. */
+/* 30-chat: header, messages, work log, code blocks, approval requests, in the 1.12 art. */
 
 /* ---- window structure, moved here from 00-base for round two: this part owns it now ---- */
 /* chat header: the breadcrumb on the dialog title plate (UI-DialogBox-Header cut to its art); the plate's middle is flat, so it stretches */
@@ -6,11 +6,9 @@
 /* messages: a quest pane and the say bubble. The pane is the 1.12 parchment tile at native size, repeating, recoloured to the
    quest log's light tan and laid thin over that tan (one soft lossy picture), inside the tooltip's border with its fill left
    out (lossless). Nothing is scaled or stretched, so it holds at every height. */
-:is([data-message-role=assistant] .chat-markdown,[data-changed-files-state]){border:5px solid #0000!important;border-image:%9(chat/rim repeat)!important;background:%tile(chat/fill) padding-box,#d1a564 padding-box!important;padding:11px 17px 13px;color:#1f1408;text-shadow:none}
+[data-message-role=assistant] .chat-markdown{border:5px solid #0000!important;border-image:%9(chat/rim repeat)!important;background:%tile(chat/fill) padding-box,#d1a564 padding-box!important;padding:11px 17px 13px;color:#1f1408;text-shadow:none}
 [data-user-message-bubble]{border:8px solid #0000!important;border-image:var(--bub)!important;background:none!important}
 /* ---- end of moved structure ---- */
-
-:root{--ol:-1px 0 #000,1px 0 #000,0 -1px #000,0 1px #000}
 
 /* header */
 [data-chat-header]{
@@ -110,27 +108,6 @@
 [data-slot=alert][data-variant=error]{
   border:5px solid #0000!important;border-image:var(--tip)!important;background:var(--nv) padding-box!important;
   & :is([data-slot=alert-description],svg){color:#ff1a1a!important;font-size:14px}
-}
-
-/* changed files: quest rewards on the page (QuestItemTemplate: icon in a slot, the name frame beside it, counts outlined) */
-[data-changed-files-state]{
-  & [data-changed-files-header]{position:static!important;background:none!important;padding:0 0 4px}
-  & [data-changed-files-header]>div>span:first-child{font:18px var(--fq);color:#000;font-variant:small-caps}
-  & [data-changed-files-header] button:not([aria-label="Open diff"]) svg{color:#4c2e00}
-  & [aria-label="Open diff"]{height:22px;padding:0 9px;background:var(--btn)!important;border:solid #0000!important;border-width:0 4px!important;color:var(--g)!important;font:12px var(--f);&:hover{background:var(--btnh),var(--btn)!important;color:#fff!important}}
-  & [role=group] span{font:14px var(--fc);text-shadow:var(--ol)}
-  & .text-diff-addition-foreground{color:#1aff1a}
-  & .text-diff-deletion-foreground{color:#ff1a1a}
-  &>div:last-child{padding:0}
-}
-/* hover: the selected-reward highlight (gold rims round the slot and the name frame) */
-[data-changed-file-row]>button{
-  height:43px;gap:1px;padding-block:0;--hl:linear-gradient(#0000,#0000);--hn:var(--hl);--ic:%fit(vicons/scroll);
-  &:hover{background:none!important;--hl:%fit(vquest/quest-item-highlight-icon);--hn:%fit(vquest/quest-item-highlight-name) border-box}
-  & svg{color:#4c2e00}
-  &>svg:nth-of-type(2){--ic:%fit(vicons/bag)}
-  &>:is(svg[data-pierre-icon],svg:nth-of-type(2)){width:39px!important;height:39px!important;padding:2px;margin-right:0;background:var(--hl),var(--ic) content-box,%fit(chat/slot);image-rendering:auto;& *{visibility:hidden}}
-  &>:is(.truncate,.flex){height:42px;display:flex;align-items:center;min-width:106px;border:solid #0000;border-width:0 14px;padding:0 2px;background:var(--hn),%h3(chat/name);font:12px var(--f);color:#fff;text-shadow:var(--sh)}
 }
 
 /* timeline odds and ends */
