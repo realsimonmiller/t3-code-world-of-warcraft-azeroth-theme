@@ -1,13 +1,13 @@
 {
-  "data": 34951,
-  "00-base": 8849,
-  "20-sidebar": 10683,
-  "30-chat": 8282,
-  "40-composer": 10162,
+  "data": 34974,
+  "00-base": 8004,
+  "20-sidebar": 9413,
+  "30-chat": 6180,
+  "40-composer": 9749,
   "45-cast-spells": 4300,
-  "50-panels": 6676,
-  "60-overlays": 8729,
-  "70-fx": 2806,
-  "spare": 0,
-  "75-milestones": 4370
+  "50-panels": 6111,
+  "60-overlays": 8409,
+  "70-fx": 2549,
+  "spare": 6060,
+  "75-milestones": 4251
 }
