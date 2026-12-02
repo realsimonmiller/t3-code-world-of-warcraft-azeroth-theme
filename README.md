@@ -21,6 +21,12 @@ Close up, at the size a 2x screen shows it:
 | --- | --- |
 | ![The Quest Log sidebar](screenshots/detail-quest-log.png) | ![A reply as quest text, with a code block as a tooltip](screenshots/detail-quest-text.jpg) |
 
+With the thread details panel open, the screen becomes a game HUD: the player frame shows the
+machine's load, the experience bar the thread's context window, and the latency meter on the action
+bar the connection (see [Live bars](#live-bars-context-machine-load-connection)):
+
+![The player frame, the experience bar as the context window and the latency meter](screenshots/hud.jpg)
+
 ## What each part becomes
 
 | T3 Code | In the theme |
@@ -32,6 +38,10 @@ Close up, at the size a 2x screen shows it:
 | Code blocks | Game tooltips |
 | Approval requests | The game's pop-up with the warning sign and red buttons |
 | Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
+| Context window | The experience bar: purple up to half the window, the rested blue past half |
+| Machine load | The player frame at the quest log's corner: free CPU as health, free memory as mana |
+| Connection | The latency meter on the action bar: green, yellow while reconnecting, red when the connection failed |
+| Questions from the agent | The game's pop-up, with the game's check boxes and radio buttons for the answers |
 | Right panel | A book window with the game's tabs |
 | Terminal | The chat frame with chat tabs |
 | Menus, tooltips, dialogs | The game's drop-down lists, tooltips and dialog boxes |
@@ -66,8 +76,8 @@ each with the `.webp` of the same name.
 
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is about 96,000 characters of CSS; older versions stop
-at 50,000).
+Needs T3 Code 0.1.11 or later (the theme is about 99,300 characters of CSS; older versions stop
+at 50,000). The player frame needs a 0.1.14 nightly (see below).
 
 Copy a version's two files from `theme/` into T3's themes folder and pick it in Settings,
 Appearance (**Azeroth: Hallowfall** for the main one):
@@ -78,6 +88,17 @@ cp theme/wow-azeroth.json theme/wow-azeroth.webp ~/.t3/userdata/themes/
 # or every version:
 cp theme/wow-azeroth*.json theme/wow-azeroth*.webp ~/.t3/userdata/themes/
 ```
+
+## Live bars: context, machine load, connection
+
+Three parts of the HUD show live numbers from T3. The theme can only read what T3 draws on screen, so
+the first two read T3's own meters in the thread details panel; the third reads T3's connection notice.
+
+| Bar | Shows | Needs |
+| --- | --- | --- |
+| Experience bar | How much of the thread's context window is used | Thread details panel open, **Context window** ticked (T3 0.1.13 and later) |
+| Player frame | Free CPU as health, free memory as mana | Thread details panel open, **Machine load** ticked (0.1.14 nightlies) |
+| Latency meter | The connection to the machine running T3 | Nothing; always on |
 
 ### The experience bar as the context window
 
@@ -107,19 +128,43 @@ background (the meter has to leave the panel to sit on the bar).
 
 ### The player frame as the machine load
 
-<img src="screenshots/player-frame.png" alt="The player frame: free CPU as health, free memory as mana" width="250">
+<img src="screenshots/player-frame.png" alt="The player frame: free CPU as health, free memory as mana" width="320">
 
-The 1.12 player frame can sit at the quest log's top right corner and show how busy the machine running
-T3 is: health (green) is the CPU left free and mana (blue) the memory left free, both draining from the
-right as the machine fills up. When T3 warns that the machine is under pressure, the bar turns yellow,
-then red. The portrait, the name "Agent Box" and level 60 are fixed.
+The 1.12 player frame sits at the quest log's top right corner, as in the game, and shows how busy the
+machine running T3 is:
 
-T3 draws the numbers in its thread details panel as **Machine load**, which so far only the 0.1.14
-nightlies have. Turn it on the same way as the context window above: open the thread details panel,
-right-click in it, and tick **Machine load**. The frame shows while the panel is open; the disk row is
-not used.
+- **Health (green)** is the CPU left free.
+- **Mana (blue)** is the memory left free.
 
-### Milestone effects an agent can play
+Both drain from the right as the machine fills up, like the game's bars. When T3 warns that the machine
+is under pressure, the bar turns yellow, then red. The portrait (a Hearthstone), the name "Agent Box"
+and level 60 are fixed.
+
+T3 draws these numbers in the thread details panel as **Machine load**, which so far only the 0.1.14
+nightlies have. Turn it on like the context window above: open the thread details panel, right-click
+in it, and tick **Machine load**. The frame shows while the panel is open; T3's disk row is not used.
+In a narrow window T3 shows thread details as a floating card instead of a side panel; there the
+frame and the experience bar stay T3's own small meters inside the card.
+
+### The latency meter as the connection
+
+![The latency meter: connected, reconnecting, failed](screenshots/latency.png)
+
+The game's latency meter stands in its own pocket on the action bar, between the drop-downs and the
+bag slots. In the game it shows the lag to the server; here it shows T3's connection to the machine
+that runs your agents:
+
+| Colour | When |
+| --- | --- |
+| Green | Connected |
+| Yellow | T3 says the machine is reconnecting or offline |
+| Red | T3 says the connection failed |
+
+It reads the notice T3 puts above the composer when it loses the machine (the one with the crossed-out
+wifi icon), so it needs no setting. T3 uses the same warning notice for "reconnecting" and "offline",
+so both show yellow.
+
+## Milestone effects an agent can play
 
 Besides Quest Complete at the end of every turn, the theme has three big effects an agent plays on
 purpose, for a milestone. The agent ends its last reply with a fenced code block whose language names
