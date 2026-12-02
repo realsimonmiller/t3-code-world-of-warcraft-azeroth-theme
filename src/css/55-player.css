@@ -1,14 +1,14 @@
-/* 55-player: the player frame (PlayerFrame.xml, 232x100) under the header's left end, when T3 draws Machine load (thread
+/* 55-player: the player frame (PlayerFrame.xml, 232x100) at the quest log's top right corner, when T3 draws Machine load (thread
    details): health is the CPU left free and mana the memory left free. T3's meters move into the frame: each track
    becomes the bar, mirrored, so T3's fill (the share in use) drains it from the right as the game's bars do. Portrait,
    name and level are the frame's own; the disk row is not shown. */
-[data-chat-header]{anchor-name:--pf}
+[data-slot=sidebar-inner]{anchor-name:--pf}
 /* the details card would hold a fixed child (as for the experience bar) */
 :is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="CPU: "]){contain:none!important;backdrop-filter:none!important;isolation:auto!important;mask:none!important}
 aside:has([aria-label^="CPU: "]){z-index:21!important}
 [data-thread-details-card] section:has(>div>[aria-label^="CPU: "]){padding:0!important;&::before{display:none}}
 div:has(>[aria-label^="CPU: "]){
-  position:fixed!important;position-anchor:--pf;left:calc(anchor(left) - 19px);top:calc(anchor(bottom) - 4px);z-index:30;display:block!important;
+  position:fixed!important;position-anchor:--pf;left:calc(anchor(right) - 40px);top:calc(anchor(top) + 30px);z-index:30;display:block!important;
   /* PlayerFrameBackground (black behind the bars and the name), then the portrait (64 px at 42,12, round) and over
      everything the frame itself, as the game layers them */
   width:232px;height:100px;background:linear-gradient(#000,#000) 106px 22px/119px 41px no-repeat;
