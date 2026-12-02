@@ -191,6 +191,17 @@ plays once: not when the thread is opened later, and not again on later turns. I
 reply, at most 2 seconds before the turn ends (an agent that keeps working after writing it gets none).
 Other themes show the block as a small code block.
 
+## Recommended agent instruction
+
+This theme styles horizontal rules (`---`) as section dividers in chat. For the best
+result, add this to your global agent instructions (e.g. AGENTS.md or CLAUDE.md):
+
+> Put a line with just `---` between sections of longer replies.
+> Always put a `---` line right before anything that needs the user's attention or
+> action — a question, a decision, an approval, or something only they can do.
+
+This keeps long replies easy to scan and makes the parts that need you stand out.
+
 ## Fonts
 
 The game uses Friz Quadrata for its interface and Morpheus for quest titles. Both are used when
