@@ -36,4 +36,4 @@ aside :is([aria-label^="CPU: "],[aria-label^="Memory: "]){
 aside [aria-label^="Memory: "]{top:52px;&>span:nth-child(2){background:%fit(vhud/statusbar-mana)!important}}
 /* PlayerName, centred in the black box above the bars: the environment's own name from the Workspace row (the machine
    T3 runs on), moved there */
-aside:has([aria-label^="CPU: "]) [data-thread-details-block-id=environment] [data-composer-label]{position:fixed!important;position-anchor:--pf;left:calc(anchor(right) + 66px);top:calc(anchor(top) + 52px);z-index:31;width:119px;height:19px;padding:4px 12px 0;display:block!important;text-align:center;font:10px/1 var(--f);color:var(--g)!important;text-shadow:var(--sh)}
+aside:has([aria-label^="CPU: "]) [data-thread-details-block-id=environment] [data-composer-label]{position:fixed!important;position-anchor:--pf;left:calc(anchor(right) + 66px);top:calc(anchor(top) + 52px);z-index:31;width:119px;height:19px;padding:0 12px;display:grid;align-items:center;text-align:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
