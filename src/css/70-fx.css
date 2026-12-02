@@ -44,8 +44,8 @@
   }
 }
 
-/* 3. Needs you: the check-button glow as a rim outside the approval card and the question banner */
-[data-v2-item-type=approval_request],[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner]){
+/* 3. Needs you: the check-button glow as a rim outside the approval card and the question banner (not the stash) */
+[data-v2-item-type=approval_request],[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner]):not(:has([data-prompt-stash-badge])){
   position:relative;
   &::after{
     content:"";position:absolute;inset:-24px;z-index:1;pointer-events:none;image-rendering:auto;

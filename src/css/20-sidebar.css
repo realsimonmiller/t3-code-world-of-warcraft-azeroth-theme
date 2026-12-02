@@ -151,7 +151,7 @@
    x 17, over the first socket) as one row of joined red panel buttons: each overlaps the one before by 5 px, which
    lays its left outline on its neighbour's right one. The side borders keep the stretched middle of the button art
    from showing through the clear margin of its end pieces. T3's update button, when it has one, is the game's Exit:
-   a red panel button of its own, 77 wide, over the last socket */
+   a red panel button of its own, 77 wide, over the last socket; its download ring and ready badge do not fit and go */
 & [data-slot=sidebar-footer]{
   padding:0 0 0 17px!important;--fm:%lft(sb/fbm);--fl:262px;
   & li:first-child{--fl:245px;--fb:-7px}
@@ -159,7 +159,7 @@
   &::before{content:"";position:absolute;left:0;right:0;bottom:0;height:63px;border-right:24px solid #0000;z-index:-1;background:%rgt(sb/fbr) border-box,%lft(sb/fbl) padding-box;pointer-events:none}
   & ul{gap:0;width:125px}
   & li{flex:1;height:22px;&+li{margin-left:-5px}}
-  & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
+  & li:not(:has(>[data-sidebar])){position:absolute;right:11px;width:77px;margin:0;& div>button{background:none!important}& :is([viewBox$="32"],.ring-2){display:none}&>*{color:var(--g)!important;&:hover{color:#fff!important}}}
   & :is([data-sidebar=menu-button],li:not(:has(>[data-sidebar]))>*){
     --mf:var(--btn);
     width:100%!important;height:22px!important;padding:0!important;border:solid #0000;border-width:0 4px;justify-content:center;background:var(--mf)!important;
