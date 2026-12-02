@@ -11,7 +11,7 @@ You make the inside of your part look like the game.
 3. `docs/hooks.md`: the confirmed selectors for your area, and which elements already use `::before`/`::after`.
 4. `docs/wow-ui-reference.md`: the game's real colours, fonts, sizes and visual rules. Calibrate from it, not from memory.
 5. Real game screenshots: `/home/agent/work/_ref/wow-ui-screens/` (`index.md` lists them). Look at the ones for your area before you write CSS, and compare against them after.
-6. The art: `assets/manifest/*.json` (names, sizes, slices) and the contact sheets in `docs/contact-sheets/` (frames-1..10, hud-1..6). Look at the sheets to choose pieces.
+6. The art: `assets/manifest/*.json` (names, sizes, slices) and the contact sheets in `docs/contact-sheets/` (vanilla-frames-*, vanilla-hud-*, and hud-* for the effects art in `fx`). Look at the sheets to choose pieces.
 7. `src/css/00-base.css`: what already applies to your area.
 
 ## Your files

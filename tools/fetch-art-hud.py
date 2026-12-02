@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Fetch and cut the HUD, quest, effects and icon art for the Azeroth theme.
+"""Fetch and cut the effects art (group fx) for the Azeroth theme's milestone effects.
+(It once cut the modern HUD, quest and icon groups too; the theme never used them and
+they were removed. The HUD/QUEST tables below are kept only as a record.)
 
 Run from the repo root:
     uv run --with pillow python -I tools/fetch-art-hud.py
@@ -30,7 +32,7 @@ RAW = ROOT / "assets" / "raw" / "hud"
 SPRITES = ROOT / "assets" / "sprites"
 MANIFEST = ROOT / "assets" / "manifest"
 SHEETS = ROOT / "docs" / "contact-sheets"
-GROUPS = ["hud", "quest", "fx", "icons"]
+GROUPS = ["fx"]
 UA = "Mozilla/5.0 (X11; Linux x86_64) asset-fetch/1.0"
 WAGO = "https://wago.tools"
 
@@ -661,16 +663,8 @@ def main():
         shutil.rmtree(SPRITES / g, ignore_errors=True)
     MANIFEST.mkdir(parents=True, exist_ok=True)
     results = []
-    print("hud")
-    hud = process("hud", HUD, atlases, members)
-    build_frame_nineslice(atlases, members, hud)
-    results.append(("hud", hud))
-    print("quest")
-    results.append(("quest", process("quest", QUEST, atlases, members)))
     print("fx")
     results.append(("fx", process("fx", FX, atlases, members)))
-    print("icons")
-    results.append(("icons", process_icons()))
     for g, es in results:
         (MANIFEST / f"{g}.json").write_text(json.dumps(es, indent=2) + "\n")
     contact_sheets(results)
