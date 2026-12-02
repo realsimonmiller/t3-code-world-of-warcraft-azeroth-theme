@@ -108,7 +108,8 @@ in it:
 1. Open the thread details panel: press **Ctrl+Shift+B** (**Cmd+Shift+B** on a Mac), or click the
    first of the three buttons at the top right of a thread (**Toggle thread details panel**).
 2. Right-click anywhere in the panel. A menu **Show in thread details** opens.
-3. Tick every value in the menu, at least **Context window** and **Machine load**.
+3. Tick every value in the menu, at least **Context window**, **Machine load** and **Environment and
+   worktree** (the player frame's name).
 
 <img src="screenshots/xp-guide-menu.png" alt="The Show in thread details menu with every value ticked" width="240">
 
@@ -142,11 +143,13 @@ machine running T3 is:
 - **Mana (blue)** is the memory left free, also as a percentage.
 
 Both drain from the right as the machine fills up, like the game's bars. When T3 warns that the machine
-is under pressure, the bar turns yellow, then red. The portrait (a Hearthstone), the name "Agent Box"
-and level 60 are fixed.
+is under pressure, the bar turns yellow, then red. The name is the machine's own: the environment name
+T3 shows under **Workspace** in the panel (a long name ends in "…"); it moves into the frame, so the
+Workspace row keeps only its icons. The portrait (a Hearthstone) and level 60 are fixed.
 
 It reads T3's **Machine load** in the thread details panel (see [Turn them on](#turn-them-on)), which
-so far only the 0.1.14 nightlies have. T3's disk row is not used.
+so far only the 0.1.14 nightlies have, and the name from **Environment and worktree**. T3's disk row
+is not used.
 In a narrow window T3 shows thread details as a floating card instead of a side panel; there the
 frame and the experience bar stay T3's own small meters inside the card.
 
