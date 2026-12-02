@@ -14,9 +14,9 @@ div:has(>[aria-label^="CPU: "]){
   width:232px;height:100px;background:linear-gradient(#000,#000) 106px 22px/119px 41px no-repeat;
   &::before{content:"";position:absolute;left:42px;top:12px;width:64px;height:64px;border-radius:50%;background:%fit(vicons/hearthstone)}
   &::after{content:"";position:absolute;inset:0;z-index:1;background:%fit(vhud/player-frame);pointer-events:none}
-  /* PlayerName (GameFontNormalSmall, centred at 50,19 from the middle) and PlayerLevelText (-63,-16) */
-  & [aria-label^="CPU: "]::before{content:"Agent Box";position:absolute;z-index:2;left:0;top:-20px;width:119px;text-align:center;font:10px var(--f);color:var(--g);text-shadow:var(--sh)}
-  & [aria-label^="Memory: "]::before{content:"60";position:absolute;z-index:2;left:-63px;top:8px;width:20px;text-align:center;font:10px var(--f);color:var(--g);text-shadow:var(--sh)}
+  /* PlayerName, centred in the black box above the bars, and PlayerLevelText, centred in the small ring (-63,-16) */
+  & [aria-label^="CPU: "]::before{content:"Agent Box";position:absolute;z-index:2;left:0;top:-19px;width:119px;height:19px;display:grid;place-items:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
+  & [aria-label^="Memory: "]::before{content:"60";position:absolute;z-index:2;left:-63px;top:8px;width:20px;height:12px;display:grid;place-items:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
   & [aria-label^="Disk: "]{display:none!important}
 }
 :is([aria-label^="CPU: "],[aria-label^="Memory: "]){
