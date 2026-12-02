@@ -1,7 +1,8 @@
 // Writes src/css/45-cast-spells.css from src/cast-spells.json: one timeline through every spell in the list, each
-// with its own 1.12 cast or channel time. A cast fills the bar left to right (--cw) and ends full green (--gw), as 1.12
-// shows a finished cast; a channel starts full and drains right to left (--cw falling) in the same colour, as in 1.12.
-// The spark is a layer of the bar at --cw (and pushed out of sight by --gw). After each spell the bar holds for `hold`
+// with its own 1.12 cast or channel time. A cast fills the bar left to right in yellow (--cw) and ends full green
+// (--gw), as 1.12 shows a finished cast; a channel starts full and drains right to left in green (--hw falling), as
+// CastingBarFrame.lua colours a channel (0, 1, 0). The spark is a layer of the bar at --cw + --hw (and pushed out of
+// sight by --gw). After each spell the bar holds for `hold`
 // seconds, as the game's flash and fade do, then the next one starts.
 //   node tools/make-cast-spells.mjs
 import fs from "node:fs";
@@ -31,8 +32,9 @@ for (const s of spells) {
     // fills left to right; when it is done the bar turns full green (--gw) and the spark leaves (1.12 SPELLCAST_STOP)
     cast.push(`${start}{--cw:0;--gw:0}${end}{--cw:${W}px;--gw:0}${green},${last}{--cw:0;--gw:${W}px}`);
   } else {
-    // starts full and drains right to left in the same colour; when it runs out the bar is simply empty
-    cast.push(`${start}{--cw:${W}px;--gw:0}${end},${last}{--cw:0;--gw:0}`);
+    // starts full and drains right to left in green; when it runs out the bar is simply empty
+    // (--hw is set only here: held at 0 up to just before the channel, so it never ramps up across the casts between)
+    cast.push(`${pct(Math.max(0, t - eps))}{--hw:0}${start}{--cw:0;--gw:0;--hw:${W}px}${end},${last}{--cw:0;--gw:0;--hw:0}`);
   }
   spell.push(`${start}{--sn:${q(s)}}`);
   t += s.seconds + hold;

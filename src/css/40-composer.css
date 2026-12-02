@@ -116,12 +116,13 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
    name too (CastingBarText, 16 px high, starts 5 px above the bar). The bar shows what the game's does, the name of
    the spell being cast, one after another with each spell's own 1.12 cast or channel time (45-cast-spells, generated).
    A cast fills the bar left to right (--cw) and, done, turns full green (--gw) as the spark leaves; a channel starts full
-   and drains right to left in the same colour (1.12 has no channel colour). The fill lies under the border and fills its
+   in green and drains right to left (--hw; CastingBarFrame.lua colours a channel 0,1,0). The fill lies under the border and fills its
    whole window, 1 px under the frame all round (190 x 11 from 3 px in, 1 px up): the frame cuts its outline and the
    window's inner shade bevels its edges. The spark is the top layer, screened on like the game's additive glow, its
    core on the fill's end; the green pushes it out of the bar */
 @property --cw{syntax:"<length>";inherits:false;initial-value:95px}
 @property --gw{syntax:"<length>";inherits:false;initial-value:0px}
+@property --hw{syntax:"<length>";inherits:false;initial-value:0px}
 [data-chat-composer-body]::after{
   content:var(--sn,"");position:absolute;left:50%;bottom:calc(100% - 8px);margin-left:-128px;width:256px;height:64px;box-sizing:border-box;
   border:solid #0000;border-width:28px 31px 23px 30px;font:12px/9px var(--f);text-align:center;white-space:nowrap;color:#fff;pointer-events:none;opacity:0;z-index:1;
@@ -129,7 +130,7 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
 }
 [data-chat-column]:has(:is([data-timeline-row-kind=working],[data-timeline-row-kind=work-live])) [data-chat-composer-body]::after{
   opacity:1;--sn:"Shadow Bolt";background-blend-mode:screen,normal;
-  background:%img(vhud/castbar-spark) calc(var(--cw) + 2*var(--gw) - 13px) -11px/32px 32px no-repeat padding-box,%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill) 3px -1px/var(--cw) 11px no-repeat padding-box,%img(vhud/castbar-fill-success) 3px -1px/var(--gw) 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;
+  background:%img(vhud/castbar-spark) calc(var(--cw) + var(--hw) + 2*var(--gw) - 13px) -11px/32px 32px no-repeat padding-box,%fit(vhud/castbar-border) border-box,%img(vhud/castbar-fill) 3px -1px/var(--cw) 11px no-repeat padding-box,%img(vhud/castbar-fill-success) 3px -1px/calc(var(--gw) + var(--hw)) 11px no-repeat padding-box,linear-gradient(#0008,#0008) padding-box;
 }
 @media (prefers-reduced-motion:no-preference){
   /* the game: flash in 5 frames, then the whole bar fades in 20 */
