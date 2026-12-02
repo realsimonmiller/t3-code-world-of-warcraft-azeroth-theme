@@ -2,13 +2,13 @@
   "data": 35344,
   "00-base": 8004,
   "20-sidebar": 9413,
-  "30-chat": 6413,
+  "30-chat": 6431,
   "40-composer": 11140,
   "45-cast-spells": 5690,
   "50-panels": 6111,
   "60-overlays": 8409,
   "70-fx": 2549,
-  "spare": 56,
+  "spare": 38,
   "75-milestones": 4291,
   "55-player": 2580
 }
