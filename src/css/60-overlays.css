@@ -107,7 +107,7 @@
 }
 /* the close button in the dialog corner socket (UIPanelCloseButton at -3,-3; UI-DialogBox-Corner at -6,-7) */
 [data-slot=dialog-popup]:has([aria-label=Close])::after{content:"";position:absolute;top:-4px;right:-5px;%spr(vframes/dialog-corner);pointer-events:none}
-[data-slot=dialog-popup] button[aria-label=Close]{position:absolute!important;top:-8px;right:-8px;z-index:1}
+[data-slot=dialog-popup] button[aria-label=Close]{position:absolute!important;top:-8px;right:-10px;z-index:1}
 
 /* ---------- settings: the options frame (dialog box, title plate, option boxes) ---------- */
 [data-app-modal]{
