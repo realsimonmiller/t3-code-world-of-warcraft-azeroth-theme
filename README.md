@@ -105,6 +105,20 @@ setting, so this is a one-time step per computer. While the meter is shown, its 
 its label and "53k / 1m" with a gap where the small meter was, and the panel loses its blurred
 background (the meter has to leave the panel to sit on the bar).
 
+### The player frame as the machine load
+
+<img src="screenshots/player-frame.png" alt="The player frame: free CPU as health, free memory as mana" width="250">
+
+The 1.12 player frame can sit at the quest log's top right corner and show how busy the machine running
+T3 is: health (green) is the CPU left free and mana (blue) the memory left free, both draining from the
+right as the machine fills up. When T3 warns that the machine is under pressure, the bar turns yellow,
+then red. The portrait, the name "Agent Box" and level 60 are fixed.
+
+T3 draws the numbers in its thread details panel as **Machine load**, which so far only the 0.1.14
+nightlies have. Turn it on the same way as the context window above: open the thread details panel,
+right-click in it, and tick **Machine load**. The frame shows while the panel is open; the disk row is
+not used.
+
 ### Milestone effects an agent can play
 
 Besides Quest Complete at the end of every turn, the theme has three big effects an agent plays on

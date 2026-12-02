@@ -16,7 +16,7 @@ div:has(>[aria-label^="CPU: "]){
   &::after{content:"";position:absolute;inset:0;z-index:1;background:%fit(vhud/player-frame);pointer-events:none}
   /* PlayerName, centred in the black box above the bars, and PlayerLevelText, centred in the small ring (-63,-16) */
   & [aria-label^="CPU: "]::before{content:"Agent Box";position:absolute;z-index:2;left:0;top:-19px;width:119px;height:19px;display:grid;place-items:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
-  & [aria-label^="Memory: "]::before{content:"60";position:absolute;z-index:2;left:-63px;top:8px;width:20px;height:12px;display:grid;place-items:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
+  & [aria-label^="Memory: "]::before{content:"60";position:absolute;z-index:2;left:-63px;top:10px;width:20px;height:12px;display:grid;place-items:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
   & [aria-label^="Disk: "]{display:none!important}
 }
 :is([aria-label^="CPU: "],[aria-label^="Memory: "]){
