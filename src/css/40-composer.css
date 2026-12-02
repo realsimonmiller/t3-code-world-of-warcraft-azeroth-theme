@@ -41,19 +41,26 @@
   &>div:first-child{--n:6;width:calc(46px + var(--n)*42px)!important;height:43px!important;margin:0!important;padding-left:8px;background:%rgt(vhud/actionbar-page),%at(vhud/actionbar-slots12)!important}
   & span:has(>button:is([type=submit],[aria-label="Resume thread"])){width:auto!important;height:auto!important;display:block}
 }
-/* the experience bar shows the thread's context window when T3 draws it (thread details: Context window): T3's meter
+/* the experience bar shows the thread's context window when T3 draws it (thread details: Context window, in the side
+   panel; in the floating card of a narrow window it stays a meter there, as that card holds fixed children): T3's meter
    moves onto the bar, twice the bar's width and its first half shown, so up to half the window fills it with the XP
    purple and the second half with the rested blue over it, from the left (a 1M window: 500k purple, 1M all blue) */
-:root:has([aria-label^="Context: "]){--xf:none}
+:root:has(aside [aria-label^="Context: "]){--xf:none}
 /* (the details card would hold it: its paint containment, backdrop filter, isolation and its list's fade mask keep a
    fixed child inside, and its aside, a layer like the composer's but earlier, would lay it under the bar) */
-:is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="Context: "]){contain:none!important;backdrop-filter:none!important;isolation:auto!important;mask:none!important}
+aside :is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="Context: "]){contain:none!important;backdrop-filter:none!important;isolation:auto!important;mask:none!important}
 aside:has([aria-label^="Context: "]){z-index:21!important}
-[aria-label^="Context: "]>span:nth-child(2){
+aside [aria-label^="Context: "]>span:nth-child(2){
   position:fixed!important;position-anchor:--xp;left:calc(anchor(left) + 6px);top:calc(anchor(top) - 10px);width:calc(2*anchor-size(width) - 24px);height:10px;
   clip-path:inset(0 50% 0 0);container-type:inline-size;z-index:30;background:none!important;
   &>span{background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill)!important;&::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% - 50cqw);background:%tile(cmp/xp-cell),%fit(vhud/xpbar-fill-rested)}}
 }
+/* the meter leaves the composer's layer, so it would cover the gryphons' feet: the gryphons are drawn again over it,
+   on the same spots, only while the real ones are shown */
+@container cl (width>=940px){[data-chat-composer-footer]{anchor-name:--xp,--gr}}
+aside [aria-label^="Context: "]{&::before,&::after{content:"";position:fixed;top:calc(anchor(--gr bottom,-99px) - 76px);z-index:31;pointer-events:none}
+  &::before{%spr(vhud/gryphon-left);left:calc(anchor(--gr left,0px) - 96px)}
+  &::after{%spr(vhud/gryphon-right);left:calc(anchor(--gr right,0px) - 32px)}}
 @container cs (width<730px){[data-chat-composer-footer]>div:first-child{--n:4}}
 @container cs (width<640px){[data-chat-composer-footer]>div:first-child{--n:2}}
 /* tight (right panel open): one pocket, no page section; tightest: the drop-down keeps only the model's name */

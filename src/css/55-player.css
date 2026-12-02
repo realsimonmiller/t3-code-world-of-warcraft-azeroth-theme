@@ -1,13 +1,13 @@
-/* 55-player: the player frame (PlayerFrame.xml, 232x100) at the quest log's top right corner, when T3 draws Machine load (thread
-   details): health is the CPU left free and mana the memory left free. T3's meters move into the frame: each track
+/* 55-player: the player frame (PlayerFrame.xml, 232x100) at the quest log's top right corner, when T3 draws Machine load in the
+   side panel (thread details; a narrow window's floating card keeps T3's meters): health is the CPU left free and mana the memory left free. T3's meters move into the frame: each track
    becomes the bar, mirrored, so T3's fill (the share in use) drains it from the right as the game's bars do. Portrait,
    name and level are the frame's own; the disk row is not shown. */
 [data-slot=sidebar-inner]{anchor-name:--pf}
 /* the details card would hold a fixed child (as for the experience bar) */
-:is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="CPU: "]){contain:none!important;backdrop-filter:none!important;isolation:auto!important;mask:none!important}
+aside :is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="CPU: "]){contain:none!important;backdrop-filter:none!important;isolation:auto!important;mask:none!important}
 aside:has([aria-label^="CPU: "]){z-index:21!important}
-[data-thread-details-card] section:has(>div>[aria-label^="CPU: "]){padding:0!important;&::before{display:none}}
-div:has(>[aria-label^="CPU: "]){
+aside [data-thread-details-card] section:has(>div>[aria-label^="CPU: "]){padding:0!important;&::before{display:none}}
+aside div:has(>[aria-label^="CPU: "]){
   position:fixed!important;position-anchor:--pf;left:calc(anchor(right) - 40px);top:calc(anchor(top) + 30px);z-index:30;display:block!important;
   /* PlayerFrameBackground (black behind the bars and the name), then the portrait (64 px at 42,12, round) and over
      everything the frame itself, as the game layers them */
@@ -16,10 +16,10 @@ div:has(>[aria-label^="CPU: "]){
   &::after{content:"";position:absolute;inset:0;z-index:1;background:%fit(vhud/player-frame);pointer-events:none}
   /* PlayerName, centred in the black box above the bars, and PlayerLevelText, centred in the small ring (-63,-16) */
   & [aria-label^="CPU: "]::before{content:"Agent Box";position:absolute;z-index:2;left:0;top:-19px;width:119px;height:19px;display:grid;place-items:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
-  & [aria-label^="Memory: "]::before{content:"60";position:absolute;z-index:2;left:-63px;top:10px;width:20px;height:12px;display:grid;place-items:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
+  & [aria-label^="Memory: "]::before{content:"60";position:absolute;z-index:2;left:-63px;top:9px;width:20px;height:12px;display:grid;place-items:center;font:10px/1 var(--f);color:var(--g);text-shadow:var(--sh)}
   & [aria-label^="Disk: "]{display:none!important}
 }
-:is([aria-label^="CPU: "],[aria-label^="Memory: "]){
+aside :is([aria-label^="CPU: "],[aria-label^="Memory: "]){
   position:absolute!important;left:106px;top:41px;width:119px;height:12px!important;display:block!important;padding:0!important;border-radius:0!important;background:none!important;
   &>span:first-child,&>span:last-child{display:none}
   /* the bar: T3's track, mirrored; its fill is the empty part */
@@ -29,4 +29,4 @@ div:has(>[aria-label^="CPU: "]){
     &:has(>.bg-error){filter:hue-rotate(-110deg)}
   }
 }
-[aria-label^="Memory: "]{top:52px;&>span:nth-child(2){background:%fit(vhud/statusbar-mana)!important}}
+aside [aria-label^="Memory: "]{top:52px;&>span:nth-child(2){background:%fit(vhud/statusbar-mana)!important}}
