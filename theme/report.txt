@@ -4,7 +4,7 @@ built from src/ by tools/build.mjs
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
   00-base.css                                                 7999  of   8004  (5 left)
-  20-sidebar.css                                              9408  of   9413  (5 left)
+  20-sidebar.css                                              9359  of   9413  (54 left)
   30-chat.css                                                 6430  of   6431  (1 left)
   40-composer.css                                            11129  of  11140  (11 left)
   45-cast-spells.css                                          5681  of   5690  (9 left)
@@ -54,7 +54,7 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99900  of 100000  (100 left)
+  css                                                        99851  of 100000  (149 left)
   budgets add up to 100000 (files 64656, data 35344, spare 0)
   overruns taken from the spare: 0 of 0
 
