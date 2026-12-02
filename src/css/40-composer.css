@@ -141,8 +141,11 @@ form [data-chat-composer-footer] button[type=submit]:not([aria-label],:has(svg))
     &[aria-pressed=true]{background:var(--sel)!important}
     &>div>span:first-child{color:#fff}
     &>div>span+span{color:#ccc!important}
-    &>span:first-child>span{background:var(--chk)!important;border:0!important;width:24px;height:22px}
+    /* the many-answer box is the check button, the one-answer circle the radio button; T3's own fill and tick go */
+    &>span:first-child>span{background:var(--chk)!important;border:0!important;box-shadow:none!important;width:24px;height:22px;&>*{display:none!important}}
     &[aria-pressed=true]>span:first-child>span{background:var(--chkd),var(--chk)!important}
+    &>span:first-child>[class~=rounded-full]{background:var(--rd)!important;width:16px;height:16px}
+    &[aria-pressed=true]>span:first-child>[class~=rounded-full]{background:var(--dot),var(--rd)!important}
   }
   & kbd{background:none!important;border:0!important;color:#999!important;font:12px "Arial Narrow",Arial,sans-serif!important}
 }
