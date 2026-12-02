@@ -81,6 +81,16 @@ aside [aria-label^="Context: "]{&::before,&::after{content:"";position:fixed;top
   }
 }
 
+/* the latency meter (MainMenuBarPerformanceBarFrame) at the recess's right end: its pocket over the bar texture, whose
+   white the game tints green, yellow or red. Here it shows T3's connection: green, yellow while T3 says the machine is
+   reconnecting or offline (the banner with the wifi-off icon), red when the connection failed */
+[data-chat-composer-controls=footer]{position:relative;padding-right:50px;
+  &::before,&::after{content:"";position:absolute;top:0;right:0;width:46px;height:43px;pointer-events:none}
+  &::before{right:15px;width:20px;background:%img(vhud/performance-bar) 0 -11px/20px 66px,var(--lat,#0f0);background-blend-mode:multiply;mask:%img(vhud/performance-bar) 0 -11px/20px 66px}
+  &::after{background:%at(vhud/actionbar-perf)}
+}
+:root:has([data-slot=composer-banner][data-variant=warning] .lucide-wifi-off){--lat:#ff0}
+:root:has([data-slot=composer-banner][data-variant=error] .lucide-wifi-off){--lat:#f00}
 /* controls in real pockets: 36x36 button at y3 of the 42x43 slot tile, a real 1.12 icon,
    hover and pressed from the game's own button textures, T3's glyph as the hotkey mark */
 form [data-chat-composer-footer] button:is([aria-label="Attach files"],[aria-label*=oice],[type=submit],[aria-label="Resume thread"],[aria-label="More composer controls"],[aria-label^=Stop]){

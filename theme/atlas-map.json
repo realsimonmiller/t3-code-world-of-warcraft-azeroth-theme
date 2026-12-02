@@ -2,7 +2,7 @@
  "atlas": {
   "width": 3804,
   "height": 2240,
-  "bytes": 1290184,
+  "bytes": 1292120,
   "gutter": 16
  },
  "wallpaper": {
@@ -14,7 +14,7 @@
  },
  "sprites": {
   "base/drop#c": {
-   "x": 3137,
+   "x": 3199,
    "y": 2111,
    "w": 78,
    "h": 28,
@@ -254,7 +254,7 @@
    "density": 1
   },
   "sb/plate#c": {
-   "x": 2991,
+   "x": 3053,
    "y": 2111,
    "w": 130,
    "h": 28,
@@ -294,7 +294,7 @@
    "density": 1
   },
   "sb/x": {
-   "x": 2175,
+   "x": 2237,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -302,7 +302,7 @@
    "density": 1
   },
   "sb/xd": {
-   "x": 2223,
+   "x": 2285,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -310,7 +310,7 @@
    "density": 1
   },
   "sb/xh": {
-   "x": 2271,
+   "x": 2333,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -318,7 +318,7 @@
    "density": 1
   },
   "vcontrols/chat-tab#c": {
-   "x": 2319,
+   "x": 2381,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -342,7 +342,7 @@
    "density": 1
   },
   "vcontrols/checkbox-check": {
-   "x": 2367,
+   "x": 2429,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -350,7 +350,7 @@
    "density": 1
   },
   "vcontrols/checkbox-highlight-alpha": {
-   "x": 2415,
+   "x": 2477,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -358,7 +358,7 @@
    "density": 1
   },
   "vcontrols/checkbox-up": {
-   "x": 2463,
+   "x": 2525,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -366,7 +366,7 @@
    "density": 1
   },
   "vcontrols/close-down": {
-   "x": 2511,
+   "x": 2573,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -374,7 +374,7 @@
    "density": 1
   },
   "vcontrols/close-highlight-alpha": {
-   "x": 2559,
+   "x": 2621,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -382,7 +382,7 @@
    "density": 1
   },
   "vcontrols/close-up": {
-   "x": 2607,
+   "x": 2669,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -502,7 +502,7 @@
    "density": 1
   },
   "vcontrols/mouse-highlight-alpha": {
-   "x": 2655,
+   "x": 2717,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -710,7 +710,7 @@
    "density": 1
   },
   "vcontrols/slider-thumb": {
-   "x": 2703,
+   "x": 2765,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -718,7 +718,7 @@
    "density": 1
   },
   "vcontrols/tab-active#c": {
-   "x": 2751,
+   "x": 2813,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -742,7 +742,7 @@
    "density": 1
   },
   "vcontrols/tab-inactive#c": {
-   "x": 2799,
+   "x": 2861,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -766,7 +766,7 @@
    "density": 1
   },
   "vframes/chat-bubble-tail": {
-   "x": 2847,
+   "x": 2909,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -774,7 +774,7 @@
    "density": 1
   },
   "vframes/dialog-corner": {
-   "x": 2895,
+   "x": 2957,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -790,7 +790,7 @@
    "density": 1
   },
   "vframes/dialog-header-3#c": {
-   "x": 2068,
+   "x": 2130,
    "y": 2111,
    "w": 91,
    "h": 40,
@@ -838,7 +838,7 @@
    "density": 1
   },
   "vhud/actionbar-left-end": {
-   "x": 2044,
+   "x": 2106,
    "y": 2111,
    "w": 8,
    "h": 43,
@@ -853,6 +853,14 @@
    "edge": "left",
    "density": 1
   },
+  "vhud/actionbar-perf": {
+   "x": 1986,
+   "y": 2111,
+   "w": 46,
+   "h": 43,
+   "edge": null,
+   "density": 1
+  },
   "vhud/actionbar-right-end@R": {
    "x": 0,
    "y": 1192,
@@ -862,7 +870,7 @@
    "density": 1
   },
   "vhud/actionbar-slot": {
-   "x": 1986,
+   "x": 2048,
    "y": 2111,
    "w": 42,
    "h": 43,
@@ -926,7 +934,7 @@
    "density": 1
   },
   "vhud/skull": {
-   "x": 2943,
+   "x": 3005,
    "y": 2111,
    "w": 32,
    "h": 32,
@@ -1207,38 +1215,43 @@
    "bytes": 954,
    "chars": 1300
   },
-  "vhud/castbar-fill-success": {
+  "vhud/performance-bar": {
    "var": "--uo",
+   "bytes": 244,
+   "chars": 356
+  },
+  "vhud/castbar-fill-success": {
+   "var": "--up",
    "bytes": 130,
    "chars": 204
   },
   "vhud/castbar-spark": {
-   "var": "--up",
+   "var": "--uq",
    "bytes": 330,
    "chars": 468
   },
   "vhud/castbar-fill": {
-   "var": "--uq",
+   "var": "--ur",
    "bytes": 228,
    "chars": 332
   },
   "panels/tmid": {
-   "var": "--ur",
+   "var": "--us",
    "bytes": 1002,
    "chars": 1364
   },
   "panels/band": {
-   "var": "--us",
+   "var": "--ut",
    "bytes": 556,
    "chars": 772
   },
   "ov/box": {
-   "var": "--ut",
+   "var": "--uu",
    "bytes": 256,
    "chars": 372
   },
   "fx/rim": {
-   "var": "--uu",
+   "var": "--uv",
    "bytes": 234,
    "chars": 340
   }
