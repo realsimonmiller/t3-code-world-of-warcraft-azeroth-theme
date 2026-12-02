@@ -12,7 +12,7 @@ CSS characters after minifying (data URIs counted apart)
   55-player.css                                               2160  of   2300  (140 left)
   60-overlays.css                                             8406  of   8409  (3 left)
   70-fx.css                                                   2540  of   2549  (9 left)
-  75-milestones.css                                           4138  of   4291  (153 left)
+  75-milestones.css                                           4174  of   4291  (117 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
@@ -53,7 +53,7 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        97970  of 100000  (2030 left)
+  css                                                        98006  of 100000  (1994 left)
   budgets add up to 100000 (files 63490, data 34974, spare 1536)
   overruns taken from the spare: 0 of 1536
 

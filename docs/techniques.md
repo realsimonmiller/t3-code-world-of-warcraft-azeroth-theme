@@ -248,10 +248,10 @@ holds the block lets the block go `position:fixed` over the whole window. The co
 background T3 clears at (0,3,0) specificity and whose spans carry inline colours, so the rules use `pre.diffs` and
 `!important`.
 
-The clock is one registered number, `--t`, transitioned 0 → 1 when the working row goes; every layer computes its
+The clock is one registered number, `--fxt`, transitioned 0 → 1 when the working row goes; every layer computes its
 opacity, scale and position from it. Transitions never run on first render, so opening the thread later shows
-nothing. For "only the new block": while working, the block is held at `--t:0` and gets
-`animation:fxs 1s 2s infinite` (keyframes pinning `--t` to 1). In its 2 s delay the animation holds nothing, so a
+nothing. For "only the new block": while working, the block is held at `--fxt:0` and gets
+`animation:fxs 1s 2s infinite` (keyframes pinning `--fxt` to 1). In its 2 s delay the animation holds nothing, so a
 block that arrived just before the turn ended transitions; a block that has been there longer is held by the
 animation when the turn ends, and Chrome starts no transition on a property an animation holds (measured: same
 release, 300 ms in plays, 2.5 s in does not). Claude's replies in T3 do not stream: the whole message arrives
