@@ -39,7 +39,7 @@ bar the connection (see [Live bars](#live-bars-context-machine-load-connection))
 | Approval requests | The game's pop-up with the warning sign and red buttons |
 | Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
 | Context window | The experience bar: purple up to half the window, the rested blue past half |
-| Machine load | The player frame at the quest log's corner: free CPU as health, free memory as mana |
+| Machine load | The player frame at the quest log's corner: free CPU as health, free memory as mana, each with its percentage |
 | Connection | The latency meter on the action bar: green, yellow while reconnecting, red when the connection failed |
 | Questions from the agent | The game's pop-up, with the game's check boxes and radio buttons for the answers |
 | Right panel | A book window with the game's tabs |
@@ -100,6 +100,22 @@ the first two read T3's own meters in the thread details panel; the third reads 
 | Player frame | Free CPU as health, free memory as mana | Thread details panel open, **Machine load** ticked (0.1.14 nightlies) |
 | Latency meter | The connection to the machine running T3 | Nothing; always on |
 
+### Turn them on
+
+The experience bar and the player frame need T3's thread details panel open, with every value shown
+in it:
+
+1. Open the thread details panel: press **Ctrl+Shift+B** (**Cmd+Shift+B** on a Mac), or click the
+   first of the three buttons at the top right of a thread (**Toggle thread details panel**).
+2. Right-click anywhere in the panel. A menu **Show in thread details** opens.
+3. Tick every value in the menu, at least **Context window** and **Machine load**.
+
+<img src="screenshots/xp-guide-menu.png" alt="The Show in thread details menu with every value ticked" width="240">
+
+Keep the panel open: the bars follow T3's meters only while T3 draws them there. T3 remembers what
+you ticked, so this is a one-time step per computer. With the panel closed, the experience bar is the
+plain decoration it always was and the player frame is hidden.
+
 ### The experience bar as the context window
 
 The experience bar above the action bar can show how much of the thread's context window is used.
@@ -110,21 +126,10 @@ tokens"; the tooltip opens beside the details panel).
 
 ![The experience bar at 5%, 30%, 80% of the window, and with the meter off](screenshots/xp-bar.png)
 
-The theme reads T3's own context meter, which T3 only draws in the thread details panel. To turn it on
-(T3 0.1.13 and the 0.1.14 nightlies):
-
-1. Open the thread details panel: the first of the three buttons at the top right of a thread
-   (**Toggle thread details panel**).
-2. Right-click anywhere in the panel. A menu **Show in thread details** opens.
-3. Tick **Context window**.
-
-<img src="screenshots/xp-guide-menu.png" alt="The Show in thread details menu with Context window" width="240">
-
-Keep the panel open: the bar follows the context only while T3 draws the meter. With the panel
-closed, or Context window unticked, the bar is the plain decoration it always was. T3 remembers the
-setting, so this is a one-time step per computer. While the meter is shown, its row in the panel keeps
-its label and "53k / 1m" with a gap where the small meter was, and the panel loses its blurred
-background (the meter has to leave the panel to sit on the bar).
+It reads T3's own context meter (**Context window**, see [Turn them on](#turn-them-on); T3 0.1.13 and
+later). While the meter is shown, its row in the panel keeps its label and "53k / 1m" with a gap where
+the small meter was, and the panel loses its blurred background (the meter has to leave the panel to
+sit on the bar).
 
 ### The player frame as the machine load
 
@@ -133,16 +138,15 @@ background (the meter has to leave the panel to sit on the bar).
 The 1.12 player frame sits at the quest log's top right corner, as in the game, and shows how busy the
 machine running T3 is:
 
-- **Health (green)** is the CPU left free.
-- **Mana (blue)** is the memory left free.
+- **Health (green)** is the CPU left free, with the free share written on the bar ("35%").
+- **Mana (blue)** is the memory left free, also as a percentage.
 
 Both drain from the right as the machine fills up, like the game's bars. When T3 warns that the machine
 is under pressure, the bar turns yellow, then red. The portrait (a Hearthstone), the name "Agent Box"
 and level 60 are fixed.
 
-T3 draws these numbers in the thread details panel as **Machine load**, which so far only the 0.1.14
-nightlies have. Turn it on like the context window above: open the thread details panel, right-click
-in it, and tick **Machine load**. The frame shows while the panel is open; T3's disk row is not used.
+It reads T3's **Machine load** in the thread details panel (see [Turn them on](#turn-them-on)), which
+so far only the 0.1.14 nightlies have. T3's disk row is not used.
 In a narrow window T3 shows thread details as a floating card instead of a side panel; there the
 frame and the experience bar stay T3's own small meters inside the card.
 

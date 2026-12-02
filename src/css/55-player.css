@@ -2,6 +2,7 @@
    side panel (thread details; a narrow window's floating card keeps T3's meters): health is the CPU left free and mana the memory left free. T3's meters move into the frame: each track
    becomes the bar, mirrored, so T3's fill (the share in use) drains it from the right as the game's bars do. Portrait,
    name and level are the frame's own; the disk row is not shown. */
+@property --fr{syntax:"<integer>";inherits:false;initial-value:100}
 [data-slot=sidebar-inner]{anchor-name:--pf}
 /* the details card would hold a fixed child (as for the experience bar) */
 aside :is(.dropdown-glass,[data-slot=scroll-area-viewport]):has([aria-label^="CPU: "]){contain:none!important;backdrop-filter:none!important;isolation:auto!important;mask:none!important}
@@ -24,7 +25,11 @@ aside :is([aria-label^="CPU: "],[aria-label^="Memory: "]){
   &>span:first-child,&>span:last-child{display:none}
   /* the bar: T3's track, mirrored; its fill is the empty part */
   &>span:nth-child(2){position:absolute!important;inset:0;height:auto!important;border-radius:0!important;scale:-1 1;background:%fit(vhud/statusbar-health)!important;
-    &>span{border-radius:0!important;background:#000!important}
+    &>span{border-radius:0!important;background:#000!important;container-type:inline-size}
+    /* TextStatusBarText: the share left free, worked out from the width of T3's fill (the share in use; 119 px is
+       100%), turned back the right way round over the whole bar */
+    &>span::after,&:not(:has(>span))::after{content:counter(f) "%";counter-reset:f var(--fr);--fr:calc(100 - tan(atan2(100cqw,1.19px)));position:absolute;left:0;top:0;width:119px;height:12px;scale:-1 1;display:grid;place-items:center;font:9px/1 var(--f);color:#fff;text-shadow:var(--sh)}
+    &:not(:has(>span))::after{--fr:100}
     &:has(>.bg-warning){filter:hue-rotate(-55deg)}
     &:has(>.bg-error){filter:hue-rotate(-110deg)}
   }
