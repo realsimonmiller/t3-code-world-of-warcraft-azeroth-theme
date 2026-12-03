@@ -1,10 +1,7 @@
-/* The work log ("Worked for …" and its rows) as the game's combat log: the chat frame's narrow font, and a spell
-   icon in a thin dark frame for each of T3's line icons (T3 picks them per step: brain for thinking, eye
+/* The work log ("Worked for …" and its rows) as the game's combat log: a spell icon in a thin dark frame for each of T3's line icons (T3 picks them per step: brain for thinking, eye
    for reading, square-pen for edits, globe and search for searches, list-todo, wrench and hammer for tools; commands
    and anything else get the gears). "Worked for" is gold in the interface font, with no tab. */
 [data-timeline-row-kind^=work]{
-  font:13px/1.4 var(--fc)!important;
-  & .text-sm{font-size:13px!important}
   & :where(span:has(>svg.lucide:not([class*=chevron]))){
     position:relative;--ic:%fit(vicons/gears);
     &>svg{opacity:0!important}

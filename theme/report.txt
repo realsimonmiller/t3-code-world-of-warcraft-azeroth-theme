@@ -3,10 +3,10 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8037  of   8037  (0 left)
+  00-base.css                                                 8024  of   8037  (13 left)
   20-sidebar.css                                              9411  of   9413  (2 left)
   30-chat.css                                                 6431  of   6431  (0 left)
-  35-worklog.css                                               996  of    996  (0 left)
+  35-worklog.css                                               926  of    996  (70 left)
   40-composer.css                                            11154  of  11154  (0 left)
   45-cast-spells.css                                          5681  of   5690  (9 left)
   50-panels.css                                               6089  of   6089  (0 left)
@@ -51,12 +51,11 @@ Data URIs
   --uu ov/box (48x48, webp lossless)                           378
   --uv fx/rim (46x46, webp lossless)                           346
   inline assets/fonts/azeroth-ui.woff2                        8852
-  inline assets/fonts/chat-narrow.woff2                       6564
-  data URIs in total                                         34076  of  34076  (0 left)
+  data URIs in total                                         27512  of  34076  (6564 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99772  of 100000  (228 left)
+  css                                                        93125  of 100000  (6875 left)
   budgets add up to 100000 (files 65714, data 34076, spare 210)
   overruns taken from the spare: 0 of 210
 
