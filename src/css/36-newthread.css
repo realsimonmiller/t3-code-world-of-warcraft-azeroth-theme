@@ -1,0 +1,17 @@
+/* The new-thread screen as the game's zone text: the question big and gold in the upper part of the world, fading in
+   as when you enter a zone, the project (or "No project") under it as the subzone, and a quest giver's "!" bobbing
+   above. Only this screen has an h1 in the composer stack. With a project, T3 sets the question twice in
+   [data-inline] (a hidden copy measures the project name), so both get the big face. */
+[data-chat-composer-stack]:has(h1)>div:first-child{
+  translate:0 calc(0px - min(38vh,380px));pointer-events:none;
+  & :is(button,input){pointer-events:auto}
+  &::before{content:"";display:block;align-self:center;margin:0 auto 10px;width:48px;height:48px;background:%fit(vquest/quest-available);image-rendering:pixelated;animation:qb .8s ease-in-out infinite alternate}
+  & :is(h1,[data-inline]){font:400 40px/1.2 var(--f)!important;color:var(--g)!important;text-shadow:0 0 6px #000,2px 2px 1px #000!important;animation:zt 1.6s ease-out both;
+    & *{font:inherit!important}
+  }
+  & p{margin-top:8px;font:20px var(--f)!important;animation:zt 1.6s .5s ease-out both;
+    & :is(button,span){font:inherit!important;color:#fff!important;text-shadow:0 0 5px #000,1px 1px 1px #000!important}
+  }
+}
+@keyframes zt{from{opacity:0}}
+@keyframes qb{to{translate:0 -6px}}
