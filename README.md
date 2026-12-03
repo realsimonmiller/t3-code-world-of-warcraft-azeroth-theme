@@ -33,6 +33,7 @@ bar the connection (see [Live bars](#live-bars-context-machine-load-connection))
 | --- | --- |
 | Sidebar | The Quest Log window: the book in the portrait ring, the title bar, the red close button in its socket, the list on one large dark stone picture with the game's scroll bar in its channel (arrows in their sockets, grey when there is nothing to scroll), the footer as a row of joined red panel buttons where the game has Abandon Quest. It is at least 300 px wide and can be dragged wider |
 | Threads | Quests, with the game's marks for their state (see below) |
+| New thread | Zone text: the question big and gold over the world, fading in, the project under it as the subzone |
 | Replies | Quest text on parchment in the tooltip border, headings in the quest title face |
 | Your messages | Say bubbles |
 | Work log | A spell icon for each step (Arcane Intellect for thinking, the eye for reading, a quill for edits, a spyglass for searches, gears for commands) |
