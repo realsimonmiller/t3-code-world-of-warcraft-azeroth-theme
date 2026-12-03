@@ -3,17 +3,17 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 8083  of   8024  OVER by 59
+  00-base.css                                                 8083  of   8083  (0 left)
   20-sidebar.css                                              9411  of   9413  (2 left)
   30-chat.css                                                 6431  of   6431  (0 left)
   35-worklog.css                                               926  of    926  (0 left)
   36-newthread.css                                             580  of    580  (0 left)
   40-composer.css                                            11154  of  11154  (0 left)
   45-cast-spells.css                                          5681  of   5690  (9 left)
-  50-panels.css                                               6089  of   6089  (0 left)
+  50-panels.css                                               6089  of   6106  (17 left)
   55-player.css                                               2726  of   2730  (4 left)
   60-overlays.css                                             8406  of   8409  (3 left)
-  70-fx.css                                                   2586  of   2586  (0 left)
+  70-fx.css                                                   2537  of   2586  (49 left)
   75-milestones.css                                           4179  of   4179  (0 left)
 
 Data URIs
@@ -56,9 +56,9 @@ Data URIs
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        93764  of 100000  (6236 left)
-  budgets add up to 100000 (files 66211, data 27512, spare 6277)
-  overruns taken from the spare: 59 of 6277
+  css                                                        93715  of 100000  (6285 left)
+  budgets add up to 100000 (files 66287, data 27512, spare 6201)
+  overruns taken from the spare: 0 of 6201
 
 Atlas
 ------------------------------------------------------------------------------------------
@@ -71,4 +71,3 @@ Warnings
 ------------------------------------------------------------------------------------------
   chat/fill: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.
   panels/band: 1.12 pixel art as a lossy data URI smears; leave "uri" out and the build picks the smaller lossless encoding.
-  budget: 00-base.css uses 8083 characters, 59 over its 8024.

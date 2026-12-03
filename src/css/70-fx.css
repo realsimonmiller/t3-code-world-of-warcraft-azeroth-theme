@@ -44,15 +44,16 @@
   }
 }
 
-/* 3. Needs you: the check-button glow as a rim outside the approval card and the question banner (not the stash) */
+/* 3. Needs you: the check-button glow as a rim around the approval card and the question banner (not the stash), its hard edge on their frame's */
 [data-v2-item-type=approval_request],[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner]):not(:has([data-prompt-stash-badge])){
   position:relative;
   &::after{
     content:"";position:absolute;inset:-24px;z-index:1;pointer-events:none;image-rendering:auto;
     border:24px solid #0000;border-image:%9(fx/rim 2 stretch)
   }
+  /* the question banner's frame fills its box; its rim lies over the composer below, so its foot is not cut off */
+  &[data-slot]::after{inset:-12px;z-index:11}
 }
-[data-slot=composer-banner-attachment]:has(>[data-slot=composer-banner])::after{inset:-12px}
 
 @media (prefers-reduced-motion:no-preference){
   [data-slot=sidebar-wrapper]::after{animation:fxlh .52s ease-in-out 6 alternate}
