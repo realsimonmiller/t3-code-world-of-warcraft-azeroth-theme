@@ -4,7 +4,7 @@ T3 Code as the original World of Warcraft game screen, built from the game's own
 art instead of CSS imitations of it. Every frame, button, bar, icon and quest mark is the real
 texture, drawn at its original size and pixel-exact on high-density screens.
 
-![A conversation in the Azeroth theme](screenshots/thread.jpg)
+![A conversation in the Azeroth theme: Quest Complete as a turn ends, the cast bar, the player frame and a reply with dividers](screenshots/thread.jpg)
 
 | | |
 | --- | --- |
