@@ -1,0 +1,20 @@
+/* The work log ("Worked for …" and its rows) as the game's combat log: the chat frame's narrow font, and a spell
+   icon in a thin dark frame for each of T3's line icons (T3 picks them per step: brain for thinking, eye
+   for reading, square-pen for edits, globe and search for searches, list-todo, wrench and hammer for tools; commands
+   and anything else get the gears). "Worked for" is gold in the interface font, with no tab. */
+[data-timeline-row-kind^=work]{
+  font:13px/1.4 var(--fc)!important;
+  & .text-sm{font-size:13px!important}
+  & :where(span:has(>svg.lucide:not([class*=chevron]))){
+    position:relative;--ic:%fit(vicons/gears);
+    &>svg{opacity:0!important}
+    &::before{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;background:var(--ic);image-rendering:auto;outline:1px solid #000}
+  }
+  & span:has(>.lucide-brain){--ic:%fit(vicons/arcane-intellect)}
+  & span:has(>.lucide-eye){--ic:%fit(vicons/eye)}
+  & span:has(>.lucide-square-pen){--ic:%fit(vicons/quill)}
+  & span:has(>:is(.lucide-search,.lucide-globe)){--ic:%fit(vicons/spyglass)}
+  & span:has(>.lucide-list-todo){--ic:%fit(vicons/scroll)}
+  & span:has(>:is(.lucide-wrench,.lucide-hammer)){--ic:%fit(vicons/anvil)}
+}
+[data-timeline-row-kind=turn-fold] :is(button,button *){font:12px var(--f)!important;color:var(--g)!important}

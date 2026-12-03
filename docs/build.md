@@ -121,7 +121,7 @@ stored once.
 | `--sh` | `1px 1px 0 #000` | the game's text shadow |
 | `--f` | Friz Quadrata if installed, else the embedded face, then Optima, Palatino, Georgia | interface font (also `--font-sans`) |
 | `--fq` | Morpheus if installed, then Cinzel, Trajan Pro, then `--f` | quest titles, letters and books (QuestTitleFont, ItemTextFontNormal) |
-| `--fc` | Arial Narrow, then Liberation Sans Narrow, Nimbus Sans Narrow, Roboto Condensed, Arial | chat, combat log, edit boxes, numbers (ChatFontNormal) |
+| `--fc` | Arial Narrow if installed, else the embedded `Chat` (Liberation Sans Narrow), then Arial | chat, combat log, edit boxes, numbers (ChatFontNormal) |
 | `--font-mono` | the app's own | code; `code, pre, kbd, [data-language], [data-inline-code], .xterm` are pinned to it |
 | `--A` | `var(--theme-background-image,none)` | the atlas picture (the wallpaper's `background-image`) |
 | `--R` | `var(--A) no-repeat` | what every atlas layer starts with: `var(--R) position/size` |

@@ -35,6 +35,7 @@ bar the connection (see [Live bars](#live-bars-context-machine-load-connection))
 | Threads | Quests, with the game's marks for their state (see below) |
 | Replies | Quest text on parchment in the tooltip border, headings in the quest title face |
 | Your messages | Say bubbles |
+| Work log | The combat log: the chat font, and a spell icon for each step (Arcane Intellect for thinking, the eye for reading, a quill for edits, a spyglass for searches, gears for commands) |
 | Code blocks | Game tooltips |
 | Approval requests | The game's pop-up with the warning sign and red buttons |
 | Composer | The chat edit box over the stone action bar, on the bottom edge of the window as in the game, with the gryphons and the experience bar; the model picker and access mode are the game's drop-downs |
@@ -76,7 +77,7 @@ each with the `.webp` of the same name.
 
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is about 99,900 characters of CSS; older versions stop
+Needs T3 Code 0.1.11 or later (the theme is about 99,800 characters of CSS; older versions stop
 at 50,000). The player frame needs a 0.1.14 nightly (see below).
 
 Copy a version's two files from `theme/` into T3's themes folder and pick it in Settings,
@@ -211,6 +212,11 @@ The game uses Friz Quadrata for its interface and Morpheus for quest titles. Bot
 they are installed. Neither can be shipped here, so the theme embeds a small subset of Artifika
 (SIL Open Font License, see `assets/fonts/README.md`) as its interface face and falls back to
 Cinzel, Optima, Palatino and Georgia.
+
+The chat, the work log and the edit box use Arial Narrow, as the game's chat does, when it is
+installed. Where it is not (most Linux machines and phones), the theme embeds a small subset of
+Liberation Sans Narrow, which has Arial Narrow's widths (GPL v2 with the font exception, see
+`assets/fonts/README.md`).
 
 ## How it works
 

@@ -16,6 +16,7 @@
     "gutter": 16
   },
   "sprites": {
+    "vcontrols/horizontal-break": {"uri": {"format": "png", "colours": 128}},
     "base/drop": {
       "from": "vcontrols/dropdown",
       "crop": [
@@ -61,6 +62,7 @@
       }
     },
     "base/dlg": {
+      "uri": {"format": "png", "colours": 128},
       "from": "vframes/dialog-filled",
       "trim": {
         "top": 16,

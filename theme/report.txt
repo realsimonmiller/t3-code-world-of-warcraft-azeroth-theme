@@ -3,22 +3,23 @@ built from src/ by tools/build.mjs
 
 CSS characters after minifying (data URIs counted apart)
 ------------------------------------------------------------------------------------------
-  00-base.css                                                 7999  of   8004  (5 left)
-  20-sidebar.css                                              9403  of   9413  (10 left)
-  30-chat.css                                                 6430  of   6431  (1 left)
-  40-composer.css                                            11129  of  11140  (11 left)
+  00-base.css                                                 8037  of   8037  (0 left)
+  20-sidebar.css                                              9411  of   9413  (2 left)
+  30-chat.css                                                 6431  of   6431  (0 left)
+  35-worklog.css                                               996  of    996  (0 left)
+  40-composer.css                                            11154  of  11154  (0 left)
   45-cast-spells.css                                          5681  of   5690  (9 left)
-  50-panels.css                                               6072  of   6083  (11 left)
-  55-player.css                                               2724  of   2730  (6 left)
-  60-overlays.css                                             8407  of   8409  (2 left)
-  70-fx.css                                                   2577  of   2577  (0 left)
-  75-milestones.css                                           4174  of   4179  (5 left)
+  50-panels.css                                               6089  of   6089  (0 left)
+  55-player.css                                               2726  of   2730  (4 left)
+  60-overlays.css                                             8406  of   8409  (3 left)
+  70-fx.css                                                   2586  of   2586  (0 left)
+  75-milestones.css                                           4179  of   4179  (0 left)
 
 Data URIs
 ------------------------------------------------------------------------------------------
   atlas aliases --A, --R and :root wrapper                      68
   --u0 base/tip (32x32, webp lossless)                         402
-  --u1 base/dlg (64x64, webp lossless)                        1902
+  --u1 base/dlg (64x64, png)                                   925
   --u2 base/bub (64x64, webp lossless)                         770
   --u3 vcontrols/slider-border-filled (24x24, webp lossles     222
   --u4 base/dropb (27x26, webp lossless)                       754
@@ -28,41 +29,42 @@ Data URIs
   --u8 base/div#l (8x16, webp lossless)                        282
   --u9 base/div#c (173x16, webp lossless)                      726
   --ua base/div#r (12x16, webp lossless)                       318
-  --ub vcontrols/horizontal-break (256x32, webp lossless)     1346
+  --ub vcontrols/horizontal-break (256x32, png)               1153
   --uc vcontrols/scroll-knob (16x16, webp lossless)            382
   --ud vcontrols/scroll-up-disabled (16x16, webp lossless)     338
   --ue vcontrols/scroll-down-disabled (16x16, webp lossles     314
-  --uf sb/rrt (31x24, webp lossless)                           626
-  --ug sb/rr (31x206, webp lossless)                          2078
-  --uh sb/rl (11x206, webp lossless)                           770
+  --uf sb/rrt (31x24, png)                                     549
+  --ug sb/rr (31x206, png)                                    1593
+  --uh sb/rl (11x206, png)                                     609
   --ui chat/rim (32x32, webp lossless)                         314
-  --uj chat/fill (128x128, webp q80)                          3870
+  --uj chat/fill (128x128, webp q35)                          1302
   --uk chat/log (48x93, webp lossless)                         370
-  --ul vcontrols/chat-input (272x32, webp lossless)           2214
+  --ul vcontrols/chat-input (272x32, png)                     1213
   --um cmp/xp-cell (51x10, webp lossless)                      362
-  --un cmp/rec-m (40x43, webp lossless)                       1306
+  --un cmp/rec-m (40x43, png)                                  745
   --uo vhud/performance-bar (16x64, webp lossless)             362
   --up vhud/castbar-fill-success (64x8, webp lossless)         210
   --uq vhud/castbar-spark (32x32, webp lossless)               474
   --ur vhud/castbar-fill (64x8, webp lossless)                 338
-  --us panels/tmid (64x25, webp lossless)                     1370
+  --us panels/tmid (64x25, png)                                805
   --ut panels/band (128x42, webp q80)                          778
   --uu ov/box (48x48, webp lossless)                           378
   --uv fx/rim (46x46, webp lossless)                           346
-  inline assets/fonts/azeroth-ui.woff2                       10088
-  data URIs in total                                         35336  of  35344  (8 left)
+  inline assets/fonts/azeroth-ui.woff2                        8852
+  inline assets/fonts/chat-narrow.woff2                       6564
+  data URIs in total                                         34076  of  34076  (0 left)
 
 Total
 ------------------------------------------------------------------------------------------
-  css                                                        99932  of 100000  (68 left)
-  budgets add up to 100000 (files 64656, data 35344, spare 0)
-  overruns taken from the spare: 0 of 0
+  css                                                        99772  of 100000  (228 left)
+  budgets add up to 100000 (files 65714, data 34076, spare 210)
+  overruns taken from the spare: 0 of 210
 
 Atlas
 ------------------------------------------------------------------------------------------
-  theme/wow-azeroth.webp   3804x2240 px, 1262 KB (1.23 MB), quality 96
-  decoded in memory: 32.5 MB (RGBA)
-  sprites: 135 (47 on the rim for T7), gutter 16 px
+  theme/wow-azeroth.webp   3804x2248 px, 1282 KB (1.25 MB), quality 96
+  decoded in memory: 32.6 MB (RGBA)
+  sprites: 141 (47 on the rim for T7), gutter 16 px
   wallpaper: 3200x1800 at 105,23 from assets/raw/wallpapers/originals/khazalgar-hallowfall-concept.jpg, mean colour #393f37
 
 Warnings

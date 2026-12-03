@@ -6,7 +6,7 @@ game's Friz Quadrata in width, weight and its small flared serifs. Run once; the
 committed, so tools/build.mjs does not need Python.
 
     python3 -m venv /tmp/fv && /tmp/fv/bin/pip install fonttools brotli
-    /tmp/fv/bin/python tools/make-font.py [--upem 1000]
+    /tmp/fv/bin/python tools/make-font.py [--upem 200]
 
 What it does:
   1. Redraws the capital I. Artifika's I has one flag top left and one foot bottom right,
@@ -28,7 +28,7 @@ OUT = os.path.join(ROOT, "assets/fonts/azeroth-ui.woff2")
 EXTRA = "æøåÆØÅäöüÄÖÜéèáíóú’“”–—…•·"
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--upem", type=int, default=1000)
+ap.add_argument("--upem", type=int, default=200)
 ap.add_argument("--out", default=OUT)
 ap.add_argument("--kern", action="store_true")
 a = ap.parse_args()

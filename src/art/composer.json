@@ -1,5 +1,6 @@
 {
   "vcontrols/chat-input": {
+    "uri": {"format": "png", "colours": 128},
     "slice": {
       "top": 12,
       "right": 16,
@@ -36,6 +37,7 @@
     ]
   },
   "cmp/rec-m": {
+    "uri": {"format": "png", "colours": 128},
     "from": "vhud/actionbar-micro",
     "crop": [
       88,

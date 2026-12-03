@@ -62,6 +62,7 @@
     }
   },
   "panels/tmid": {
+    "uri": {"format": "png", "colours": 128},
     "from": "vframes/spellbook-title-bar",
     "crop": [
       100,

@@ -2,6 +2,7 @@
 
 @font-face{font-family:Friz;src:local("Friz Quadrata Std"),local("Friz Quadrata TT"),local("FrizQuadrataTT"),local("Friz Quadrata")}
 @font-face{font-family:Azeroth;src:%data(assets/fonts/azeroth-ui.woff2) format("woff2");font-weight:100 600;size-adjust:94%;ascent-override:91%;descent-override:23%;line-gap-override:0%}
+@font-face{font-family:Chat;src:%data(assets/fonts/chat-narrow.woff2)} /* Arial Narrow's stand-in, see assets/fonts */
 
 :root{
   /* tokens */
@@ -12,7 +13,7 @@
   --sh:1px 1px 0 #000;    /* the game's text shadow */
   --f:Friz,Azeroth,Optima,Palatino,Georgia,serif;
   --fq:Morpheus,Cinzel,"Trajan Pro",var(--f);                                  /* quest titles, letters */
-  --fc:"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif; /* chat: as the edit box, never Nimbus Sans Narrow */
+  --fc:"Arial Narrow",Chat,Arial,sans-serif; /* chat: as the edit box; Chat is embedded, never Nimbus Sans Narrow */
   --font-sans:var(--f);
   /* 1.12 frames, as border-image (the background is in the picture) */
   --tip:%9(base/tip fill);

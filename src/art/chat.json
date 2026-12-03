@@ -1,5 +1,5 @@
 {
-  "chat/fill": {"from": "vframes/parchment-tile", "saturate": 0.75, "darken": 1.27, "tint": "#fff6ff", "opacity": 0.5, "kind": "tile", "uri": {"format": "webp", "quality": 80}},
+  "chat/fill": {"from": "vframes/parchment-tile", "saturate": 0.75, "darken": 1.27, "tint": "#fff6ff", "opacity": 0.5, "kind": "tile", "uri": {"format": "webp", "quality": 35}},
   "chat/rim": {"from": "vframes/tooltip", "trim": {"top": 8, "right": 8, "bottom": 8, "left": 8}},
   "chat/log": {"from": "vframes/chat-frame", "trim": {"top": 8, "right": 8, "bottom": 8, "left": 8}}
 }
