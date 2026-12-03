@@ -52,7 +52,7 @@ The theme id is the JSON file's basename. The image sits beside it as
 | --- | --- | --- |
 | `new` | New-thread screen | `new` |
 | `thread` | "Add a Celsius option": user bubble, work log fold, reply with inline code and a code block, details card | `thread` |
-| `rich` | "Forecast style guide": h2, h3, bullets with a nested one, numbered list, table, blockquote, link, bold, italic, code block | `rich` (top), `rich-end` |
+| `rich` | "Forecast style guide": h2, a divider (---), a picture, h3, bullets with a nested one, numbered list, table, blockquote, link, bold, italic, code block | `rich` (top), `rich-end` |
 | `plain` | Short thread: two questions, two one-line replies | `plain` |
 | `failed` | Failed thread: error alert, reasoning row, command row, provider error | `failed` |
 | `panels` | Terminal drawer and right panel open; Diff tab, then `forecast.ts` with the file tree | `panels` |

@@ -8,7 +8,7 @@ texture, drawn at its original size and pixel-exact on high-density screens.
 
 | | |
 | --- | --- |
-| ![A new thread](screenshots/new.jpg) | ![A long reply](screenshots/rich.jpg) |
+| ![A new thread](screenshots/new.jpg) | ![A long reply with a divider and a picture](screenshots/rich.jpg) |
 | ![Right panel and terminal](screenshots/panels.jpg) | ![An approval request while the agent works](screenshots/approval.jpg) |
 | ![A question from the agent](screenshots/input.jpg) | ![Settings](screenshots/settings.jpg) |
 | ![The cast bar while the agent works](screenshots/working.jpg) | ![The moment a turn finishes](screenshots/quest-complete.jpg) |

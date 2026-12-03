@@ -125,7 +125,17 @@ export async function openApp(L, server, { width = 1600, height = 1000, scale = 
     async rich(snap) {
       await basicThread("rich");
       const scroller = page.locator(".messages-timeline-scroll").first();
-      await scroller.evaluate((el) => (el.scrollTop = 0));
+      // the reply's heading 200 px from the top: T3 keeps the list pinned to its end against scrollTop, so wheel
+      // up as a person would, then hide the "Scroll to end" button that wheeling brings up
+      await page.mouse.move(900, 500);
+      for (let i = 0; i < 30; i++) {
+        const off = await page.evaluate(() => { const h = [...document.querySelectorAll(".chat-markdown h2")].pop(); return h ? Math.round(h.getBoundingClientRect().top - 200) : null; });
+        if (off === null || off >= -4) break;
+        await page.mouse.wheel(0, Math.max(off, -400));
+        await page.waitForTimeout(250);
+      }
+      await page.evaluate(() => { for (const b of document.querySelectorAll("button")) if (/^\s*Scroll to end\s*$/.test(b.innerText)) b.style.visibility = "hidden"; });
+      await page.mouse.move(5, height - 5);
       await settle(700);
       if (snap) {
         await snap("rich");
