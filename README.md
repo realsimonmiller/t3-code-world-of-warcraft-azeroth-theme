@@ -78,7 +78,7 @@ each with the `.webp` of the same name.
 
 ## Install
 
-Needs T3 Code 0.1.11 or later (the theme is about 99,800 characters of CSS; older versions stop
+Needs T3 Code 0.1.11 or later (the theme is about 93,700 characters of CSS; older versions stop
 at 50,000). The player frame needs a 0.1.14 nightly (see below).
 
 Copy a version's two files from `theme/` into T3's themes folder and pick it in Settings,
