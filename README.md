@@ -63,18 +63,27 @@ All motion respects the reduced-motion setting.
 
 ## Versions
 
-The same interface over six backgrounds. Hallowfall is the main theme; the others use Blizzard's
-World of Warcraft Classic launch art (3840x2160, scaled to the theme's 3200x1800) and the throne
-room of the Imperial Chamber.
+The same interface over 23 backgrounds. Hallowfall is the main theme. The others are World of
+Warcraft Classic scenes: Blizzard's press stills from the Classic, Season of Discovery and WoW
+Forever launches (3840x2160, scaled to the theme's 3200x1800), ultrawide in-game shots of each zone
+by the fan **teebling** (2560x1080, cropped to 16:9 at 1920x1080, so a little softer), and two
+throne rooms. Each has its own darkening so the panels stay easy to read.
 
 | | | |
 | --- | --- | --- |
 | ![Hallowfall](screenshots/versions/hallowfall.jpg) **Azeroth: Hallowfall** | ![Thousand Needles](screenshots/versions/thousand-needles.jpg) **Azeroth: Thousand Needles** | ![Westfall](screenshots/versions/westfall.jpg) **Azeroth: Westfall** |
 | ![Andorhal](screenshots/versions/andorhal.jpg) **Azeroth: Andorhal** | ![C'Thun](screenshots/versions/cthun.jpg) **Azeroth: C'Thun** | ![Imperial Chamber](screenshots/versions/imperial-chamber.jpg) **Azeroth: Imperial Chamber** |
+| ![Scarlet Monastery](screenshots/versions/scarlet-monastery.jpg) **Azeroth: Scarlet Monastery** | ![Silverpine Forest](screenshots/versions/silverpine-forest.jpg) **Azeroth: Silverpine Forest** | ![Stormwind](screenshots/versions/stormwind.jpg) **Azeroth: Stormwind** |
+| ![The Barrens](screenshots/versions/the-barrens.jpg) **Azeroth: The Barrens** | ![Undercity](screenshots/versions/undercity.jpg) **Azeroth: Undercity** | ![Undercity Throne Room](screenshots/versions/undercity-throne-room.jpg) **Azeroth: Undercity Throne Room** |
+| ![Ashenvale](screenshots/versions/ashenvale.jpg) **Azeroth: Ashenvale** | ![Duskwood](screenshots/versions/duskwood.jpg) **Azeroth: Duskwood** | ![Hillsbrad Foothills](screenshots/versions/hillsbrad-foothills.jpg) **Azeroth: Hillsbrad Foothills** |
+| ![Ironforge](screenshots/versions/ironforge.jpg) **Azeroth: Ironforge** | ![Orgrimmar](screenshots/versions/orgrimmar.jpg) **Azeroth: Orgrimmar** | ![Redridge Mountains](screenshots/versions/redridge-mountains.jpg) **Azeroth: Redridge Mountains** |
+| ![Loch Modan](screenshots/versions/loch-modan.jpg) **Azeroth: Loch Modan** | ![Tirisfal Glades](screenshots/versions/tirisfal-glades.jpg) **Azeroth: Tirisfal Glades** | ![Orgrimmar Sunset](screenshots/versions/orgrimmar-sunset.jpg) **Azeroth: Orgrimmar Sunset** |
+| ![Stranglethorn Vale](screenshots/versions/stranglethorn-vale.jpg) **Azeroth: Stranglethorn Vale** | ![Durotar](screenshots/versions/durotar.jpg) **Azeroth: Durotar** |  |
 
-Each version is its own pair of files in `theme/`: `wow-azeroth.json` (Hallowfall),
-`wow-azeroth-thousand-needles.json`, `-westfall`, `-andorhal`, `-cthun` and `-imperial-chamber`,
-each with the `.webp` of the same name.
+Each version is its own pair of files in `theme/`: `wow-azeroth.json` (Hallowfall) and
+`wow-azeroth-<name>.json` for the others (`-westfall`, `-the-barrens`, `-orgrimmar-sunset` and so
+on), each with the `.webp` of the same name. `docs/wallpaper.md` lists every picture, its source
+and its treatment.
 
 ## Install
 
@@ -247,6 +256,10 @@ Entertainment. This project is not affiliated with or endorsed by Blizzard.
   that pane and painted one large texture in its style; `tools/make-questlog-stone.mjs` makes it
   greyscale, evens it out and darkens it to the pane's own levels.
 - One piece is not from 1.12: the painting behind the interface is Blizzard's concept art of
-  Hallowfall. The 1.12 files hold no picture large enough for a full screen (the largest scene
-  is 512 × 284 pixels).
+  Hallowfall; the 1.12 files hold no picture large enough for a full screen (the largest scene is
+  512 × 284 pixels). The other versions use Blizzard's press stills (WoW Classic, Season of Discovery and
+  WoW Forever launch kits), the free ultrawide zone wallpapers by teebling
+  ([Warcraft Tavern](https://www.warcrafttavern.com/community/art-resources/ultrawide-wallpapers-each-zone-and-city/),
+  [barrens.chat](https://barrens.chat/viewtopic.php?t=1146)), the Lordaeron throne room from
+  warcraft.wiki.gg, and an Undercity throne room from Wallhaven whose origin is unknown.
 - T3 Code's own small icons are kept and coloured gold.

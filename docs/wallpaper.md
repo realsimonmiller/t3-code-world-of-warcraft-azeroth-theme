@@ -95,6 +95,44 @@ ordinary build of `src/` at the same 3200×1800 with only the wallpaper and the 
 warcraft.wiki.gg (File:Throneroom.jpg, 1920×1080, `assets/wallpaper/imperial-chamber-1920.jpg`), kept at its own size
 rather than enlarged, and darkened less (0.8) since it is a dark picture already.
 
+### The second set (4 December)
+
+Simon picked 17 more vanilla scenes; each is a version like the four above, with its own treatment in
+`src/versions.json` (the darkening is set per picture so that all land near the same mean brightness behind the panels;
+the very saturated ones are toned down). Sources and sizes are in `assets/wallpaper/vanilla/new-candidates-2026-12-04.json`.
+
+- **13 fan shots, 2560×1080 (21:9):** in-game WoW Classic screenshots by **teebling**, released free as ultrawide
+  wallpapers, one per zone and city ([Warcraft Tavern](https://www.warcrafttavern.com/community/art-resources/ultrawide-wallpapers-each-zone-and-city/),
+  Scarlet Monastery from [barrens.chat](https://barrens.chat/viewtopic.php?t=1146)). Each is centre-cropped to
+  1920×1080 and built at that size, like Imperial Chamber, so it is softer than the 4K stills. The Barrens' crop sits a
+  little left of centre (focus 0.35) to keep the watchtower.
+- **3 Blizzard press stills, 3840×2160:** Tirisfal Glades, Orgrimmar Sunset and Durotar from the
+  [WoW Forever launch press kit](https://blizzard.gamespress.com/WoW-Forever-Launch-Press-Kit) (updated lighting;
+  Durotar has characters round a campfire in the middle), and Stranglethorn Vale from the
+  [Season of Discovery Phase 2 launch kit](https://blizzard.gamespress.com/WoW-Classic-Season-of-Discovery-Phase-2-Launch).
+- **Undercity Throne Room, 3840×2160:** from [Wallhaven](https://wallhaven.cc/w/zyy3oy) (uploader "Innkeeper"),
+  origin unknown; it is perfectly mirror-symmetric, so it may have been edited. Simon chose it anyway.
+
+| Version | File | Darken | Other |
+| --- | --- | --- | --- |
+| Scarlet Monastery | `scarlet-monastery-hall-2560.jpg` | 0.85 | vignette 0.35 (a very dark hall) |
+| Silverpine Forest | `silverpine-forest-2560.jpg` | 0.8 | |
+| Stormwind | `stormwind-2560.jpg` | 0.62 | |
+| The Barrens | `the-barrens-2560.jpg` | 0.42 | focus 0.35 (the brightest: open sky) |
+| Undercity | `undercity-2560.jpg` | 0.85 | vignette 0.4 |
+| Undercity Throne Room | `undercity-throne-room-3840.jpg` | 0.85 | vignette 0.4 |
+| Ashenvale | `ashenvale-2560.jpg` | 0.75 | |
+| Duskwood | `duskwood-2560.jpg` | 0.85 | |
+| Hillsbrad Foothills | `hillsbrad-foothills-2560.jpg` | 0.68 | |
+| Ironforge | `ironforge-2560.jpg` | 0.85 | saturate 0.8, vignette 0.4 |
+| Orgrimmar | `orgrimmar-2560.jpg` | 0.6 | saturate 0.8 |
+| Redridge Mountains | `redridge-mountains-2560.jpg` | 0.7 | |
+| Loch Modan | `loch-modan-2560.jpg` | 0.5 | |
+| Tirisfal Glades | `tirisfal-glades-mist-3840.jpg` | 0.8 | |
+| Orgrimmar Sunset | `orgrimmar-sunset-3840.png` | 0.52 | saturate 0.75 |
+| Stranglethorn Vale | `stranglethorn-jungle-temple-3840.jpg` | 0.7 | saturate 0.8 |
+| Durotar | `durotar-campfire-3840.jpg` | 0.6 | saturate 0.7 |
+
 All theme files (the main one is "Azeroth: Hallowfall") carry a fixed `id` and `"collection": {"id": "wow-azeroth",
 "label": "Azeroth"}`. The T3 nightly of 30 November shows themes that share a collection on one card, named by what
 differs ("Hallowfall", "Westfall", ...), as it does Catppuccin. That works only for themes added under Add theme (JSON

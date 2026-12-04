@@ -1,5 +1,5 @@
 {
- "_about": "Extra theme versions with another wallpaper (tools/make-versions.mjs): Blizzard's official WoW Classic launch press stills, 3840x2160, at the static theme's 3200x1800. 'wallpaper' overrides src/art.json's treatment: the stills are brighter and more saturated than Hallowfall. Each keeps the id T3 gave it from its name, and all share the main theme's collection, so the newest T3 shows them on one card.",
+ "_about": "Extra theme versions with another wallpaper (tools/make-versions.mjs): Blizzard's official WoW Classic and WoW Forever press stills (3840x2160, at the static theme's 3200x1800) and a fan's free 21:9 Classic zone shots (teebling, 2560x1080, centre-cropped to 16:9 and built at 1920x1080). 'wallpaper' overrides src/art.json's treatment: the stills are brighter and more saturated than Hallowfall. Each keeps the id T3 gave it from its name, and all share the main theme's collection, so the newest T3 shows them on one card.",
  "wallpaper": {
   "multiply": 0.6,
   "saturate": 0.85,
@@ -37,6 +37,179 @@
     "multiply": 0.8,
     "saturate": 0.9,
     "vignette": 0.45
+   }
+  },
+  "scarlet-monastery": {
+   "id": "azeroth-scarlet-monastery",
+   "name": "Azeroth: Scarlet Monastery",
+   "file": "assets/wallpaper/vanilla/scarlet-monastery-hall-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.85,
+    "vignette": 0.35
+   }
+  },
+  "silverpine-forest": {
+   "id": "azeroth-silverpine-forest",
+   "name": "Azeroth: Silverpine Forest",
+   "file": "assets/wallpaper/vanilla/silverpine-forest-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.8
+   }
+  },
+  "stormwind": {
+   "id": "azeroth-stormwind",
+   "name": "Azeroth: Stormwind",
+   "file": "assets/wallpaper/vanilla/stormwind-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.62
+   }
+  },
+  "the-barrens": {
+   "id": "azeroth-the-barrens",
+   "name": "Azeroth: The Barrens",
+   "file": "assets/wallpaper/vanilla/the-barrens-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.42,
+    "focus": [
+     0.35,
+     0.5
+    ]
+   }
+  },
+  "undercity": {
+   "id": "azeroth-undercity",
+   "name": "Azeroth: Undercity",
+   "file": "assets/wallpaper/vanilla/undercity-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.85,
+    "vignette": 0.4
+   }
+  },
+  "undercity-throne-room": {
+   "id": "azeroth-undercity-throne-room",
+   "name": "Azeroth: Undercity Throne Room",
+   "file": "assets/wallpaper/vanilla/undercity-throne-room-3840.jpg",
+   "wallpaper": {
+    "multiply": 0.85,
+    "vignette": 0.4
+   }
+  },
+  "ashenvale": {
+   "id": "azeroth-ashenvale",
+   "name": "Azeroth: Ashenvale",
+   "file": "assets/wallpaper/vanilla/ashenvale-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.75
+   }
+  },
+  "duskwood": {
+   "id": "azeroth-duskwood",
+   "name": "Azeroth: Duskwood",
+   "file": "assets/wallpaper/vanilla/duskwood-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.85
+   }
+  },
+  "hillsbrad-foothills": {
+   "id": "azeroth-hillsbrad-foothills",
+   "name": "Azeroth: Hillsbrad Foothills",
+   "file": "assets/wallpaper/vanilla/hillsbrad-foothills-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.68
+   }
+  },
+  "ironforge": {
+   "id": "azeroth-ironforge",
+   "name": "Azeroth: Ironforge",
+   "file": "assets/wallpaper/vanilla/ironforge-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.85,
+    "saturate": 0.8,
+    "vignette": 0.4
+   }
+  },
+  "orgrimmar": {
+   "id": "azeroth-orgrimmar",
+   "name": "Azeroth: Orgrimmar",
+   "file": "assets/wallpaper/vanilla/orgrimmar-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.6,
+    "saturate": 0.8
+   }
+  },
+  "redridge-mountains": {
+   "id": "azeroth-redridge-mountains",
+   "name": "Azeroth: Redridge Mountains",
+   "file": "assets/wallpaper/vanilla/redridge-mountains-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.7
+   }
+  },
+  "loch-modan": {
+   "id": "azeroth-loch-modan",
+   "name": "Azeroth: Loch Modan",
+   "file": "assets/wallpaper/vanilla/loch-modan-2560.jpg",
+   "wallpaper": {
+    "width": 1920,
+    "height": 1080,
+    "multiply": 0.5
+   }
+  },
+  "tirisfal-glades": {
+   "id": "azeroth-tirisfal-glades",
+   "name": "Azeroth: Tirisfal Glades",
+   "file": "assets/wallpaper/vanilla/tirisfal-glades-mist-3840.jpg",
+   "wallpaper": {
+    "multiply": 0.8
+   }
+  },
+  "orgrimmar-sunset": {
+   "id": "azeroth-orgrimmar-sunset",
+   "name": "Azeroth: Orgrimmar Sunset",
+   "file": "assets/wallpaper/vanilla/orgrimmar-sunset-3840.png",
+   "wallpaper": {
+    "multiply": 0.52,
+    "saturate": 0.75
+   }
+  },
+  "stranglethorn-vale": {
+   "id": "azeroth-stranglethorn-vale",
+   "name": "Azeroth: Stranglethorn Vale",
+   "file": "assets/wallpaper/vanilla/stranglethorn-jungle-temple-3840.jpg",
+   "wallpaper": {
+    "multiply": 0.7,
+    "saturate": 0.8
+   }
+  },
+  "durotar": {
+   "id": "azeroth-durotar",
+   "name": "Azeroth: Durotar",
+   "file": "assets/wallpaper/vanilla/durotar-campfire-3840.jpg",
+   "wallpaper": {
+    "multiply": 0.6,
+    "saturate": 0.7
    }
   }
  }
